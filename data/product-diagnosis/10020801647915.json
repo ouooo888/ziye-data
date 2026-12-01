@@ -2,7 +2,7 @@
   "meta": {
     "spu": "10020801647915",
     "label": "米罗吊篮",
-    "source": "data/sku-detail/<SPU>.json",
+    "source": "dataset.spu_daily（核心指标）+ data/sku-detail（规格归因）",
     "fields": [
       "visitors",
       "gmv",
@@ -23,34 +23,34 @@
       "2026-11-30"
     ],
     "prev_range": [
-      "2026-11-17",
-      "2026-11-23"
+      "2026-10-24",
+      "2026-10-30"
     ],
-    "note": "先按 SKU 汇总再算比率；退款=成交−净销售额；花费按跟单 SKU ID。"
+    "note": "诊断固定看数据末日往前 7 天；对比按单品页 KPI 同口径（同月取上月同日期，跨月取紧邻等长区间）。gmv 含线下；net_sales=gmv−refund；访客/客户/加购/花费取 spu_daily；SKU 明细只用于规格归因，对不上时不做归因。"
   },
   "current": {
-    "gmv": 0,
-    "net_sales": 0,
+    "gmv": 1912.5,
+    "net_sales": 1912.5,
     "refund": 0,
     "ad_spend": 3.46,
-    "visitors": 5,
-    "add_cart": 0,
-    "orders": 0,
-    "roi": 0,
-    "cart_rate": 0,
-    "refund_rate": null,
-    "cvr": 0
+    "visitors": 47,
+    "add_cart": 1,
+    "orders": 1,
+    "roi": 552.7456647398844,
+    "cart_rate": 0.02127659574468085,
+    "refund_rate": 0,
+    "cvr": 0.02127659574468085
   },
   "previous": {
     "gmv": 0,
     "net_sales": 0,
     "refund": 0,
-    "ad_spend": 4.779999999999999,
-    "visitors": 49,
-    "add_cart": 0,
+    "ad_spend": 16.46,
+    "visitors": 122,
+    "add_cart": 16,
     "orders": 0,
     "roi": 0,
-    "cart_rate": 0,
+    "cart_rate": 0.13114754098360656,
     "refund_rate": null,
     "cvr": 0
   },
@@ -58,16 +58,69 @@
     "gmv": null,
     "net_sales": null,
     "refund": null,
-    "ad_spend": -0.27615062761506265,
-    "visitors": -0.8979591836734694,
-    "add_cart": null,
+    "ad_spend": -0.7897934386391251,
+    "visitors": -0.6147540983606558,
+    "add_cart": -0.9375,
     "orders": null,
     "roi": null,
-    "cart_rate": null,
+    "cart_rate": -0.8377659574468085,
     "refund_rate": null,
     "cvr": null
   },
-  "anomalies": [],
+  "anomalies": [
+    {
+      "key": "gmv",
+      "name": "成交额",
+      "value": 1912.5,
+      "mean": 0,
+      "sd": 0,
+      "z": null,
+      "pct": null,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-11-27"
+    },
+    {
+      "key": "net_sales",
+      "name": "净销售额",
+      "value": 1912.5,
+      "mean": 0,
+      "sd": 0,
+      "z": null,
+      "pct": null,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-11-27"
+    },
+    {
+      "key": "orders",
+      "name": "成交单量",
+      "value": 1,
+      "mean": 0,
+      "sd": 0,
+      "z": null,
+      "pct": null,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-11-27"
+    },
+    {
+      "key": "roi",
+      "name": "综合ROI",
+      "value": 2732.1428571428573,
+      "mean": 0,
+      "sd": 0,
+      "z": null,
+      "pct": null,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-11-27"
+    }
+  ],
   "attribution": {
     "total": 0,
     "rows": [
@@ -90,33 +143,6 @@
         "weight": null
       },
       {
-        "key": "升级加粗樱花粉【多色坐垫地毯-加大加宽篮子不顶头】",
-        "cur": 0,
-        "prev": 0,
-        "delta": 0,
-        "share": null,
-        "pct": null,
-        "weight": null
-      },
-      {
-        "key": "经典款象牙白【 门宽小于82cm请拍此款】",
-        "cur": 0,
-        "prev": 0,
-        "delta": 0,
-        "share": null,
-        "pct": null,
-        "weight": null
-      },
-      {
-        "key": "象牙白吊篮+陶瓷面茶几茶几",
-        "cur": 0,
-        "prev": 0,
-        "delta": 0,
-        "share": null,
-        "pct": null,
-        "weight": null
-      },
-      {
         "key": "象牙白吊篮+陶瓷面茶几+沙发椅",
         "cur": 0,
         "prev": 0,
@@ -124,13 +150,42 @@
         "share": null,
         "pct": null,
         "weight": null
+      },
+      {
+        "key": "木纹色吊篮+钢化玻璃茶几+沙发椅",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "单吊篮【配坐垫链子不含圈杆】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "升级加粗象牙白【极光绒绿升级坐垫-防污易清洗】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
       }
-    ]
+    ],
+    "reconciled": false,
+    "gap": -1912.5
   },
   "judgement": {
     "level": "good",
-    "text": "各指标在基线区间内，暂无显著偏离。"
+    "text": "4 项有利偏离。"
   },
-  "prompt": "只改写下列已算好的结论，不重新计算：各指标在基线区间内，暂无显著偏离。；成交额 0.00，花费 3.46，访客 5；归因 升级加粗木纹色【多色坐垫地毯-加大加宽篮子不顶头】 0.00；升级加粗象牙白【多色坐垫地毯-加大加宽篮子不顶头】 0.00；升级加粗樱花粉【多色坐垫地毯-加大加宽篮子不顶头】 0.00；经典款象牙白【 门宽小于82cm请拍此款】 0.00；象牙白吊篮+陶瓷面茶几茶几 0.00；象牙白吊篮+陶瓷面茶几+沙发椅 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
-  "narrative": "① 结论：各指标在基线区间内，暂无显著偏离。近 7 天成交额 ¥0.00，花费 ¥3.46，访客 5（环比 -89.8%），ROI 0.00。\n② 可能原因：各日指标未检出 z≥3 的显著偏离；花费未停但成交为 0，问题更可能在链接/库存/流量端，而非预算被砍；仅用 SKU 明细 9 个字段，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 核对在售链接、库存与价格；花 ¥3.46 换 0 成交，建议先临时收紧该单品预算 3~5 天；2. 检查推广计划的人群/关键词/时段是否被收窄，或流量转向了别的链接。"
+  "prompt": "只改写下列已算好的结论，不重新计算：4 项有利偏离。；成交额 1912.50，花费 3.46，访客 47；归因 未通过对账，不归因。输出结论/可能原因/下一步动作三段，务实不夸大。",
+  "narrative": "① 结论：4 项有利偏离。近 7 天成交额 ¥1912.50，花费 ¥3.46，访客 47（环比 -61.5%，对比 2026-10-24~2026-10-30），ROI 552.75。\n② 可能原因：检测到 4 项显著偏离：成交额在 2026-11-27（z=Infinity）、净销售额在 2026-11-27（z=Infinity）、成交单量在 2026-11-27（z=Infinity）；仅用 SPU 日汇总 + SKU 规格归因，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 检查推广计划的人群/关键词/时段是否被收窄，或流量转向了别的链接。"
 }

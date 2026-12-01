@@ -2,7 +2,7 @@
   "meta": {
     "spu": "11062965366",
     "label": "桌椅-美藤双管",
-    "source": "data/sku-detail/<SPU>.json",
+    "source": "dataset.spu_daily（核心指标）+ data/sku-detail（规格归因）",
     "fields": [
       "visitors",
       "gmv",
@@ -23,30 +23,30 @@
       "2026-11-30"
     ],
     "prev_range": [
-      "2026-11-17",
-      "2026-11-23"
+      "2026-10-24",
+      "2026-10-30"
     ],
-    "note": "先按 SKU 汇总再算比率；退款=成交−净销售额；花费按跟单 SKU ID。"
+    "note": "诊断固定看数据末日往前 7 天；对比按单品页 KPI 同口径（同月取上月同日期，跨月取紧邻等长区间）。gmv 含线下；net_sales=gmv−refund；访客/客户/加购/花费取 spu_daily；SKU 明细只用于规格归因，对不上时不做归因。"
   },
   "current": {
-    "gmv": 0,
-    "net_sales": 0,
+    "gmv": 2064,
+    "net_sales": 2064,
     "refund": 0,
     "ad_spend": 2.18,
-    "visitors": 5,
-    "add_cart": 0,
-    "orders": 0,
-    "roi": 0,
-    "cart_rate": 0,
-    "refund_rate": null,
-    "cvr": 0
+    "visitors": 27,
+    "add_cart": 1,
+    "orders": 1,
+    "roi": 946.788990825688,
+    "cart_rate": 0.037037037037037035,
+    "refund_rate": 0,
+    "cvr": 0.037037037037037035
   },
   "previous": {
     "gmv": 0,
     "net_sales": 0,
     "refund": 0,
-    "ad_spend": 2.36,
-    "visitors": 25,
+    "ad_spend": 1.29,
+    "visitors": 16,
     "add_cart": 0,
     "orders": 0,
     "roi": 0,
@@ -58,8 +58,8 @@
     "gmv": null,
     "net_sales": null,
     "refund": null,
-    "ad_spend": -0.07627118644067785,
-    "visitors": -0.8,
+    "ad_spend": 0.6899224806201552,
+    "visitors": 0.6875,
     "add_cart": null,
     "orders": null,
     "roi": null,
@@ -67,7 +67,73 @@
     "refund_rate": null,
     "cvr": null
   },
-  "anomalies": [],
+  "anomalies": [
+    {
+      "key": "gmv",
+      "name": "成交额",
+      "value": 2064,
+      "mean": 0,
+      "sd": 0,
+      "z": null,
+      "pct": null,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-11-29"
+    },
+    {
+      "key": "net_sales",
+      "name": "净销售额",
+      "value": 2064,
+      "mean": 0,
+      "sd": 0,
+      "z": null,
+      "pct": null,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-11-29"
+    },
+    {
+      "key": "orders",
+      "name": "成交单量",
+      "value": 1,
+      "mean": 0,
+      "sd": 0,
+      "z": null,
+      "pct": null,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-11-29"
+    },
+    {
+      "key": "roi",
+      "name": "综合ROI",
+      "value": 20640,
+      "mean": 0,
+      "sd": 0,
+      "z": null,
+      "pct": null,
+      "goodUp": true,
+      "n": 25,
+      "good": true,
+      "date": "2026-11-29"
+    },
+    {
+      "key": "add_cart",
+      "name": "加购人数",
+      "value": 1,
+      "mean": 0.03571428571428571,
+      "sd": 0.1889822365046137,
+      "z": 5.102520385624565,
+      "pct": 27.000000000000004,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-11-29"
+    }
+  ],
   "attribution": {
     "total": 0,
     "rows": [
@@ -99,6 +165,15 @@
         "weight": null
       },
       {
+        "key": "2【灰色椅】+1【铝板方桌85x85】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
         "key": "8【灰色椅】+1【铝板方桌155x155】",
         "cur": 0,
         "prev": 0,
@@ -115,22 +190,15 @@
         "share": null,
         "pct": null,
         "weight": null
-      },
-      {
-        "key": "4【灰色椅】+1【铝板方桌85x85】",
-        "cur": 0,
-        "prev": 0,
-        "delta": 0,
-        "share": null,
-        "pct": null,
-        "weight": null
       }
-    ]
+    ],
+    "reconciled": false,
+    "gap": -2064
   },
   "judgement": {
     "level": "good",
-    "text": "各指标在基线区间内，暂无显著偏离。"
+    "text": "5 项有利偏离。"
   },
-  "prompt": "只改写下列已算好的结论，不重新计算：各指标在基线区间内，暂无显著偏离。；成交额 0.00，花费 2.18，访客 5；归因 2+1【方桌玻璃面90X90】【棕色或黑色】 0.00；4+1【方桌玻璃面90X90】【棕色或黑色】 0.00；4+1【长桌玻璃面120X80】【棕色或黑色】 0.00；8【灰色椅】+1【铝板方桌155x155】 0.00；8【灰色椅】+1【铝板长桌250x100】 0.00；4【灰色椅】+1【铝板方桌85x85】 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
-  "narrative": "① 结论：各指标在基线区间内，暂无显著偏离。近 7 天成交额 ¥0.00，花费 ¥2.18，访客 5（环比 -80.0%），ROI 0.00。\n② 可能原因：各日指标未检出 z≥3 的显著偏离；花费未停但成交为 0，问题更可能在链接/库存/流量端，而非预算被砍；仅用 SKU 明细 9 个字段，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 核对在售链接、库存与价格；花 ¥2.18 换 0 成交，建议先临时收紧该单品预算 3~5 天；2. 检查推广计划的人群/关键词/时段是否被收窄，或流量转向了别的链接。"
+  "prompt": "只改写下列已算好的结论，不重新计算：5 项有利偏离。；成交额 2064.00，花费 2.18，访客 27；归因 未通过对账，不归因。输出结论/可能原因/下一步动作三段，务实不夸大。",
+  "narrative": "① 结论：5 项有利偏离。近 7 天成交额 ¥2064.00，花费 ¥2.18，访客 27（环比 68.8%，对比 2026-10-24~2026-10-30），ROI 946.79。\n② 可能原因：检测到 5 项显著偏离：成交额在 2026-11-29（z=Infinity）、净销售额在 2026-11-29（z=Infinity）、成交单量在 2026-11-29（z=Infinity）；仅用 SPU 日汇总 + SKU 规格归因，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 维持现有投放，下个周期继续观察访客与转化是否延续当前趋势。"
 }

@@ -2,7 +2,7 @@
   "meta": {
     "spu": "14228487107",
     "label": "伞套",
-    "source": "data/sku-detail/<SPU>.json",
+    "source": "dataset.spu_daily（核心指标）+ data/sku-detail（规格归因）",
     "fields": [
       "visitors",
       "gmv",
@@ -17,120 +17,127 @@
     "days": 7,
     "baseline_window": 28,
     "z_threshold": 3,
-    "data_end": "2026-11-25",
+    "data_end": "2026-11-30",
     "cur_range": [
-      "2026-11-18",
-      "2026-11-25"
+      "2026-11-24",
+      "2026-11-30"
     ],
     "prev_range": [
-      "2026-11-10",
-      "2026-11-17"
+      "2026-10-24",
+      "2026-10-30"
     ],
-    "note": "先按 SKU 汇总再算比率；退款=成交−净销售额；花费按跟单 SKU ID。"
+    "note": "诊断固定看数据末日往前 7 天；对比按单品页 KPI 同口径（同月取上月同日期，跨月取紧邻等长区间）。gmv 含线下；net_sales=gmv−refund；访客/客户/加购/花费取 spu_daily；SKU 明细只用于规格归因，对不上时不做归因。"
   },
   "current": {
-    "gmv": 319.6,
-    "net_sales": 319.6,
+    "gmv": 180,
+    "net_sales": 180,
     "refund": 0,
     "ad_spend": 0,
-    "visitors": 17,
+    "visitors": 7,
     "add_cart": 1,
-    "orders": 2,
+    "orders": 1,
     "roi": null,
-    "cart_rate": 0.058823529411764705,
+    "cart_rate": 0.14285714285714285,
     "refund_rate": 0,
-    "cvr": 0.11764705882352941
+    "cvr": 0.14285714285714285
   },
   "previous": {
-    "gmv": 100,
-    "net_sales": 100,
+    "gmv": 0,
+    "net_sales": 0,
     "refund": 0,
     "ad_spend": 0,
-    "visitors": 30,
-    "add_cart": 1,
-    "orders": 1,
+    "visitors": 20,
+    "add_cart": 3,
+    "orders": 0,
     "roi": null,
-    "cart_rate": 0.03333333333333333,
-    "refund_rate": 0,
-    "cvr": 0.03333333333333333
+    "cart_rate": 0.15,
+    "refund_rate": null,
+    "cvr": 0
   },
   "delta_pct": {
-    "gmv": 2.196,
-    "net_sales": 2.196,
+    "gmv": null,
+    "net_sales": null,
     "refund": null,
     "ad_spend": null,
-    "visitors": -0.43333333333333335,
-    "add_cart": 0,
-    "orders": 1,
+    "visitors": -0.65,
+    "add_cart": -0.6666666666666666,
+    "orders": null,
     "roi": null,
-    "cart_rate": 0.7647058823529411,
+    "cart_rate": -0.04761904761904764,
     "refund_rate": null,
-    "cvr": 2.5294117647058827
+    "cvr": null
   },
-  "anomalies": [],
+  "anomalies": [
+    {
+      "key": "cart_rate",
+      "name": "加购率",
+      "value": 1,
+      "mean": 0.12748015873015872,
+      "sd": 0.24804468431687454,
+      "z": 3.5175913713805134,
+      "pct": 6.844357976653697,
+      "goodUp": true,
+      "n": 24,
+      "good": true,
+      "date": "2026-11-28"
+    }
+  ],
   "attribution": {
-    "total": 219.6,
+    "total": 0,
     "rows": [
       {
         "key": "卡其色伞罩【配大尺寸罗马伞】",
-        "cur": 169.6,
+        "cur": 0,
         "prev": 0,
-        "delta": 169.6,
-        "share": 0.7723132969034608,
+        "delta": 0,
+        "share": null,
         "pct": null,
-        "weight": 0
+        "weight": null
       },
       {
         "key": "卡其色伞罩【配常规尺寸罗马伞】",
-        "cur": 150,
-        "prev": 100,
-        "delta": 50,
-        "share": 0.22768670309653916,
-        "pct": 0.5,
-        "weight": 1
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
       },
       {
         "key": "十二色可调节遥控LED灯",
         "cur": 0,
         "prev": 0,
         "delta": 0,
-        "share": 0,
+        "share": null,
         "pct": null,
-        "weight": 0
+        "weight": null
       },
       {
         "key": "触摸式LED灯【单拍不发货】",
         "cur": 0,
         "prev": 0,
         "delta": 0,
-        "share": 0,
+        "share": null,
         "pct": null,
-        "weight": 0
+        "weight": null
       },
       {
         "key": "卡其色伞罩【迪拜悉尼专属伞套】",
         "cur": 0,
         "prev": 0,
         "delta": 0,
-        "share": 0,
+        "share": null,
         "pct": null,
-        "weight": 0
-      },
-      {
-        "key": "蓝牙音箱LED灯【单拍不发货】",
-        "cur": 0,
-        "prev": 0,
-        "delta": 0,
-        "share": 0,
-        "pct": null,
-        "weight": 0
+        "weight": null
       }
-    ]
+    ],
+    "reconciled": false,
+    "gap": -180
   },
   "judgement": {
     "level": "good",
-    "text": "成交额环比增长 219.6%。"
+    "text": "1 项有利偏离。"
   },
-  "prompt": "只改写下列已算好的结论，不重新计算：成交额环比增长 219.6%。；成交额 319.60，花费 0.00，访客 17；归因 卡其色伞罩【配大尺寸罗马伞】 169.60；卡其色伞罩【配常规尺寸罗马伞】 50.00；十二色可调节遥控LED灯 0.00；触摸式LED灯【单拍不发货】 0.00；卡其色伞罩【迪拜悉尼专属伞套】 0.00；蓝牙音箱LED灯【单拍不发货】 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
-  "narrative": "① 结论：成交额环比增长 219.6%。近 7 天成交额 ¥319.60，花费 ¥0.00，访客 17（环比 -43.3%），ROI —。\n② 可能原因：成交额变化主要来自「卡其色伞罩【配大尺寸罗马伞】」，差额 ¥169.60（占总差额 77.2%）；各日指标未检出 z≥3 的显著偏离；花费基本持平而访客明显减少，优先排查投放覆盖、关键词与人群是否收窄；加购率上升但访客下降，说明来的人仍有兴趣，但不足以形成订单；仅用 SKU 明细 9 个字段，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 检查推广计划的人群/关键词/时段是否被收窄，或流量转向了别的链接。"
+  "prompt": "只改写下列已算好的结论，不重新计算：1 项有利偏离。；成交额 180.00，花费 0.00，访客 7；归因 未通过对账，不归因。输出结论/可能原因/下一步动作三段，务实不夸大。",
+  "narrative": "① 结论：1 项有利偏离。近 7 天成交额 ¥180.00，花费 ¥0.00，访客 7（环比 -65.0%，对比 2026-10-24~2026-10-30），ROI —。\n② 可能原因：检测到 1 项显著偏离：加购率在 2026-11-28（z=3.52）；花费基本持平而访客明显减少，优先排查投放覆盖、关键词与人群是否收窄；仅用 SPU 日汇总 + SKU 规格归因，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 检查推广计划的人群/关键词/时段是否被收窄，或流量转向了别的链接。"
 }

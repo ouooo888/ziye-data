@@ -2,7 +2,7 @@
   "meta": {
     "spu": "11027933533",
     "label": "伞-地中海香蕉伞",
-    "source": "data/sku-detail/<SPU>.json",
+    "source": "dataset.spu_daily（核心指标）+ data/sku-detail（规格归因）",
     "fields": [
       "visitors",
       "gmv",
@@ -17,27 +17,27 @@
     "days": 7,
     "baseline_window": 28,
     "z_threshold": 3,
-    "data_end": "2026-11-23",
+    "data_end": "2026-11-30",
     "cur_range": [
-      "2026-11-02",
-      "2026-11-23"
+      "2026-11-24",
+      "2026-11-30"
     ],
     "prev_range": [
-      "2026-10-07",
-      "2026-10-22"
+      "2026-10-24",
+      "2026-10-30"
     ],
-    "note": "先按 SKU 汇总再算比率；退款=成交−净销售额；花费按跟单 SKU ID。"
+    "note": "诊断固定看数据末日往前 7 天；对比按单品页 KPI 同口径（同月取上月同日期，跨月取紧邻等长区间）。gmv 含线下；net_sales=gmv−refund；访客/客户/加购/花费取 spu_daily；SKU 明细只用于规格归因，对不上时不做归因。"
   },
   "current": {
     "gmv": 0,
     "net_sales": 0,
     "refund": 0,
     "ad_spend": 0,
-    "visitors": 33,
-    "add_cart": 40,
+    "visitors": 2,
+    "add_cart": 0,
     "orders": 0,
     "roi": null,
-    "cart_rate": 1.2121212121212122,
+    "cart_rate": 0,
     "refund_rate": null,
     "cvr": 0
   },
@@ -46,104 +46,38 @@
     "net_sales": 0,
     "refund": 0,
     "ad_spend": 0,
-    "visitors": 5,
-    "add_cart": 5,
+    "visitors": 0,
+    "add_cart": 0,
     "orders": 0,
     "roi": null,
-    "cart_rate": 1,
+    "cart_rate": null,
     "refund_rate": null,
-    "cvr": 0
+    "cvr": null
   },
   "delta_pct": {
     "gmv": null,
     "net_sales": null,
     "refund": null,
     "ad_spend": null,
-    "visitors": 5.6,
-    "add_cart": 7,
+    "visitors": null,
+    "add_cart": null,
     "orders": null,
     "roi": null,
-    "cart_rate": 0.21212121212121215,
+    "cart_rate": null,
     "refund_rate": null,
     "cvr": null
   },
-  "anomalies": [
-    {
-      "key": "add_cart",
-      "name": "加购人数",
-      "value": 14,
-      "mean": 0.25,
-      "sd": 0.5181877251716008,
-      "z": 26.534785237235422,
-      "pct": 55,
-      "goodUp": true,
-      "n": 28,
-      "good": true,
-      "date": "2026-11-10"
-    },
-    {
-      "key": "visitors",
-      "name": "访客数",
-      "value": 16,
-      "mean": 1.4642857142857142,
-      "sd": 1.1049431980420854,
-      "z": 13.155168800958261,
-      "pct": 9.926829268292684,
-      "goodUp": true,
-      "n": 28,
-      "good": true,
-      "date": "2026-11-11"
-    },
-    {
-      "key": "cart_rate",
-      "name": "加购率",
-      "value": 3.5,
-      "mean": 0.12,
-      "sd": 0.33166247903554,
-      "z": 10.19108344672841,
-      "pct": 28.166666666666668,
-      "goodUp": true,
-      "n": 25,
-      "good": true,
-      "date": "2026-11-10"
-    }
-  ],
+  "anomalies": [],
   "attribution": {
     "total": 0,
-    "rows": [
-      {
-        "key": "3米圆形-墨绿【90kg水箱】",
-        "cur": 0,
-        "prev": 0,
-        "delta": 0,
-        "share": null,
-        "pct": null,
-        "weight": null
-      },
-      {
-        "key": "地中海香蕉伞3米圆形【价格不含底座】",
-        "cur": 0,
-        "prev": 0,
-        "delta": 0,
-        "share": null,
-        "pct": null,
-        "weight": null
-      },
-      {
-        "key": "3米圆形-卡其【90KG水箱】",
-        "cur": 0,
-        "prev": 0,
-        "delta": 0,
-        "share": null,
-        "pct": null,
-        "weight": null
-      }
-    ]
+    "rows": [],
+    "reconciled": true,
+    "gap": 0
   },
   "judgement": {
     "level": "good",
-    "text": "3 项有利偏离。"
+    "text": "各指标在基线区间内，暂无显著偏离。"
   },
-  "prompt": "只改写下列已算好的结论，不重新计算：3 项有利偏离。；成交额 0.00，花费 0.00，访客 33；归因 3米圆形-墨绿【90kg水箱】 0.00；地中海香蕉伞3米圆形【价格不含底座】 0.00；3米圆形-卡其【90KG水箱】 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
-  "narrative": "① 结论：3 项有利偏离。近 7 天成交额 ¥0.00，花费 ¥0.00，访客 33（环比 560.0%），ROI —。\n② 可能原因：检测到 3 项显著偏离：加购人数在 2026-11-10（z=26.53）、访客数在 2026-11-11（z=13.16）、加购率在 2026-11-10（z=10.19）；仅用 SKU 明细 9 个字段，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 维持现有投放，下个周期继续观察访客与转化是否延续当前趋势。"
+  "prompt": "只改写下列已算好的结论，不重新计算：各指标在基线区间内，暂无显著偏离。；成交额 0.00，花费 0.00，访客 2；归因 。输出结论/可能原因/下一步动作三段，务实不夸大。",
+  "narrative": "① 结论：各指标在基线区间内，暂无显著偏离。近 7 天成交额 ¥0.00，花费 ¥0.00，访客 2（环比 —，对比 2026-10-24~2026-10-30），ROI —。\n② 可能原因：各日指标未检出 z≥3 的显著偏离；仅用 SPU 日汇总 + SKU 规格归因，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 维持现有投放，下个周期继续观察访客与转化是否延续当前趋势。"
 }

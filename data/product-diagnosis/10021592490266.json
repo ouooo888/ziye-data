@@ -2,7 +2,7 @@
   "meta": {
     "spu": "10021592490266",
     "label": "摇椅-塞纳",
-    "source": "data/sku-detail/<SPU>.json",
+    "source": "dataset.spu_daily（核心指标）+ data/sku-detail（规格归因）",
     "fields": [
       "visitors",
       "gmv",
@@ -17,27 +17,27 @@
     "days": 7,
     "baseline_window": 28,
     "z_threshold": 3,
-    "data_end": "2026-11-29",
+    "data_end": "2026-11-30",
     "cur_range": [
-      "2026-10-21",
-      "2026-11-29"
+      "2026-11-24",
+      "2026-11-30"
     ],
     "prev_range": [
-      "2026-09-24",
-      "2026-10-16"
+      "2026-10-24",
+      "2026-10-30"
     ],
-    "note": "先按 SKU 汇总再算比率；退款=成交−净销售额；花费按跟单 SKU ID。"
+    "note": "诊断固定看数据末日往前 7 天；对比按单品页 KPI 同口径（同月取上月同日期，跨月取紧邻等长区间）。gmv 含线下；net_sales=gmv−refund；访客/客户/加购/花费取 spu_daily；SKU 明细只用于规格归因，对不上时不做归因。"
   },
   "current": {
     "gmv": 0,
     "net_sales": 0,
     "refund": 0,
     "ad_spend": 0,
-    "visitors": 5,
-    "add_cart": 4,
+    "visitors": 4,
+    "add_cart": 0,
     "orders": 0,
     "roi": null,
-    "cart_rate": 0.8,
+    "cart_rate": 0,
     "refund_rate": null,
     "cvr": 0
   },
@@ -46,21 +46,21 @@
     "net_sales": 0,
     "refund": 0,
     "ad_spend": 0,
-    "visitors": 8,
-    "add_cart": 0,
+    "visitors": 0,
+    "add_cart": 1,
     "orders": 0,
     "roi": null,
-    "cart_rate": 0,
+    "cart_rate": null,
     "refund_rate": null,
-    "cvr": 0
+    "cvr": null
   },
   "delta_pct": {
     "gmv": null,
     "net_sales": null,
     "refund": null,
     "ad_spend": null,
-    "visitors": -0.375,
-    "add_cart": null,
+    "visitors": null,
+    "add_cart": -1,
     "orders": null,
     "roi": null,
     "cart_rate": null,
@@ -69,64 +69,24 @@
   },
   "anomalies": [
     {
-      "key": "cart_rate",
-      "name": "加购率",
-      "value": 2,
-      "mean": 0.11363636363636363,
-      "sd": 0.3059652245186021,
-      "z": 6.165287703305475,
-      "pct": 16.6,
-      "goodUp": true,
-      "n": 22,
-      "good": true,
-      "date": "2026-11-04"
-    },
-    {
-      "key": "add_cart",
-      "name": "加购人数",
-      "value": 2,
-      "mean": 0.21428571428571427,
-      "sd": 0.4178554470186726,
-      "z": 4.273521617236422,
-      "pct": 8.333333333333334,
+      "key": "visitors",
+      "name": "访客数",
+      "value": 4,
+      "mean": 0.14285714285714285,
+      "sd": 0.356348322549899,
+      "z": 10.824080297453193,
+      "pct": 27.000000000000004,
       "goodUp": true,
       "n": 28,
       "good": true,
-      "date": "2026-11-04"
+      "date": "2026-11-29"
     }
   ],
   "attribution": {
     "total": 0,
     "rows": [
       {
-        "key": "塞纳摇椅+厚坐垫(四色)",
-        "cur": 0,
-        "prev": 0,
-        "delta": 0,
-        "share": null,
-        "pct": null,
-        "weight": null
-      },
-      {
         "key": "塞纳摇椅【含坐垫】",
-        "cur": 0,
-        "prev": 0,
-        "delta": 0,
-        "share": null,
-        "pct": null,
-        "weight": null
-      },
-      {
-        "key": "奥顿摇椅+厚坐垫(四色)",
-        "cur": 0,
-        "prev": 0,
-        "delta": 0,
-        "share": null,
-        "pct": null,
-        "weight": null
-      },
-      {
-        "key": "升级款加厚坐垫【白色】",
         "cur": 0,
         "prev": 0,
         "delta": 0,
@@ -152,12 +112,14 @@
         "pct": null,
         "weight": null
       }
-    ]
+    ],
+    "reconciled": true,
+    "gap": 0
   },
   "judgement": {
     "level": "good",
-    "text": "2 项有利偏离。"
+    "text": "1 项有利偏离。"
   },
-  "prompt": "只改写下列已算好的结论，不重新计算：2 项有利偏离。；成交额 0.00，花费 0.00，访客 5；归因 塞纳摇椅+厚坐垫(四色) 0.00；塞纳摇椅【含坐垫】 0.00；奥顿摇椅+厚坐垫(四色) 0.00；升级款加厚坐垫【白色】 0.00；塞纳摇椅+达芬奇茶几【含坐垫】 0.00；升级款加厚坐垫【卡其色】 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
-  "narrative": "① 结论：2 项有利偏离。近 7 天成交额 ¥0.00，花费 ¥0.00，访客 5（环比 -37.5%），ROI —。\n② 可能原因：检测到 2 项显著偏离：加购率在 2026-11-04（z=6.17）、加购人数在 2026-11-04（z=4.27）；花费基本持平而访客明显减少，优先排查投放覆盖、关键词与人群是否收窄；加购率上升但访客下降，说明来的人仍有兴趣，但不足以形成订单；仅用 SKU 明细 9 个字段，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 检查推广计划的人群/关键词/时段是否被收窄，或流量转向了别的链接。"
+  "prompt": "只改写下列已算好的结论，不重新计算：1 项有利偏离。；成交额 0.00，花费 0.00，访客 4；归因 塞纳摇椅【含坐垫】 0.00；塞纳摇椅+达芬奇茶几【含坐垫】 0.00；升级款加厚坐垫【卡其色】 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
+  "narrative": "① 结论：1 项有利偏离。近 7 天成交额 ¥0.00，花费 ¥0.00，访客 4（环比 —，对比 2026-10-24~2026-10-30），ROI —。\n② 可能原因：检测到 1 项显著偏离：访客数在 2026-11-29（z=10.82）；仅用 SPU 日汇总 + SKU 规格归因，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 维持现有投放，下个周期继续观察访客与转化是否延续当前趋势。"
 }
