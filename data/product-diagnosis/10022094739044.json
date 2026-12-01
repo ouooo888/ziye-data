@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "spu": "10022094739044",
+    "label": "阳台-肖恩",
+    "source": "data/sku-detail/<SPU>.json",
+    "fields": [
+      "visitors",
+      "gmv",
+      "net",
+      "customers",
+      "add_customers",
+      "spend",
+      "inquiry",
+      "clicks",
+      "imps"
+    ],
+    "days": 7,
+    "baseline_window": 28,
+    "z_threshold": 3,
+    "data_end": "2026-11-25",
+    "cur_range": [
+      "2026-11-06",
+      "2026-11-25"
+    ],
+    "prev_range": [
+      "2026-10-18",
+      "2026-11-05"
+    ],
+    "note": "先按 SKU 汇总再算比率；退款=成交−净销售额；花费按跟单 SKU ID。"
+  },
+  "current": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 0,
+    "visitors": 18,
+    "add_cart": 21,
+    "orders": 0,
+    "roi": null,
+    "cart_rate": 1.1666666666666667,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "previous": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 0,
+    "visitors": 12,
+    "add_cart": 2,
+    "orders": 0,
+    "roi": null,
+    "cart_rate": 0.16666666666666666,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "delta_pct": {
+    "gmv": null,
+    "net_sales": null,
+    "refund": null,
+    "ad_spend": null,
+    "visitors": 0.5,
+    "add_cart": 9.5,
+    "orders": null,
+    "roi": null,
+    "cart_rate": 6,
+    "refund_rate": null,
+    "cvr": null
+  },
+  "anomalies": [
+    {
+      "key": "add_cart",
+      "name": "加购人数",
+      "value": 19,
+      "mean": 0.14285714285714285,
+      "sd": 0.35634832254989923,
+      "z": 52.917725898660024,
+      "pct": 132,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-11-06"
+    },
+    {
+      "key": "cart_rate",
+      "name": "加购率",
+      "value": 2.7142857142857144,
+      "mean": 0.08,
+      "sd": 0.2362907813126304,
+      "z": 11.148491276942188,
+      "pct": 32.92857142857143,
+      "goodUp": true,
+      "n": 25,
+      "good": true,
+      "date": "2026-11-06"
+    },
+    {
+      "key": "visitors",
+      "name": "访客数",
+      "value": 7,
+      "mean": 1.8214285714285714,
+      "sd": 1.3067792306552617,
+      "z": 3.962851036417777,
+      "pct": 2.843137254901961,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-11-06"
+    }
+  ],
+  "attribution": {
+    "total": 0,
+    "rows": [
+      {
+        "key": "2【椅】+1【D60圆桌】相思木",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "1【D60圆桌】相思木",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "2【椅】+1【D60圆桌】柚木",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "2【椅子】(不单把卖)相思木",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "2【椅子】(不单把卖)柚木",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "1【D60圆桌】柚木",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      }
+    ]
+  },
+  "judgement": {
+    "level": "good",
+    "text": "3 项有利偏离。"
+  },
+  "prompt": "只改写下列已算好的结论，不重新计算：3 项有利偏离。；成交额 0.00，花费 0.00，访客 18；归因 2【椅】+1【D60圆桌】相思木 0.00；1【D60圆桌】相思木 0.00；2【椅】+1【D60圆桌】柚木 0.00；2【椅子】(不单把卖)相思木 0.00；2【椅子】(不单把卖)柚木 0.00；1【D60圆桌】柚木 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
+  "narrative": "① 结论：3 项有利偏离。近 7 天成交额 ¥0.00，花费 ¥0.00，访客 18（环比 50.0%），ROI —。\n② 可能原因：检测到 3 项显著偏离：加购人数在 2026-11-06（z=52.92）、加购率在 2026-11-06（z=11.15）、访客数在 2026-11-06（z=3.96）；仅用 SKU 明细 9 个字段，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 维持现有投放，下个周期继续观察访客与转化是否延续当前趋势。"
+}

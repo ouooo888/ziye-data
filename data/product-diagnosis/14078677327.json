@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "spu": "14078677327",
+    "label": "泰姬圆床",
+    "source": "data/sku-detail/<SPU>.json",
+    "fields": [
+      "visitors",
+      "gmv",
+      "net",
+      "customers",
+      "add_customers",
+      "spend",
+      "inquiry",
+      "clicks",
+      "imps"
+    ],
+    "days": 7,
+    "baseline_window": 28,
+    "z_threshold": 3,
+    "data_end": "2026-11-02",
+    "cur_range": [
+      "2026-10-12",
+      "2026-11-02"
+    ],
+    "prev_range": [
+      "2026-09-27",
+      "2026-10-11"
+    ],
+    "note": "先按 SKU 汇总再算比率；退款=成交−净销售额；花费按跟单 SKU ID。"
+  },
+  "current": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 0.24,
+    "visitors": 12,
+    "add_cart": 2,
+    "orders": 0,
+    "roi": 0,
+    "cart_rate": 0.16666666666666666,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "previous": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 0.1,
+    "visitors": 10,
+    "add_cart": 0,
+    "orders": 0,
+    "roi": 0,
+    "cart_rate": 0,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "delta_pct": {
+    "gmv": null,
+    "net_sales": null,
+    "refund": null,
+    "ad_spend": 1.3999999999999997,
+    "visitors": 0.2,
+    "add_cart": null,
+    "orders": null,
+    "roi": null,
+    "cart_rate": null,
+    "refund_rate": null,
+    "cvr": null
+  },
+  "anomalies": [
+    {
+      "key": "ad_spend",
+      "name": "推广花费",
+      "value": 0.24,
+      "mean": 0.0035714285714285718,
+      "sd": 0.018898223650461364,
+      "z": 12.510624056605419,
+      "pct": 66.19999999999999,
+      "goodUp": false,
+      "n": 28,
+      "good": false,
+      "date": "2026-10-29"
+    },
+    {
+      "key": "add_cart",
+      "name": "加购人数",
+      "value": 1,
+      "mean": 0.03571428571428571,
+      "sd": 0.1889822365046137,
+      "z": 5.102520385624565,
+      "pct": 27.000000000000004,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-10-17"
+    },
+    {
+      "key": "visitors",
+      "name": "访客数",
+      "value": 4,
+      "mean": 1.25,
+      "sd": 0.6454972243679028,
+      "z": 4.260281680828158,
+      "pct": 2.2,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-10-27"
+    }
+  ],
+  "attribution": {
+    "total": 0,
+    "rows": [
+      {
+        "key": "64064811219",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "64064811218",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      }
+    ]
+  },
+  "judgement": {
+    "level": "warn",
+    "text": "检测到 1 项不利偏离（推广花费）；2 项有利偏离。"
+  },
+  "prompt": "只改写下列已算好的结论，不重新计算：检测到 1 项不利偏离（推广花费）；2 项有利偏离。；成交额 0.00，花费 0.24，访客 12；归因 64064811219 0.00；64064811218 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
+  "narrative": "① 结论：检测到 1 项不利偏离（推广花费）；2 项有利偏离。近 7 天成交额 ¥0.00，花费 ¥0.24，访客 12（环比 20.0%），ROI 0.00。\n② 可能原因：检测到 3 项显著偏离：推广花费在 2026-10-29（z=12.51）、加购人数在 2026-10-17（z=5.10）、访客数在 2026-10-27（z=4.26）；花费未停但成交为 0，问题更可能在链接/库存/流量端，而非预算被砍；仅用 SKU 明细 9 个字段，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 核对在售链接、库存与价格；花 ¥0.24 换 0 成交，建议先临时收紧该单品预算 3~5 天。"
+}

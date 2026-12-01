@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "spu": "10023500363765",
+    "label": "阳台-檀花桌椅",
+    "source": "data/sku-detail/<SPU>.json",
+    "fields": [
+      "visitors",
+      "gmv",
+      "net",
+      "customers",
+      "add_customers",
+      "spend",
+      "inquiry",
+      "clicks",
+      "imps"
+    ],
+    "days": 7,
+    "baseline_window": 28,
+    "z_threshold": 3,
+    "data_end": "2026-11-23",
+    "cur_range": [
+      "2026-08-15",
+      "2026-11-23"
+    ],
+    "prev_range": [
+      "2026-06-07",
+      "2026-08-12"
+    ],
+    "note": "先按 SKU 汇总再算比率；退款=成交−净销售额；花费按跟单 SKU ID。"
+  },
+  "current": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 0,
+    "visitors": 6,
+    "add_cart": 2,
+    "orders": 0,
+    "roi": null,
+    "cart_rate": 0.3333333333333333,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "previous": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 0,
+    "visitors": 7,
+    "add_cart": 1,
+    "orders": 0,
+    "roi": null,
+    "cart_rate": 0.14285714285714285,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "delta_pct": {
+    "gmv": null,
+    "net_sales": null,
+    "refund": null,
+    "ad_spend": null,
+    "visitors": -0.14285714285714285,
+    "add_cart": 1,
+    "orders": null,
+    "roi": null,
+    "cart_rate": 1.3333333333333333,
+    "refund_rate": null,
+    "cvr": null
+  },
+  "anomalies": [
+    {
+      "key": "visitors",
+      "name": "访客数",
+      "value": 0,
+      "mean": 1.0357142857142858,
+      "sd": 0.1889822365046137,
+      "z": -5.480484858633792,
+      "pct": -1,
+      "goodUp": true,
+      "n": 28,
+      "good": false,
+      "date": "2026-10-31"
+    }
+  ],
+  "attribution": {
+    "total": 0,
+    "rows": [
+      {
+        "key": "一桌二椅",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      }
+    ]
+  },
+  "judgement": {
+    "level": "warn",
+    "text": "检测到 1 项不利偏离（访客数）。"
+  },
+  "prompt": "只改写下列已算好的结论，不重新计算：检测到 1 项不利偏离（访客数）。；成交额 0.00，花费 0.00，访客 6；归因 一桌二椅 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
+  "narrative": "① 结论：检测到 1 项不利偏离（访客数）。近 7 天成交额 ¥0.00，花费 ¥0.00，访客 6（环比 -14.3%），ROI —。\n② 可能原因：检测到 1 项显著偏离：访客数在 2026-10-31（z=-5.48）；花费基本持平而访客明显减少，优先排查投放覆盖、关键词与人群是否收窄；加购率上升但访客下降，说明来的人仍有兴趣，但不足以形成订单；仅用 SKU 明细 9 个字段，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 检查推广计划的人群/关键词/时段是否被收窄，或流量转向了别的链接。"
+}

@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "spu": "10022532074207",
+    "label": "阳台-茶几",
+    "source": "data/sku-detail/<SPU>.json",
+    "fields": [
+      "visitors",
+      "gmv",
+      "net",
+      "customers",
+      "add_customers",
+      "spend",
+      "inquiry",
+      "clicks",
+      "imps"
+    ],
+    "days": 7,
+    "baseline_window": 28,
+    "z_threshold": 3,
+    "data_end": "2026-11-10",
+    "cur_range": [
+      "2026-08-26",
+      "2026-11-10"
+    ],
+    "prev_range": [
+      "2026-07-12",
+      "2026-08-17"
+    ],
+    "note": "先按 SKU 汇总再算比率；退款=成交−净销售额；花费按跟单 SKU ID。"
+  },
+  "current": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 0,
+    "visitors": 8,
+    "add_cart": 5,
+    "orders": 0,
+    "roi": null,
+    "cart_rate": 0.625,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "previous": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 0,
+    "visitors": 7,
+    "add_cart": 1,
+    "orders": 0,
+    "roi": null,
+    "cart_rate": 0.14285714285714285,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "delta_pct": {
+    "gmv": null,
+    "net_sales": null,
+    "refund": null,
+    "ad_spend": null,
+    "visitors": 0.14285714285714285,
+    "add_cart": 4,
+    "orders": null,
+    "roi": null,
+    "cart_rate": 3.3750000000000004,
+    "refund_rate": null,
+    "cvr": null
+  },
+  "anomalies": [
+    {
+      "key": "cart_rate",
+      "name": "加购率",
+      "value": 3,
+      "mean": 0.2534722222222222,
+      "sd": 0.6554671448202485,
+      "z": 4.190183748311243,
+      "pct": 10.835616438356164,
+      "goodUp": true,
+      "n": 24,
+      "good": true,
+      "date": "2026-11-04"
+    },
+    {
+      "key": "add_cart",
+      "name": "加购人数",
+      "value": 3,
+      "mean": 0.35714285714285715,
+      "sd": 0.7310208850583778,
+      "z": 3.615296357293663,
+      "pct": 7.3999999999999995,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-11-04"
+    }
+  ],
+  "attribution": {
+    "total": 0,
+    "rows": [
+      {
+        "key": "藤编钢化玻璃茶几【胡桃木色】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "仿大理石瓷砖边几【原木色】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "油墨钢化玻璃边几【米白色】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      }
+    ]
+  },
+  "judgement": {
+    "level": "good",
+    "text": "2 项有利偏离。"
+  },
+  "prompt": "只改写下列已算好的结论，不重新计算：2 项有利偏离。；成交额 0.00，花费 0.00，访客 8；归因 藤编钢化玻璃茶几【胡桃木色】 0.00；仿大理石瓷砖边几【原木色】 0.00；油墨钢化玻璃边几【米白色】 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
+  "narrative": "① 结论：2 项有利偏离。近 7 天成交额 ¥0.00，花费 ¥0.00，访客 8（环比 14.3%），ROI —。\n② 可能原因：检测到 2 项显著偏离：加购率在 2026-11-04（z=4.19）、加购人数在 2026-11-04（z=3.62）；仅用 SKU 明细 9 个字段，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 维持现有投放，下个周期继续观察访客与转化是否延续当前趋势。"
+}

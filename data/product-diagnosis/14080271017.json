@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "spu": "14080271017",
+    "label": "阳台-收纳方",
+    "source": "data/sku-detail/<SPU>.json",
+    "fields": [
+      "visitors",
+      "gmv",
+      "net",
+      "customers",
+      "add_customers",
+      "spend",
+      "inquiry",
+      "clicks",
+      "imps"
+    ],
+    "days": 7,
+    "baseline_window": 28,
+    "z_threshold": 3,
+    "data_end": "2026-11-25",
+    "cur_range": [
+      "2026-11-15",
+      "2026-11-25"
+    ],
+    "prev_range": [
+      "2026-11-07",
+      "2026-11-14"
+    ],
+    "note": "先按 SKU 汇总再算比率；退款=成交−净销售额；花费按跟单 SKU ID。"
+  },
+  "current": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 0,
+    "visitors": 8,
+    "add_cart": 0,
+    "orders": 0,
+    "roi": null,
+    "cart_rate": 0,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "previous": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 0.18,
+    "visitors": 18,
+    "add_cart": 13,
+    "orders": 0,
+    "roi": 0,
+    "cart_rate": 0.7222222222222222,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "delta_pct": {
+    "gmv": null,
+    "net_sales": null,
+    "refund": null,
+    "ad_spend": -1,
+    "visitors": -0.5555555555555556,
+    "add_cart": -1,
+    "orders": null,
+    "roi": null,
+    "cart_rate": -1,
+    "refund_rate": null,
+    "cvr": null
+  },
+  "anomalies": [],
+  "attribution": {
+    "total": 0,
+    "rows": [
+      {
+        "key": "红棕【铝合金配坐垫靠枕】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "深棕【方形配坐垫无靠枕】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "红棕【方形配坐垫无靠枕】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "64089545192",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "深棕【圆形配坐垫无靠枕】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      }
+    ]
+  },
+  "judgement": {
+    "level": "good",
+    "text": "各指标在基线区间内，暂无显著偏离。"
+  },
+  "prompt": "只改写下列已算好的结论，不重新计算：各指标在基线区间内，暂无显著偏离。；成交额 0.00，花费 0.00，访客 8；归因 红棕【铝合金配坐垫靠枕】 0.00；深棕【方形配坐垫无靠枕】 0.00；红棕【方形配坐垫无靠枕】 0.00；64089545192 0.00；深棕【圆形配坐垫无靠枕】 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
+  "narrative": "① 结论：各指标在基线区间内，暂无显著偏离。近 7 天成交额 ¥0.00，花费 ¥0.00，访客 8（环比 -55.6%），ROI —。\n② 可能原因：各日指标未检出 z≥3 的显著偏离；仅用 SKU 明细 9 个字段，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 检查推广计划的人群/关键词/时段是否被收窄，或流量转向了别的链接。"
+}

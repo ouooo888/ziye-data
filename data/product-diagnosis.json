@@ -1,0 +1,4315 @@
+{
+  "meta": {
+    "version": 1,
+    "source": "engine/build_product_diagnosis.js",
+    "fields": [
+      "visitors",
+      "gmv",
+      "net",
+      "customers",
+      "add_customers",
+      "spend",
+      "inquiry",
+      "clicks",
+      "imps"
+    ],
+    "days": 7,
+    "baseline_window": 28,
+    "z_threshold": 3,
+    "generated_at": "2026-12-01T08:20:53.407Z",
+    "spu_count": 536,
+    "anomaly_hits": 449,
+    "narrative_count": 536,
+    "note": "结构化结论与文案均离线生成；页面按需加载单个 SPU 的 .js/.json，不进主 dataset.js。"
+  },
+  "spus": [
+    {
+      "spu": "10020020369998",
+      "label": "波尔多代吊椅吊篮L",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.4,
+      "anomalies": 0
+    },
+    {
+      "spu": "10020378086376",
+      "label": "沙发椅-沉香",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10020378522867",
+      "label": "沙发椅-檀花",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.2,
+      "anomalies": 0
+    },
+    {
+      "spu": "10020380846102",
+      "label": "沙发椅-曼哈顿",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.54,
+      "anomalies": 2
+    },
+    {
+      "spu": "10020380854561",
+      "label": "沙发椅-蜜香",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10020418611937",
+      "label": "莫扎特沙发",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.23,
+      "anomalies": 0
+    },
+    {
+      "spu": "10020418622296",
+      "label": "艾斯折叠摇椅L",
+      "level": "good",
+      "gmv": 319.25,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10020418798062",
+      "label": "摇椅-查尔斯",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10020419235120",
+      "label": "秋千-米娅",
+      "level": "good",
+      "gmv": 0,
+      "spend": 2.5300000000000002,
+      "anomalies": 2
+    },
+    {
+      "spu": "10020419260082",
+      "label": "秋千-凡尔赛组合",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.83,
+      "anomalies": 0
+    },
+    {
+      "spu": "10020421467298",
+      "label": "摇椅-蜜香H",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.54,
+      "anomalies": 0
+    },
+    {
+      "spu": "10020425086682",
+      "label": "檀花摇椅H",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.84,
+      "anomalies": 0
+    },
+    {
+      "spu": "10020425300202",
+      "label": "檀花秋千H",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 135.60999999999999,
+      "anomalies": 1
+    },
+    {
+      "spu": "10020454998177",
+      "label": "阳台-埃罗",
+      "level": "good",
+      "gmv": 0,
+      "spend": 3.6899999999999995,
+      "anomalies": 0
+    },
+    {
+      "spu": "10020455363179",
+      "label": "阳台-马丁",
+      "level": "good",
+      "gmv": 0,
+      "spend": 2.2600000000000002,
+      "anomalies": 0
+    },
+    {
+      "spu": "10020455578990",
+      "label": "阳台-藤编单桌",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10020455735042",
+      "label": "阳台-玻璃单桌",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.1,
+      "anomalies": 1
+    },
+    {
+      "spu": "10020470820776",
+      "label": "阳台-升降茶几",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.13,
+      "anomalies": 0
+    },
+    {
+      "spu": "10020470828999",
+      "label": "阳台-贵妃椅",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 90.82,
+      "anomalies": 1
+    },
+    {
+      "spu": "10020470837095",
+      "label": "阳台-藤编综合",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 8.719999999999999,
+      "anomalies": 2
+    },
+    {
+      "spu": "10020470840027",
+      "label": "阳台-梵高",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10020738800266",
+      "label": "午休椅-艾斯",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10020741788651",
+      "label": "赛文午休椅L",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10020741793475",
+      "label": "理查德午休椅L",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 3.3600000000000003,
+      "anomalies": 1
+    },
+    {
+      "spu": "10020801127751",
+      "label": "凉亭-观星阁",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 64.8,
+      "anomalies": 1
+    },
+    {
+      "spu": "10020801647915",
+      "label": "米罗吊篮",
+      "level": "good",
+      "gmv": 0,
+      "spend": 3.46,
+      "anomalies": 0
+    },
+    {
+      "spu": "10020876307197",
+      "label": "秋千-汉克",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 75.27,
+      "anomalies": 0
+    },
+    {
+      "spu": "10020921776803",
+      "label": "桌椅-奥斯丁",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.06,
+      "anomalies": 0
+    },
+    {
+      "spu": "10020930951053",
+      "label": "桌椅-弗利托",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10020933527594",
+      "label": "桌椅-克里斯&克兰斯",
+      "level": "good",
+      "gmv": 0,
+      "spend": 4.12,
+      "anomalies": 0
+    },
+    {
+      "spu": "10020934527328",
+      "label": "桌椅-洛丽塔",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10020935108000",
+      "label": "桌椅-雅各布",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.77,
+      "anomalies": 3
+    },
+    {
+      "spu": "10020938052664",
+      "label": "桌椅-莫罗娜",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.52,
+      "anomalies": 0
+    },
+    {
+      "spu": "10020938738596",
+      "label": "桌椅-莫瑞雅",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 1.63,
+      "anomalies": 2
+    },
+    {
+      "spu": "10020939544195",
+      "label": "桌椅-中式星巴克",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.72,
+      "anomalies": 1
+    },
+    {
+      "spu": "10020958517033",
+      "label": "桌椅-春风（6+1）",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10020958945132",
+      "label": "桌椅-春风",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.2200000000000002,
+      "anomalies": 0
+    },
+    {
+      "spu": "10020979778090",
+      "label": "桌椅-铸铝桌椅悦享",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10020979778649",
+      "label": "桌椅-铸铝烧烤长桌",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.6,
+      "anomalies": 0
+    },
+    {
+      "spu": "10020979780768",
+      "label": "桌椅-铸铝萨里斯",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10021032358505",
+      "label": "海盗船多人秋千H",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.65,
+      "anomalies": 0
+    },
+    {
+      "spu": "10021091061387",
+      "label": "桌椅-铸铝圆综合",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 174.92000000000002,
+      "anomalies": 1
+    },
+    {
+      "spu": "10021154112590",
+      "label": "江南春茶桌",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10021154289797",
+      "label": "浣溪沙茶桌",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10021185329843",
+      "label": "小蛮腰茶桌",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 3
+    },
+    {
+      "spu": "10021187023812",
+      "label": "云顶乌龙茶桌",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10021187052262",
+      "label": "茶桌-大师",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10021187075860",
+      "label": "茶桌-仲夏",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10021187088802",
+      "label": "茶桌-流云",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10021187088869",
+      "label": "茶桌-花雨间",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10021187310830",
+      "label": "老船木茶桌",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10021211676911",
+      "label": "遮阳棚-折叠天幕10x10",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10021215167982",
+      "label": "半岛沙发床",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10021215945619",
+      "label": "沙发-安迪",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10021216008146",
+      "label": "沙发-伊尔柚木",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10021216021845",
+      "label": "沙发-北欧MC",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10021216278360",
+      "label": "沙发-科瑞",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10021216355151",
+      "label": "沙发-特尔斯",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 2.37,
+      "anomalies": 3
+    },
+    {
+      "spu": "10021216879929",
+      "label": "沙发椅-马丁",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10021217022216",
+      "label": "沙发椅-埃罗",
+      "level": "good",
+      "gmv": 0,
+      "spend": 2.6599999999999997,
+      "anomalies": 0
+    },
+    {
+      "spu": "10021217776512",
+      "label": "沙发椅-达尔塞",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 1.1400000000000001,
+      "anomalies": 1
+    },
+    {
+      "spu": "10021241435212",
+      "label": "阳台-莱娅",
+      "level": "good",
+      "gmv": 0,
+      "spend": 9.43,
+      "anomalies": 0
+    },
+    {
+      "spu": "10021245235310",
+      "label": "沙发-尤里卡",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10021264519384",
+      "label": "午休椅-乔枫",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10021376587655",
+      "label": "午休椅-酷里南",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 1.12,
+      "anomalies": 1
+    },
+    {
+      "spu": "10021376792111",
+      "label": "老船木茶桌",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10021515764214",
+      "label": "桌椅-凯利塑木",
+      "level": "good",
+      "gmv": 0,
+      "spend": 6.02,
+      "anomalies": 0
+    },
+    {
+      "spu": "10021533310888",
+      "label": "阳台-小孔雀",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 3
+    },
+    {
+      "spu": "10021533326669",
+      "label": "阳台-晓露",
+      "level": "good",
+      "gmv": 0,
+      "spend": 14.820000000000002,
+      "anomalies": 0
+    },
+    {
+      "spu": "10021553232807",
+      "label": "摇椅-夏尔",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10021554726700",
+      "label": "伞-圣保罗",
+      "level": "good",
+      "gmv": 0,
+      "spend": 4.8,
+      "anomalies": 0
+    },
+    {
+      "spu": "10021577869375",
+      "label": "悠乐摇椅",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10021578826236",
+      "label": "凉亭-听雨阁",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10021579096471",
+      "label": "阳台-白露",
+      "level": "good",
+      "gmv": 0,
+      "spend": 7.88,
+      "anomalies": 0
+    },
+    {
+      "spu": "10021592448582",
+      "label": "摇椅-塞纳&奥顿",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.81,
+      "anomalies": 2
+    },
+    {
+      "spu": "10021592490266",
+      "label": "摇椅-塞纳",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10021622253111",
+      "label": "摇椅-贝壳",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10021622341316",
+      "label": "摇椅-加纳",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10021659671526",
+      "label": "午休椅-沙滩椅",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.1,
+      "anomalies": 0
+    },
+    {
+      "spu": "10021743939130",
+      "label": "凉亭-帝王阁",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.17,
+      "anomalies": 3
+    },
+    {
+      "spu": "10021773137558",
+      "label": "吊篮-爱丽丝",
+      "level": "good",
+      "gmv": 0,
+      "spend": 2.99,
+      "anomalies": 0
+    },
+    {
+      "spu": "10021794420647",
+      "label": "凉亭-赏月蓬",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.64,
+      "anomalies": 1
+    },
+    {
+      "spu": "10021794624768",
+      "label": "公园椅-克洛伊",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10021794733807",
+      "label": "遮阳棚-S7",
+      "level": "good",
+      "gmv": 0,
+      "spend": 3.83,
+      "anomalies": 0
+    },
+    {
+      "spu": "10021795251164",
+      "label": "遮阳棚-S5半盒",
+      "level": "good",
+      "gmv": 0,
+      "spend": 4.31,
+      "anomalies": 0
+    },
+    {
+      "spu": "10021810751877",
+      "label": "桌椅-铸铝桌综合",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10021818692319",
+      "label": "阳台-马赛",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 116.92999999999999,
+      "anomalies": 1
+    },
+    {
+      "spu": "10021821602852",
+      "label": "凉亭-仿木纹帐篷",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10021838282931",
+      "label": "桌椅-塑木单桌",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10021889284520",
+      "label": "秋千-卡莱尔",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 3.22,
+      "anomalies": 1
+    },
+    {
+      "spu": "10021963103209",
+      "label": "阳台收纳柜M",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10021975107346",
+      "label": "彼得堡烤火炉",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10021989431292",
+      "label": "桌椅-雷丁特斯林",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 1.87,
+      "anomalies": 1
+    },
+    {
+      "spu": "10022011562979",
+      "label": "沙发-杰拉德",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.42,
+      "anomalies": 2
+    },
+    {
+      "spu": "10022047584768",
+      "label": "阳台-瑞秋",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.53,
+      "anomalies": 2
+    },
+    {
+      "spu": "10022055411355",
+      "label": "凉亭-星空蓬H",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10022073008557",
+      "label": "防风卷帘",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10022094739044",
+      "label": "阳台-肖恩",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 3
+    },
+    {
+      "spu": "10022098196931",
+      "label": "秋千-里安",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10022099037358",
+      "label": "桌椅-铸铝椅子",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10022151170311",
+      "label": "午休椅-佐勒",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10022184346676",
+      "label": "秋千-维尔趣味吊椅",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.52,
+      "anomalies": 0
+    },
+    {
+      "spu": "10022244132929",
+      "label": "桌椅-流云火锅桌岩板",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10022252838654",
+      "label": "桌椅-西尔餐桌",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10022253744670",
+      "label": "桌椅-铸铝瓷砖烧烤桌椅",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10022268354844",
+      "label": "多功能烤火炉烧烤桌",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10022271331045",
+      "label": "桌椅-萨克斯吧椅",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10022422523966",
+      "label": "遮阳棚-折叠天幕6x8",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10022425141606",
+      "label": "桌椅-苏克雷",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.7,
+      "anomalies": 1
+    },
+    {
+      "spu": "10022432985330",
+      "label": "桌椅-伊丽餐桌",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 3
+    },
+    {
+      "spu": "10022437585395",
+      "label": "桌椅-布鲁克&布鲁曼",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.87,
+      "anomalies": 0
+    },
+    {
+      "spu": "10022437605794",
+      "label": "桌椅-贝克斯",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 32.36,
+      "anomalies": 2
+    },
+    {
+      "spu": "10022448897628",
+      "label": "茶桌-马赛",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10022467660259",
+      "label": "桌椅-烧烤桌",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10022475888722",
+      "label": "墨菲特摇椅",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10022484290868",
+      "label": "阳台综合藤编桌子L",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10022496755424",
+      "label": "躺床-伯尔尼",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 3.6700000000000004,
+      "anomalies": 2
+    },
+    {
+      "spu": "10022500044832",
+      "label": "桌椅-尼克斯",
+      "level": "good",
+      "gmv": 0,
+      "spend": 3.3000000000000003,
+      "anomalies": 2
+    },
+    {
+      "spu": "10022532074207",
+      "label": "阳台-茶几",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10022562249312",
+      "label": "桌椅-马赛餐桌椅",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 1.3,
+      "anomalies": 1
+    },
+    {
+      "spu": "10022562430306",
+      "label": "沙发椅-马赛贵妃椅",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 3.62,
+      "anomalies": 5
+    },
+    {
+      "spu": "10022566978790",
+      "label": "秋千-马赛",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10022592003776",
+      "label": "阳台-夏荷",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 10.459999999999999,
+      "anomalies": 0
+    },
+    {
+      "spu": "10022597953775",
+      "label": "茶桌-庞克",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10022601766460",
+      "label": "桌椅-莫奈",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10022602950399",
+      "label": "茶桌-新马赛",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10022608434228",
+      "label": "金克斯沙发椅",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10022609481922",
+      "label": "沙发椅-云舒贵妃椅",
+      "level": "good",
+      "gmv": 0,
+      "spend": 2.0700000000000003,
+      "anomalies": 0
+    },
+    {
+      "spu": "10022626296620",
+      "label": "躺床-伽罗",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.35,
+      "anomalies": 0
+    },
+    {
+      "spu": "10022626446992",
+      "label": "摇椅-马赛",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10022662395122",
+      "label": "遮阳棚-X4-Y",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.01,
+      "anomalies": 0
+    },
+    {
+      "spu": "10022684530650",
+      "label": "伞-悉尼伞",
+      "level": "good",
+      "gmv": 0,
+      "spend": 53.8,
+      "anomalies": 0
+    },
+    {
+      "spu": "10022705711978",
+      "label": "躺床-莱娅",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10022741352420",
+      "label": "桌椅-伊利诺",
+      "level": "good",
+      "gmv": 0,
+      "spend": 2.14,
+      "anomalies": 0
+    },
+    {
+      "spu": "10022742112456",
+      "label": "沙发椅-檀花贵妃椅",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.3399999999999999,
+      "anomalies": 1
+    },
+    {
+      "spu": "10022762931579",
+      "label": "伞-双头伞",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10022835778430",
+      "label": "艾米-双人吊篮",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 58.50999999999999,
+      "anomalies": 1
+    },
+    {
+      "spu": "10022835871096",
+      "label": "吊篮-树叶",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.2,
+      "anomalies": 2
+    },
+    {
+      "spu": "10022848484921",
+      "label": "茶桌-瑞秋",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10022878435064",
+      "label": "茶桌-雨荷",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.6600000000000001,
+      "anomalies": 0
+    },
+    {
+      "spu": "10022898384640",
+      "label": "沙发-MK沙发",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10022898679258",
+      "label": "沙发-檀花大组合",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10022912783732",
+      "label": "阳台-秋华",
+      "level": "warn",
+      "gmv": 1385.1,
+      "spend": 0,
+      "anomalies": 3
+    },
+    {
+      "spu": "10022913539286",
+      "label": "檀花-沙发椅",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10022931058986",
+      "label": "凉亭-星光蓬",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.2,
+      "anomalies": 0
+    },
+    {
+      "spu": "10022957599909",
+      "label": "奇乐秋千",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.39,
+      "anomalies": 1
+    },
+    {
+      "spu": "10022987055157",
+      "label": "秋千-库奇",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.6900000000000001,
+      "anomalies": 0
+    },
+    {
+      "spu": "10022987649725",
+      "label": "凉亭-星辰阁",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 327.62,
+      "anomalies": 1
+    },
+    {
+      "spu": "10022998430082",
+      "label": "莱恩摇椅",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10023014800463",
+      "label": "沙发椅-雨棠",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10023018303652",
+      "label": "瓦特秋千",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.16,
+      "anomalies": 1
+    },
+    {
+      "spu": "10023018324950",
+      "label": "桌椅-科托尔",
+      "level": "good",
+      "gmv": 0,
+      "spend": 153.01,
+      "anomalies": 0
+    },
+    {
+      "spu": "10023061818320",
+      "label": "桌椅-户外绳编椅子",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10023064319217",
+      "label": "伞-海拉尔美国布",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10023071574107",
+      "label": "桌椅-阿尔贝",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10023080364204",
+      "label": "摇椅-雨棠b",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10023115745189",
+      "label": "吊篮-海伦",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.23,
+      "anomalies": 2
+    },
+    {
+      "spu": "10023149383077",
+      "label": "烧烤炉-升级版",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10023158909813",
+      "label": "沙发椅-莱恩",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10023238934766",
+      "label": "桌椅-尼克斯塑木扶手",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.4200000000000002,
+      "anomalies": 0
+    },
+    {
+      "spu": "10023254641360",
+      "label": "精灵许愿球灯",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10023282101458",
+      "label": "阳台-贝克斯",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.93,
+      "anomalies": 2
+    },
+    {
+      "spu": "10023307413599",
+      "label": "沙发椅-雨棠",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10023307766254",
+      "label": "秋千-雨棠",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.19,
+      "anomalies": 2
+    },
+    {
+      "spu": "10023319377190",
+      "label": "凉亭-清雅阁",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 1.52,
+      "anomalies": 1
+    },
+    {
+      "spu": "10023323747790",
+      "label": "伞-韩版",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.89,
+      "anomalies": 4
+    },
+    {
+      "spu": "10023389016676",
+      "label": "桌椅-全铸铝单桌",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10023395837981",
+      "label": "阳台-庞克",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10023402162042",
+      "label": "摇椅-雨棠主",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10023407989113",
+      "label": "沙发-莫斯卡",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10023428905407",
+      "label": "躺床-雨棠",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.59,
+      "anomalies": 2
+    },
+    {
+      "spu": "10023500111317",
+      "label": "伊丽户外沙发",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10023500363765",
+      "label": "阳台-檀花桌椅",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10023558280270",
+      "label": "茶桌-香茗",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 4.260000000000001,
+      "anomalies": 1
+    },
+    {
+      "spu": "10023593225531",
+      "label": "吊篮-安琪尔",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.5,
+      "anomalies": 0
+    },
+    {
+      "spu": "10023593255326",
+      "label": "吊篮-拉斐尔",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.22,
+      "anomalies": 0
+    },
+    {
+      "spu": "10023596418070",
+      "label": "柚木沙发",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10023651546367",
+      "label": "阳台-维多",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.5,
+      "anomalies": 3
+    },
+    {
+      "spu": "10023737500055",
+      "label": "编藤双人沙发",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10023779226575",
+      "label": "维尔摇椅",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10023780970344",
+      "label": "秋千-南枫",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.24,
+      "anomalies": 0
+    },
+    {
+      "spu": "10023797555997",
+      "label": "秋千-明轩",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.6300000000000001,
+      "anomalies": 0
+    },
+    {
+      "spu": "10023846109512",
+      "label": "午休椅-佐德",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 2.1,
+      "anomalies": 3
+    },
+    {
+      "spu": "10023847584150",
+      "label": "摇椅-莉娅&莉娜",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.7,
+      "anomalies": 0
+    },
+    {
+      "spu": "10023862683944",
+      "label": "秋千-尤尼",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 1.03,
+      "anomalies": 2
+    },
+    {
+      "spu": "10023873043617",
+      "label": "茶桌-雨荷温馨黄",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10023894674850",
+      "label": "秋千-凯茜",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.44999999999999996,
+      "anomalies": 1
+    },
+    {
+      "spu": "10023970280696",
+      "label": "户外沙发-泰普",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10023993294734",
+      "label": "沙发椅-莉娜",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10024007174016",
+      "label": "午休椅-米南德",
+      "level": "good",
+      "gmv": 0,
+      "spend": 3.6999999999999997,
+      "anomalies": 0
+    },
+    {
+      "spu": "10024023121909",
+      "label": "阳台-花雨间茶桌",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 56.35000000000001,
+      "anomalies": 1
+    },
+    {
+      "spu": "10024073252810",
+      "label": "秋千-玉兔",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10024102379331",
+      "label": "太阳能装饰灯",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10024116049953",
+      "label": "茶桌-马赛围炉煮茶",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10024157243270",
+      "label": "茶桌-大师围炉煮茶",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10024203694315",
+      "label": "科威沙发",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10024358919902",
+      "label": "马西诺沙发",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 1.97,
+      "anomalies": 1
+    },
+    {
+      "spu": "10024364732076",
+      "label": "特尔斯户外沙发",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10024366526139",
+      "label": "卡塔户外沙发",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10024393575679",
+      "label": "桌椅-昂克",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10024393794921",
+      "label": "桌椅-洛佩斯",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10024394701729",
+      "label": "X7-M",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10024403819220",
+      "label": "桌椅-波尔多升级",
+      "level": "good",
+      "gmv": 0,
+      "spend": 2.5200000000000005,
+      "anomalies": 0
+    },
+    {
+      "spu": "10024408074392",
+      "label": "休闲沙发-坦娜",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10024409440215",
+      "label": "阳台-伊丽",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10024422729080",
+      "label": "黛比户外沙发",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10024423822895",
+      "label": "多卡尔户外沙发",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10024445941744",
+      "label": "北欧系列沙发椅",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10024474626209",
+      "label": "流水茶桌",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10024493402354",
+      "label": "阳台-艾米",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 3
+    },
+    {
+      "spu": "10024558247198",
+      "label": "伞-双杆罗马伞",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 1.44,
+      "anomalies": 2
+    },
+    {
+      "spu": "10024644335697",
+      "label": "桌椅-木纹马里亚",
+      "level": "good",
+      "gmv": 0,
+      "spend": 186.69000000000003,
+      "anomalies": 0
+    },
+    {
+      "spu": "10024676425386",
+      "label": "凉亭-蝴蝶蓬",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10024709078892",
+      "label": "茶桌-香茗茶桌",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 3
+    },
+    {
+      "spu": "10024722981900",
+      "label": "电动卷帘",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10024794630966",
+      "label": "桌椅-克兰斯&克里斯",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.8600000000000001,
+      "anomalies": 0
+    },
+    {
+      "spu": "10024835542373",
+      "label": "庭院灯-裂纹灯",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10024835946894",
+      "label": "庭院灯-荧荧小星星灯",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10024873669764",
+      "label": "阳台-林顿火锅桌",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.54,
+      "anomalies": 0
+    },
+    {
+      "spu": "10024900802460",
+      "label": "凉亭-牡丹亭",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.99,
+      "anomalies": 0
+    },
+    {
+      "spu": "10024935402000",
+      "label": "阳台-奶油马赛",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 381.35,
+      "anomalies": 1
+    },
+    {
+      "spu": "10025068049922",
+      "label": "法拉利卷帘",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10025149085623",
+      "label": "茶桌 忆江南",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10025149580449",
+      "label": "茶桌-云香台",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10025160854976",
+      "label": "茶桌 桃花影",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10025181768892",
+      "label": "烤火炉 泰瑞斯",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10025186140686",
+      "label": "凉亭-颐和亭",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.1,
+      "anomalies": 2
+    },
+    {
+      "spu": "10025227565180",
+      "label": "桌椅-科托尔香槟色",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.76,
+      "anomalies": 2
+    },
+    {
+      "spu": "10025237253329",
+      "label": "阳台-烟云",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10025249549241",
+      "label": "阳台-马赛火锅桌",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10025348501422",
+      "label": "茶桌-江南春",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10025451936387",
+      "label": "阳台-夏至",
+      "level": "good",
+      "gmv": 0,
+      "spend": 2.4400000000000004,
+      "anomalies": 0
+    },
+    {
+      "spu": "10025517434183",
+      "label": "伞-欧版大尺寸",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10025539172727",
+      "label": "桌椅-圣托里尼",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 8.18,
+      "anomalies": 1
+    },
+    {
+      "spu": "10025583946481",
+      "label": "烧烤炉-防水罩",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10025585456565",
+      "label": "烧烤炉-陶瓷炉",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10025619704875",
+      "label": "烧烤炉-烟囱烧烤炉",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10025636865936",
+      "label": "伞-悉尼美国布",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10025656672740",
+      "label": "阳台-洛佩斯",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10025662853446",
+      "label": "阳台-马莱",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.6800000000000002,
+      "anomalies": 0
+    },
+    {
+      "spu": "10025674351917",
+      "label": "凉亭-白色观星阁",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10025714471194",
+      "label": "凉亭-清辉阁",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10025827954228",
+      "label": "遮阳棚-双开棚",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 19.25,
+      "anomalies": 1
+    },
+    {
+      "spu": "10025856703997",
+      "label": "凉亭-茗月阁",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10025899063666",
+      "label": "桌椅-秋水",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.25,
+      "anomalies": 0
+    },
+    {
+      "spu": "10025930995748",
+      "label": "阳台-奶油烟云",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10025943788756",
+      "label": "秋千-汉斯",
+      "level": "good",
+      "gmv": 0,
+      "spend": 4.96,
+      "anomalies": 0
+    },
+    {
+      "spu": "10025999963452",
+      "label": "桌椅-铸铝雕刻",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10026032983880",
+      "label": "阳台-里奇菲尔德",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.3399999999999999,
+      "anomalies": 0
+    },
+    {
+      "spu": "10026037910478",
+      "label": "午休椅-配件",
+      "level": "good",
+      "gmv": 119,
+      "spend": 0,
+      "anomalies": 5
+    },
+    {
+      "spu": "10026065175490",
+      "label": "阳台-庞克电陶炉",
+      "level": "good",
+      "gmv": 0,
+      "spend": 173.64999999999998,
+      "anomalies": 0
+    },
+    {
+      "spu": "10026091880710",
+      "label": "阳台-白色曼哈顿星巴克",
+      "level": "good",
+      "gmv": 0,
+      "spend": 3.3600000000000003,
+      "anomalies": 2
+    },
+    {
+      "spu": "10026092051591",
+      "label": "秋千-晚棠",
+      "level": "good",
+      "gmv": 0,
+      "spend": 3.79,
+      "anomalies": 0
+    },
+    {
+      "spu": "10026183913265",
+      "label": "飞佛卷帘",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10026284727658",
+      "label": "桌椅-库迪",
+      "level": "good",
+      "gmv": 0,
+      "spend": 2.16,
+      "anomalies": 0
+    },
+    {
+      "spu": "10026324381291",
+      "label": "阳台-清怡",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10026386051584",
+      "label": "凉亭-星光蓬玻璃门",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 11.76,
+      "anomalies": 2
+    },
+    {
+      "spu": "10026438243598",
+      "label": "秋千-晚晴",
+      "level": "good",
+      "gmv": 0,
+      "spend": 20.41,
+      "anomalies": 0
+    },
+    {
+      "spu": "10026528006162",
+      "label": "摇椅-檀花合金钢",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.98,
+      "anomalies": 0
+    },
+    {
+      "spu": "10026538874509",
+      "label": "遮阳棚-单开x2",
+      "level": "good",
+      "gmv": 0,
+      "spend": 2.37,
+      "anomalies": 2
+    },
+    {
+      "spu": "10026642297727",
+      "label": "茶桌-大茶桌综合",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10026650574814",
+      "label": "秋千-伊凡",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10026924168657",
+      "label": "午休椅-维娜",
+      "level": "good",
+      "gmv": 0,
+      "spend": 2.12,
+      "anomalies": 2
+    },
+    {
+      "spu": "10027172886803",
+      "label": "户外沙发-极简沙发",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.5799999999999998,
+      "anomalies": 0
+    },
+    {
+      "spu": "10027179781630",
+      "label": "伞-挪威吊伞",
+      "level": "good",
+      "gmv": 4388.7,
+      "spend": 2.8200000000000003,
+      "anomalies": 5
+    },
+    {
+      "spu": "10027243078159",
+      "label": "阳台-马赛围炉",
+      "level": "good",
+      "gmv": 0,
+      "spend": 102.92,
+      "anomalies": 0
+    },
+    {
+      "spu": "10027492692526",
+      "label": "摇椅-摇椅配件",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10027676219564",
+      "label": "地毯-兰登",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10027798586345",
+      "label": "桌椅-防尘罩",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.1,
+      "anomalies": 0
+    },
+    {
+      "spu": "10027940539447",
+      "label": "躺床-索菲亚",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.74,
+      "anomalies": 1
+    },
+    {
+      "spu": "10028022665129",
+      "label": "桌椅-伊丽",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.73,
+      "anomalies": 0
+    },
+    {
+      "spu": "10028143314180",
+      "label": "吊篮-维尔&伊芙",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.30000000000000004,
+      "anomalies": 1
+    },
+    {
+      "spu": "10028157778789",
+      "label": "遮阳棚-T3",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10028243845998",
+      "label": "茶桌-小香风",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10028256640928",
+      "label": "摇椅-梦罗",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10028268874863",
+      "label": "阳台-小香风",
+      "level": "good",
+      "gmv": 0,
+      "spend": 5.02,
+      "anomalies": 0
+    },
+    {
+      "spu": "10028300065733",
+      "label": "凉亭-谷木凉亭",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10028337005727",
+      "label": "电陶炉配件",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 2.02,
+      "anomalies": 1
+    },
+    {
+      "spu": "10028526986291",
+      "label": "遮阳棚-Q3大尺寸",
+      "level": "good",
+      "gmv": 0,
+      "spend": 7.360000000000001,
+      "anomalies": 0
+    },
+    {
+      "spu": "10028681642256",
+      "label": "吊篮-泰斯",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10028897026414",
+      "label": "阳台-清欢",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 4.37,
+      "anomalies": 1
+    },
+    {
+      "spu": "10028960073878",
+      "label": "伞-稻草伞",
+      "level": "good",
+      "gmv": 758.97,
+      "spend": 2.88,
+      "anomalies": 3
+    },
+    {
+      "spu": "10028960519992",
+      "label": "伞-云川",
+      "level": "good",
+      "gmv": 0,
+      "spend": 2.94,
+      "anomalies": 0
+    },
+    {
+      "spu": "10028983440964",
+      "label": "吊篮-轻舒",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10029125114006",
+      "label": "遮阳棚-M7",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 1.56,
+      "anomalies": 1
+    },
+    {
+      "spu": "10029164364958",
+      "label": "阳台-圣乔治",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 3
+    },
+    {
+      "spu": "10029457081578",
+      "label": "伞-墨尔本",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.2000000000000002,
+      "anomalies": 0
+    },
+    {
+      "spu": "10029477000019",
+      "label": "午休椅-江南",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 2.04,
+      "anomalies": 1
+    },
+    {
+      "spu": "10029909102401",
+      "label": "桌椅-海拉尔",
+      "level": "good",
+      "gmv": 0,
+      "spend": 15.660000000000002,
+      "anomalies": 0
+    },
+    {
+      "spu": "10029939859414",
+      "label": "沙发-圣托里尼",
+      "level": "good",
+      "gmv": 0,
+      "spend": 7.2,
+      "anomalies": 0
+    },
+    {
+      "spu": "10029965419887",
+      "label": "阳台-贝利",
+      "level": "good",
+      "gmv": 0,
+      "spend": 2.8,
+      "anomalies": 0
+    },
+    {
+      "spu": "10029966946731",
+      "label": "阳台-莫克西",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 3
+    },
+    {
+      "spu": "10029967174649",
+      "label": "沙发椅-悠梦",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.49,
+      "anomalies": 1
+    },
+    {
+      "spu": "10030097415705",
+      "label": "阳台-圣托里尼",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.02,
+      "anomalies": 0
+    },
+    {
+      "spu": "10030107429805",
+      "label": "阳台-云居",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.38,
+      "anomalies": 0
+    },
+    {
+      "spu": "10030138554021",
+      "label": "阳台-金克斯",
+      "level": "good",
+      "gmv": 0,
+      "spend": 6.18,
+      "anomalies": 0
+    },
+    {
+      "spu": "10030197588693",
+      "label": "桌椅-迪斯科",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10030216465172",
+      "label": "阳台-檀影",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.37,
+      "anomalies": 4
+    },
+    {
+      "spu": "10030233214511",
+      "label": "伞-喜茶美国布",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10030434024334",
+      "label": "伞-慕尼黑",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10030545940793",
+      "label": "伞-维多利亚",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10030547764799",
+      "label": "阳台-铸铝2+1",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10030764619722",
+      "label": "阳台-爱琳",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.44,
+      "anomalies": 0
+    },
+    {
+      "spu": "10031757491170",
+      "label": "沙发-托斯卡纳",
+      "level": "good",
+      "gmv": 0,
+      "spend": 25.770000000000003,
+      "anomalies": 0
+    },
+    {
+      "spu": "10031907227502",
+      "label": "桌椅-普罗旺斯",
+      "level": "good",
+      "gmv": 0,
+      "spend": 4.640000000000001,
+      "anomalies": 0
+    },
+    {
+      "spu": "10031951942458",
+      "label": "阳台-马赛围炉烤肉",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10032032897393",
+      "label": "伞-云川",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10032034914968",
+      "label": "伞-云川",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10032094504534",
+      "label": "阳台-长安",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 87.41999999999999,
+      "anomalies": 0
+    },
+    {
+      "spu": "10032095781013",
+      "label": "阳台-云居沙发椅",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10032096122845",
+      "label": "阳台-云居折叠椅",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10032120751315",
+      "label": "秋千-缪斯",
+      "level": "good",
+      "gmv": 0,
+      "spend": 4.050000000000001,
+      "anomalies": 0
+    },
+    {
+      "spu": "10032121544000",
+      "label": "遮阳棚-Y7",
+      "level": "good",
+      "gmv": 0,
+      "spend": 7.18,
+      "anomalies": 0
+    },
+    {
+      "spu": "10032344095174",
+      "label": "桌椅-托斯卡纳",
+      "level": "good",
+      "gmv": 0,
+      "spend": 145.52,
+      "anomalies": 0
+    },
+    {
+      "spu": "10032347776963",
+      "label": "凉亭-观星阁06",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10032350452835",
+      "label": "阳台-贝蒂吧椅",
+      "level": "good",
+      "gmv": 5000,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10032365456705",
+      "label": "茶桌-庞克02",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 1.59,
+      "anomalies": 2
+    },
+    {
+      "spu": "10032667164548",
+      "label": "茶桌-山月茶11",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10032667680117",
+      "label": "凉亭-阳光房04",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10032668006255",
+      "label": "茶桌-山月茶12",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.48,
+      "anomalies": 2
+    },
+    {
+      "spu": "10032688194633",
+      "label": "茶桌-梦雨23",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10032688484538",
+      "label": "茶桌-梦雨25",
+      "level": "good",
+      "gmv": 0,
+      "spend": 2.37,
+      "anomalies": 0
+    },
+    {
+      "spu": "10032689598039",
+      "label": "茶桌-梦雨28",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10032689963838",
+      "label": "遮阳棚15",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10032701129151",
+      "label": "洗手台",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10032701196171",
+      "label": "午休椅-理查16",
+      "level": "good",
+      "gmv": 0,
+      "spend": 4.11,
+      "anomalies": 0
+    },
+    {
+      "spu": "10032701449176",
+      "label": "遮阳棚17",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10032703918600",
+      "label": "遮阳棚21",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10032725808341",
+      "label": "凉亭-帝王阁02",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10032727580564",
+      "label": "沙发椅-檀花17",
+      "level": "good",
+      "gmv": 0,
+      "spend": 7.21,
+      "anomalies": 0
+    },
+    {
+      "spu": "10032843324683",
+      "label": "伞-欧版（分链接）",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 3
+    },
+    {
+      "spu": "10032844560090",
+      "label": "伞-欧版（分链接）",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 3
+    },
+    {
+      "spu": "10032845896212",
+      "label": "阳台-蒂娜长桌80*60",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10032845920263",
+      "label": "阳台-长安副",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10032846298794",
+      "label": "阳台-马赛镀锌电磁炉",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10032846690585",
+      "label": "阳台-莱恩",
+      "level": "good",
+      "gmv": 0,
+      "spend": 2.99,
+      "anomalies": 3
+    },
+    {
+      "spu": "10032847192351",
+      "label": "阳台-沉香副",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.54,
+      "anomalies": 1
+    },
+    {
+      "spu": "10032859851244",
+      "label": "阳台-马赛奶油白综合3",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10032860890339",
+      "label": "阳台-马赛奶油白综合",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 4.78,
+      "anomalies": 2
+    },
+    {
+      "spu": "10032860962322",
+      "label": "阳台-马赛奶油白综合2",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10032881176890",
+      "label": "凉亭-星辰阁142",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.34,
+      "anomalies": 1
+    },
+    {
+      "spu": "10032987071447",
+      "label": "桌椅-米尔",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.2000000000000002,
+      "anomalies": 0
+    },
+    {
+      "spu": "10033091081649",
+      "label": "桌椅-波尔多桌椅",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.1,
+      "anomalies": 1
+    },
+    {
+      "spu": "10033126083584",
+      "label": "桌椅-塑木单桌",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10033296360749",
+      "label": "遮阳棚-Y2",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.79,
+      "anomalies": 2
+    },
+    {
+      "spu": "10033482790657",
+      "label": "伞-双头云月",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10033786829356",
+      "label": "桌椅-奥利维亚",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 1.43,
+      "anomalies": 1
+    },
+    {
+      "spu": "10033788885056",
+      "label": "阳台-马赛餐桌",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10033861114159",
+      "label": "伞-云川",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10034046909515",
+      "label": "隔断卷帘",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10034129065625",
+      "label": "吊篮-孔雀",
+      "level": "good",
+      "gmv": 0,
+      "spend": 2.2700000000000005,
+      "anomalies": 0
+    },
+    {
+      "spu": "10034660587814",
+      "label": "U8",
+      "level": "good",
+      "gmv": 0,
+      "spend": 17.259999999999998,
+      "anomalies": 1
+    },
+    {
+      "spu": "10034662791600",
+      "label": "户外洗手台",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10034662957691",
+      "label": "户外洗手台",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10035232723597",
+      "label": "伞-欧版预埋",
+      "level": "good",
+      "gmv": 2651.87,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10035475891484",
+      "label": "海拉尔沙发",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 16.2,
+      "anomalies": 1
+    },
+    {
+      "spu": "10035541789653",
+      "label": "伞-预埋悉尼",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10035553550330",
+      "label": "桌椅-爱琴海",
+      "level": "good",
+      "gmv": 0,
+      "spend": 2.5300000000000002,
+      "anomalies": 0
+    },
+    {
+      "spu": "10035856678871",
+      "label": "秋千-梦云",
+      "level": "good",
+      "gmv": 0,
+      "spend": 2.1100000000000003,
+      "anomalies": 0
+    },
+    {
+      "spu": "10036026093689",
+      "label": "阳台-烟波商业",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10036204413849",
+      "label": "桌椅-大马赛餐桌",
+      "level": "good",
+      "gmv": 0,
+      "spend": 3.4400000000000004,
+      "anomalies": 0
+    },
+    {
+      "spu": "10036324086148",
+      "label": "伞-Abba中柱伞",
+      "level": "good",
+      "gmv": 169.15,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10222688069",
+      "label": "桌椅-铸铝伊丽莎白",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 1.2899999999999998,
+      "anomalies": 1
+    },
+    {
+      "spu": "10228881286",
+      "label": "伞-上海伞",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10238625341",
+      "label": "躺床-米兰",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.23,
+      "anomalies": 4
+    },
+    {
+      "spu": "10393256665",
+      "label": "伞-美线中柱伞",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10538206867",
+      "label": "帐篷秋千M",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.7999999999999999,
+      "anomalies": 1
+    },
+    {
+      "spu": "10538329047",
+      "label": "秋千-巴拿马",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.3599999999999999,
+      "anomalies": 0
+    },
+    {
+      "spu": "10540452556",
+      "label": "伞-小米兰",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.2,
+      "anomalies": 0
+    },
+    {
+      "spu": "10540497689",
+      "label": "伞-慕尼黑&卢森堡",
+      "level": "good",
+      "gmv": 0,
+      "spend": 2.44,
+      "anomalies": 1
+    },
+    {
+      "spu": "10540528092",
+      "label": "伞-海拉尔",
+      "level": "good",
+      "gmv": 0,
+      "spend": 104.21,
+      "anomalies": 0
+    },
+    {
+      "spu": "10540710050",
+      "label": "伞-小罗马灯泡伞",
+      "level": "warn",
+      "gmv": 828.75,
+      "spend": 175.04,
+      "anomalies": 1
+    },
+    {
+      "spu": "10544044238",
+      "label": "凉亭-阳光房",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10609250172",
+      "label": "伞-玻纤中柱伞",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10611210393",
+      "label": "冰咖啡秋千",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.8500000000000003,
+      "anomalies": 0
+    },
+    {
+      "spu": "10612035043",
+      "label": "公园椅-加达",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.1,
+      "anomalies": 3
+    },
+    {
+      "spu": "10612063873",
+      "label": "公园椅-清河木",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10612147426",
+      "label": "公园椅-黄石",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.5,
+      "anomalies": 0
+    },
+    {
+      "spu": "10614475882",
+      "label": "公园椅-海德",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10615131864",
+      "label": "桌椅-波尔多",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 11.61,
+      "anomalies": 1
+    },
+    {
+      "spu": "10628460075",
+      "label": "伞-大米兰",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.26,
+      "anomalies": 2
+    },
+    {
+      "spu": "10628573243",
+      "label": "伞-欧版",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 494.63,
+      "anomalies": 0
+    },
+    {
+      "spu": "10630871210",
+      "label": "伞-帝王伞",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "10634923618",
+      "label": "秋千-红豆",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.8700000000000001,
+      "anomalies": 3
+    },
+    {
+      "spu": "10635251263",
+      "label": "秋千-克莱",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.53,
+      "anomalies": 1
+    },
+    {
+      "spu": "10638278191",
+      "label": "桌椅-星巴克",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 17.28,
+      "anomalies": 0
+    },
+    {
+      "spu": "10650292283",
+      "label": "伞-中柱伞搭配桌椅",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 3
+    },
+    {
+      "spu": "10656378283",
+      "label": "蚕豆",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 129.60000000000002,
+      "anomalies": 1
+    },
+    {
+      "spu": "10656430691",
+      "label": "吊篮-细藤水滴",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.2,
+      "anomalies": 1
+    },
+    {
+      "spu": "10659065428",
+      "label": "桌椅-圣保罗",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 1.83,
+      "anomalies": 1
+    },
+    {
+      "spu": "10659413534",
+      "label": "桌椅-若水如歌H",
+      "level": "good",
+      "gmv": 0,
+      "spend": 2.1100000000000003,
+      "anomalies": 0
+    },
+    {
+      "spu": "10667711295",
+      "label": "伞-小罗马伞",
+      "level": "good",
+      "gmv": 0,
+      "spend": 9.240000000000002,
+      "anomalies": 0
+    },
+    {
+      "spu": "10684803729",
+      "label": "桌椅-里奇菲尔德",
+      "level": "good",
+      "gmv": 0,
+      "spend": 5.07,
+      "anomalies": 0
+    },
+    {
+      "spu": "10715413970",
+      "label": "阳台-折叠波尔多",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "10754149722",
+      "label": "桌椅-曼哈顿",
+      "level": "good",
+      "gmv": 0,
+      "spend": 553.61,
+      "anomalies": 0
+    },
+    {
+      "spu": "10764394223",
+      "label": "伞-超大罗马伞",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.86,
+      "anomalies": 2
+    },
+    {
+      "spu": "10777450646",
+      "label": "公园椅-六达",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.4,
+      "anomalies": 0
+    },
+    {
+      "spu": "10777857520",
+      "label": "公园椅-哥特",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "10811453453",
+      "label": "枫叶吊篮M",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 1.06,
+      "anomalies": 4
+    },
+    {
+      "spu": "10811500860",
+      "label": "蚕豆吊篮M",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.7000000000000001,
+      "anomalies": 0
+    },
+    {
+      "spu": "10999393132",
+      "label": "巴塞罗那秋千L",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.56,
+      "anomalies": 2
+    },
+    {
+      "spu": "10999461693",
+      "label": "秋千-斯特林材质",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.17,
+      "anomalies": 0
+    },
+    {
+      "spu": "11005442456",
+      "label": "伞-大弯伞&双弯伞",
+      "level": "good",
+      "gmv": 0,
+      "spend": 5.589999999999999,
+      "anomalies": 1
+    },
+    {
+      "spu": "11027933533",
+      "label": "伞-地中海香蕉伞",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 3
+    },
+    {
+      "spu": "11062965366",
+      "label": "桌椅-美藤双管",
+      "level": "good",
+      "gmv": 0,
+      "spend": 2.18,
+      "anomalies": 0
+    },
+    {
+      "spu": "11087746851",
+      "label": "伞-欧版美国咖",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 1.09,
+      "anomalies": 3
+    },
+    {
+      "spu": "11123704535",
+      "label": "凉亭-丹尼葡萄架",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 70.02,
+      "anomalies": 1
+    },
+    {
+      "spu": "11205182653",
+      "label": "凉亭-罗马帐篷",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.6799999999999999,
+      "anomalies": 0
+    },
+    {
+      "spu": "11206384181",
+      "label": "桌椅-网布椅布拉格",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "11508210491",
+      "label": "阳台-檀花",
+      "level": "good",
+      "gmv": 0,
+      "spend": 2.48,
+      "anomalies": 0
+    },
+    {
+      "spu": "11546203353",
+      "label": "诺尔曼沙发",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "11546238848",
+      "label": "埃尔曼沙发",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.4,
+      "anomalies": 3
+    },
+    {
+      "spu": "11546474366",
+      "label": "桌椅-海迪森",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.9200000000000002,
+      "anomalies": 0
+    },
+    {
+      "spu": "11555485017",
+      "label": "桌椅-迪亚伸缩桌",
+      "level": "good",
+      "gmv": 0,
+      "spend": 7.119999999999999,
+      "anomalies": 0
+    },
+    {
+      "spu": "11619076576",
+      "label": "凉亭-多功能葡萄架",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.5900000000000001,
+      "anomalies": 2
+    },
+    {
+      "spu": "11712420070",
+      "label": "桌椅-赛林圆背椅",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.22,
+      "anomalies": 1
+    },
+    {
+      "spu": "11712470205",
+      "label": "伞-圣保罗&海拉尔",
+      "level": "good",
+      "gmv": 0,
+      "spend": 94.47999999999999,
+      "anomalies": 0
+    },
+    {
+      "spu": "11728354227",
+      "label": "秋千-檀花躺床秋千",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.8200000000000001,
+      "anomalies": 1
+    },
+    {
+      "spu": "11728386337",
+      "label": "西西里秋千M",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.8400000000000001,
+      "anomalies": 0
+    },
+    {
+      "spu": "11772756422",
+      "label": "桌椅-姆巴斐",
+      "level": "good",
+      "gmv": 0,
+      "spend": 5.35,
+      "anomalies": 0
+    },
+    {
+      "spu": "11772847431",
+      "label": "桌椅-姆巴斐",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.8200000000000003,
+      "anomalies": 0
+    },
+    {
+      "spu": "11799929224",
+      "label": "公园椅-菱形网格",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.3,
+      "anomalies": 1
+    },
+    {
+      "spu": "11801748675",
+      "label": "公园椅-北欧简约",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "11804507057",
+      "label": "劳伦斯升级公园椅",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.38,
+      "anomalies": 2
+    },
+    {
+      "spu": "11807279595",
+      "label": "摇椅-公园摇椅",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.4,
+      "anomalies": 1
+    },
+    {
+      "spu": "12256611949",
+      "label": "阳台-云顶乌龙",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 5.42,
+      "anomalies": 2
+    },
+    {
+      "spu": "12324601796",
+      "label": "沙发椅-懒人沙发",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.74,
+      "anomalies": 1
+    },
+    {
+      "spu": "12540880066",
+      "label": "阳台-曼兹",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.33,
+      "anomalies": 0
+    },
+    {
+      "spu": "12564167124",
+      "label": "老船木茶桌",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "12590365354",
+      "label": "阳台-曼哈顿2+1",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.6799999999999999,
+      "anomalies": 1
+    },
+    {
+      "spu": "12590749628",
+      "label": "沙发椅-皮质懒人沙发",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "12611904877",
+      "label": "阳台-贝宁",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.1,
+      "anomalies": 1
+    },
+    {
+      "spu": "12611989406",
+      "label": "摇椅-哈里斯",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.4,
+      "anomalies": 0
+    },
+    {
+      "spu": "12803292110",
+      "label": "伞-底座",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "13066441696",
+      "label": "桌椅-达米尼",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.31,
+      "anomalies": 2
+    },
+    {
+      "spu": "13132286367",
+      "label": "蚕豆吊篮",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.6799999999999999,
+      "anomalies": 0
+    },
+    {
+      "spu": "13211219348",
+      "label": "户外沙发-弗吉尼",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "13342832915",
+      "label": "贝琳达秋千H",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.9799999999999999,
+      "anomalies": 0
+    },
+    {
+      "spu": "14025718303",
+      "label": "秋千-威尼斯",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 38.440000000000005,
+      "anomalies": 1
+    },
+    {
+      "spu": "14026289166",
+      "label": "迪安绳编秋千L  圣奥秋千",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "14026551972",
+      "label": "组合动力秋千H",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.97,
+      "anomalies": 1
+    },
+    {
+      "spu": "14031097526",
+      "label": "吊篮-波浪",
+      "level": "good",
+      "gmv": 0,
+      "spend": 7.15,
+      "anomalies": 0
+    },
+    {
+      "spu": "14031284184",
+      "label": "冰咖啡吊椅秋千L",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "14055077882",
+      "label": "桌椅-美式星巴克",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "14055676044",
+      "label": "桌椅-贝宁",
+      "level": "good",
+      "gmv": 0,
+      "spend": 3.5,
+      "anomalies": 3
+    },
+    {
+      "spu": "14071046063",
+      "label": "伞-欧版多伦多",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "14071467143",
+      "label": "伞-墙壁伞",
+      "level": "good",
+      "gmv": 0,
+      "spend": 2.9000000000000004,
+      "anomalies": 0
+    },
+    {
+      "spu": "14072177220",
+      "label": "伞-仿木纹中柱伞",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "14073855583",
+      "label": "班哈吊篮M",
+      "level": "good",
+      "gmv": 0,
+      "spend": 17.32,
+      "anomalies": 0
+    },
+    {
+      "spu": "14073889747",
+      "label": "卡夫卡吊篮H",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.1,
+      "anomalies": 0
+    },
+    {
+      "spu": "14074156654",
+      "label": "伞-凯撒伞",
+      "level": "good",
+      "gmv": 0,
+      "spend": 68.03,
+      "anomalies": 0
+    },
+    {
+      "spu": "14074232691",
+      "label": "伞-迪拜伞",
+      "level": "good",
+      "gmv": 0,
+      "spend": 51.489999999999995,
+      "anomalies": 0
+    },
+    {
+      "spu": "14074985150",
+      "label": "桌椅-藤编椅综合",
+      "level": "good",
+      "gmv": 0,
+      "spend": 2.1,
+      "anomalies": 0
+    },
+    {
+      "spu": "14075026023",
+      "label": "桌椅-方背椅",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 3
+    },
+    {
+      "spu": "14075050345",
+      "label": "桌椅-藤编单椅H",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "14075163094",
+      "label": "桌椅-尼西尔",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.93,
+      "anomalies": 2
+    },
+    {
+      "spu": "14075202109",
+      "label": "桌椅-比加达",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.92,
+      "anomalies": 2
+    },
+    {
+      "spu": "14075260090",
+      "label": "桌椅-赛迦",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.38,
+      "anomalies": 0
+    },
+    {
+      "spu": "14075297820",
+      "label": "桌椅-瑞贝卡",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 2.26,
+      "anomalies": 1
+    },
+    {
+      "spu": "14075992052",
+      "label": "沙发-巧克力",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "14078677327",
+      "label": "泰姬圆床",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.24,
+      "anomalies": 3
+    },
+    {
+      "spu": "14078679511",
+      "label": "湄南沙发",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.1,
+      "anomalies": 1
+    },
+    {
+      "spu": "14080271017",
+      "label": "阳台-收纳方",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "14080467485",
+      "label": "阳台-圣兰",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 20.71,
+      "anomalies": 1
+    },
+    {
+      "spu": "14080710188",
+      "label": "阳台-贝壳",
+      "level": "good",
+      "gmv": 0,
+      "spend": 5.33,
+      "anomalies": 0
+    },
+    {
+      "spu": "14080711857",
+      "label": "阳台-单椅",
+      "level": "good",
+      "gmv": 0,
+      "spend": 2.52,
+      "anomalies": 0
+    },
+    {
+      "spu": "14080851164",
+      "label": "沙发-姆斯",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 35.61,
+      "anomalies": 4
+    },
+    {
+      "spu": "14083058266",
+      "label": "阳台-曼哈顿",
+      "level": "good",
+      "gmv": 0,
+      "spend": 3.82,
+      "anomalies": 0
+    },
+    {
+      "spu": "14083062801",
+      "label": "桌椅-铝合金桌综合",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "14083135971",
+      "label": "阳台-艾格&伽罗",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.1,
+      "anomalies": 2
+    },
+    {
+      "spu": "14083139644",
+      "label": "阳台-摩纳哥",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 2.75,
+      "anomalies": 1
+    },
+    {
+      "spu": "14083497832",
+      "label": "阳台-贝林",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.63,
+      "anomalies": 3
+    },
+    {
+      "spu": "14083497836",
+      "label": "阳台-折叠桌",
+      "level": "warn",
+      "gmv": 186.75,
+      "spend": 0,
+      "anomalies": 4
+    },
+    {
+      "spu": "14083502406",
+      "label": "阳台-格萨柚木",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "14083616797",
+      "label": "桌椅-金翠楼台柚木",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.30000000000000004,
+      "anomalies": 1
+    },
+    {
+      "spu": "14083624125",
+      "label": "桌椅-萨格柚木",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 1.07,
+      "anomalies": 1
+    },
+    {
+      "spu": "14083731493",
+      "label": "桌椅-波尔多",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.98,
+      "anomalies": 0
+    },
+    {
+      "spu": "14083732195",
+      "label": "桌椅-椅子综合",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "14083734073",
+      "label": "桌椅-条纹波尔多",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "14084120291",
+      "label": "桌椅-凯迪",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "14084121855",
+      "label": "桌椅-库伊",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.30000000000000004,
+      "anomalies": 1
+    },
+    {
+      "spu": "14084123942",
+      "label": "桌椅-沙发椅综合",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.24,
+      "anomalies": 1
+    },
+    {
+      "spu": "14084125817",
+      "label": "桌椅-菲特塑木",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "14084171061",
+      "label": "桌椅-莫克西",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.23,
+      "anomalies": 0
+    },
+    {
+      "spu": "14084173354",
+      "label": "桌椅-诺娃",
+      "level": "good",
+      "gmv": 0,
+      "spend": 4.15,
+      "anomalies": 2
+    },
+    {
+      "spu": "14084704260",
+      "label": "凉亭-葡萄架",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "14084737226",
+      "label": "凉亭-实木凉亭",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.29,
+      "anomalies": 2
+    },
+    {
+      "spu": "14084866298",
+      "label": "凉亭-凉亭综合",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.3,
+      "anomalies": 1
+    },
+    {
+      "spu": "14084908188",
+      "label": "躺床-休闲编藤",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.4,
+      "anomalies": 1
+    },
+    {
+      "spu": "14084989941",
+      "label": "遮阳棚-X5",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.7700000000000002,
+      "anomalies": 0
+    },
+    {
+      "spu": "14085087206",
+      "label": "凉亭-丹尼葡萄架L",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "14085192786",
+      "label": "遮阳棚-X4",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.2400000000000002,
+      "anomalies": 0
+    },
+    {
+      "spu": "14085193399",
+      "label": "遮阳棚-X8全盒",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.9,
+      "anomalies": 2
+    },
+    {
+      "spu": "14085194585",
+      "label": "遮阳棚-X7全盒",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 121.6,
+      "anomalies": 1
+    },
+    {
+      "spu": "14085195057",
+      "label": "凉亭-停车帐篷",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.04,
+      "anomalies": 1
+    },
+    {
+      "spu": "14085198629",
+      "label": "遮阳棚-T2",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 1.37,
+      "anomalies": 3
+    },
+    {
+      "spu": "14085400031",
+      "label": "午休椅-乔伊",
+      "level": "good",
+      "gmv": 0,
+      "spend": 5.12,
+      "anomalies": 0
+    },
+    {
+      "spu": "14085522263",
+      "label": "丹尼尔摇椅L",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.1,
+      "anomalies": 1
+    },
+    {
+      "spu": "14085522531",
+      "label": "摇椅-里奇菲尔德",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "14085522643",
+      "label": "达尔文摇椅L",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "14085525224",
+      "label": "摇椅-莱娅",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "14087917003",
+      "label": "摇椅-哥维那",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.6,
+      "anomalies": 0
+    },
+    {
+      "spu": "14088154446",
+      "label": "公园椅-休格",
+      "level": "warn",
+      "gmv": 1973.06,
+      "spend": 0,
+      "anomalies": 5
+    },
+    {
+      "spu": "14088162816",
+      "label": "公园椅-加达2",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.1,
+      "anomalies": 2
+    },
+    {
+      "spu": "14131226298",
+      "label": "伞-美版",
+      "level": "good",
+      "gmv": 0,
+      "spend": 2.73,
+      "anomalies": 2
+    },
+    {
+      "spu": "14134412945",
+      "label": "吊篮-戴斯双人",
+      "level": "good",
+      "gmv": 0,
+      "spend": 25.52,
+      "anomalies": 0
+    },
+    {
+      "spu": "14169047102",
+      "label": "桌椅-优君特M",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 1.8399999999999999,
+      "anomalies": 3
+    },
+    {
+      "spu": "14194723782",
+      "label": "CJ",
+      "level": "warn",
+      "gmv": 700,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "14228487107",
+      "label": "伞套",
+      "level": "good",
+      "gmv": 319.6,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "14308602283",
+      "label": "桌椅-马特尔塑木",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.35,
+      "anomalies": 0
+    },
+    {
+      "spu": "14308604431",
+      "label": "桌椅-升级马里亚",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.1,
+      "anomalies": 4
+    },
+    {
+      "spu": "14308614637",
+      "label": "桌椅-塑木",
+      "level": "good",
+      "gmv": 0,
+      "spend": 3.14,
+      "anomalies": 0
+    },
+    {
+      "spu": "14316231470",
+      "label": "阳台-波尔多",
+      "level": "good",
+      "gmv": 0,
+      "spend": 8.1,
+      "anomalies": 0
+    },
+    {
+      "spu": "14316545958",
+      "label": "阳台-收纳圆",
+      "level": "good",
+      "gmv": 0,
+      "spend": 16.02,
+      "anomalies": 0
+    },
+    {
+      "spu": "14320672314",
+      "label": "伞-木纹大罗马伞",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "14364966088",
+      "label": "桌椅-雷丁编藤",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 1.56,
+      "anomalies": 0
+    },
+    {
+      "spu": "14375909774",
+      "label": "桌椅-玻璃桌综合",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.2,
+      "anomalies": 1
+    },
+    {
+      "spu": "14395209690",
+      "label": "阳台-尤里卡",
+      "level": "good",
+      "gmv": 0,
+      "spend": 2.85,
+      "anomalies": 0
+    },
+    {
+      "spu": "14395248215",
+      "label": "阳台-维加斯",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "14395329918",
+      "label": "伞-定制中柱伞",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.55,
+      "anomalies": 1
+    },
+    {
+      "spu": "14395332411",
+      "label": "伞-定制斜边伞",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 0
+    },
+    {
+      "spu": "14468981876",
+      "label": "阳台-花雨间",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 136.39,
+      "anomalies": 1
+    },
+    {
+      "spu": "14469013239",
+      "label": "阳台-流云",
+      "level": "good",
+      "gmv": 0,
+      "spend": 3.7,
+      "anomalies": 0
+    },
+    {
+      "spu": "14469017851",
+      "label": "桌椅-流云HPL",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 2
+    },
+    {
+      "spu": "14469239098",
+      "label": "桌椅-莫迪斯",
+      "level": "good",
+      "gmv": 0,
+      "spend": 2,
+      "anomalies": 0
+    },
+    {
+      "spu": "14469242931",
+      "label": "阳台-密香沙发椅",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.61,
+      "anomalies": 0
+    },
+    {
+      "spu": "14514102778",
+      "label": "遮阳棚-X6",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.62,
+      "anomalies": 0
+    },
+    {
+      "spu": "14514245200",
+      "label": "遮阳棚-X3 3800",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.28,
+      "anomalies": 0
+    },
+    {
+      "spu": "14514310870",
+      "label": "遮阳棚-Q2",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 59.85999999999999,
+      "anomalies": 1
+    },
+    {
+      "spu": "14598978398",
+      "label": "阳台-仲夏",
+      "level": "good",
+      "gmv": 0,
+      "spend": 2,
+      "anomalies": 0
+    },
+    {
+      "spu": "14601111072",
+      "label": "秋千-杰贝尔",
+      "level": "good",
+      "gmv": 0,
+      "spend": 3.16,
+      "anomalies": 0
+    },
+    {
+      "spu": "14616151165",
+      "label": "桌椅-达尔文",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "anomalies": 1
+    },
+    {
+      "spu": "14616503383",
+      "label": "阳台-沉香",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 336.30999999999995,
+      "anomalies": 1
+    },
+    {
+      "spu": "14650497764",
+      "label": "桌椅-伯明翰塑木",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.44000000000000006,
+      "anomalies": 1
+    },
+    {
+      "spu": "14650504160",
+      "label": "桌椅-雷丁塑木",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.5,
+      "anomalies": 0
+    },
+    {
+      "spu": "14683502775",
+      "label": "阳台-贝宁&达米尼",
+      "level": "good",
+      "gmv": 0,
+      "spend": 1.46,
+      "anomalies": 0
+    }
+  ]
+}

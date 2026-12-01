@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "spu": "10538206867",
+    "label": "帐篷秋千M",
+    "source": "data/sku-detail/<SPU>.json",
+    "fields": [
+      "visitors",
+      "gmv",
+      "net",
+      "customers",
+      "add_customers",
+      "spend",
+      "inquiry",
+      "clicks",
+      "imps"
+    ],
+    "days": 7,
+    "baseline_window": 28,
+    "z_threshold": 3,
+    "data_end": "2026-11-15",
+    "cur_range": [
+      "2026-11-07",
+      "2026-11-15"
+    ],
+    "prev_range": [
+      "2026-10-24",
+      "2026-11-06"
+    ],
+    "note": "先按 SKU 汇总再算比率；退款=成交−净销售额；花费按跟单 SKU ID。"
+  },
+  "current": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 0.7999999999999999,
+    "visitors": 13,
+    "add_cart": 0,
+    "orders": 0,
+    "roi": 0,
+    "cart_rate": 0,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "previous": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 0.27,
+    "visitors": 8,
+    "add_cart": 0,
+    "orders": 0,
+    "roi": 0,
+    "cart_rate": 0,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "delta_pct": {
+    "gmv": null,
+    "net_sales": null,
+    "refund": null,
+    "ad_spend": 1.9629629629629626,
+    "visitors": 0.625,
+    "add_cart": null,
+    "orders": null,
+    "roi": null,
+    "cart_rate": null,
+    "refund_rate": null,
+    "cvr": null
+  },
+  "anomalies": [
+    {
+      "key": "visitors",
+      "name": "访客数",
+      "value": 5,
+      "mean": 1.1428571428571428,
+      "sd": 0.3563483225498991,
+      "z": 10.82408029745319,
+      "pct": 3.3750000000000004,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-11-11"
+    }
+  ],
+  "attribution": {
+    "total": 0,
+    "rows": [
+      {
+        "key": "加宽款帐篷秋千（配围纱围布）",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "檀花吊床秋千（配坐垫）",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      }
+    ]
+  },
+  "judgement": {
+    "level": "good",
+    "text": "1 项有利偏离。"
+  },
+  "prompt": "只改写下列已算好的结论，不重新计算：1 项有利偏离。；成交额 0.00，花费 0.80，访客 13；归因 加宽款帐篷秋千（配围纱围布） 0.00；檀花吊床秋千（配坐垫） 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
+  "narrative": "① 结论：1 项有利偏离。近 7 天成交额 ¥0.00，花费 ¥0.80，访客 13（环比 62.5%），ROI 0.00。\n② 可能原因：检测到 1 项显著偏离：访客数在 2026-11-11（z=10.82）；花费未停但成交为 0，问题更可能在链接/库存/流量端，而非预算被砍；仅用 SKU 明细 9 个字段，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 核对在售链接、库存与价格；花 ¥0.80 换 0 成交，建议先临时收紧该单品预算 3~5 天。"
+}

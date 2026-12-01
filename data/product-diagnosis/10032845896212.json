@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "spu": "10032845896212",
+    "label": "阳台-蒂娜长桌80*60",
+    "source": "data/sku-detail/<SPU>.json",
+    "fields": [
+      "visitors",
+      "gmv",
+      "net",
+      "customers",
+      "add_customers",
+      "spend",
+      "inquiry",
+      "clicks",
+      "imps"
+    ],
+    "days": 7,
+    "baseline_window": 28,
+    "z_threshold": 3,
+    "data_end": "2026-11-17",
+    "cur_range": [
+      "2026-09-16",
+      "2026-11-17"
+    ],
+    "prev_range": [
+      "2026-06-08",
+      "2026-09-10"
+    ],
+    "note": "先按 SKU 汇总再算比率；退款=成交−净销售额；花费按跟单 SKU ID。"
+  },
+  "current": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 0,
+    "visitors": 7,
+    "add_cart": 5,
+    "orders": 0,
+    "roi": null,
+    "cart_rate": 0.7142857142857143,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "previous": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 0,
+    "visitors": 18,
+    "add_cart": 1,
+    "orders": 0,
+    "roi": null,
+    "cart_rate": 0.05555555555555555,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "delta_pct": {
+    "gmv": null,
+    "net_sales": null,
+    "refund": null,
+    "ad_spend": null,
+    "visitors": -0.6111111111111112,
+    "add_cart": 4,
+    "orders": null,
+    "roi": null,
+    "cart_rate": 11.857142857142858,
+    "refund_rate": null,
+    "cvr": null
+  },
+  "anomalies": [
+    {
+      "key": "cart_rate",
+      "name": "加购率",
+      "value": 3,
+      "mean": 0.08974358974358973,
+      "sd": 0.27580496019538164,
+      "z": 10.55186392657612,
+      "pct": 32.42857142857143,
+      "goodUp": true,
+      "n": 26,
+      "good": true,
+      "date": "2026-11-11"
+    },
+    {
+      "key": "add_cart",
+      "name": "加购人数",
+      "value": 3,
+      "mean": 0.14285714285714285,
+      "sd": 0.35634832254989923,
+      "z": 8.017837257372731,
+      "pct": 20,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-11-11"
+    }
+  ],
+  "attribution": {
+    "total": 0,
+    "rows": [
+      {
+        "key": "木纹棕软包椅",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "原木色软包椅",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "原木色 藤编椅",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "深灰色 藤编椅",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "木纹棕 藤编椅",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      }
+    ]
+  },
+  "judgement": {
+    "level": "good",
+    "text": "2 项有利偏离。"
+  },
+  "prompt": "只改写下列已算好的结论，不重新计算：2 项有利偏离。；成交额 0.00，花费 0.00，访客 7；归因 木纹棕软包椅 0.00；原木色软包椅 0.00；原木色 藤编椅 0.00；深灰色 藤编椅 0.00；木纹棕 藤编椅 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
+  "narrative": "① 结论：2 项有利偏离。近 7 天成交额 ¥0.00，花费 ¥0.00，访客 7（环比 -61.1%），ROI —。\n② 可能原因：检测到 2 项显著偏离：加购率在 2026-11-11（z=10.55）、加购人数在 2026-11-11（z=8.02）；花费基本持平而访客明显减少，优先排查投放覆盖、关键词与人群是否收窄；加购率上升但访客下降，说明来的人仍有兴趣，但不足以形成订单；仅用 SKU 明细 9 个字段，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 检查推广计划的人群/关键词/时段是否被收窄，或流量转向了别的链接。"
+}

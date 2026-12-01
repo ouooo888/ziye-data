@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "spu": "10020935108000",
+    "label": "桌椅-雅各布",
+    "source": "data/sku-detail/<SPU>.json",
+    "fields": [
+      "visitors",
+      "gmv",
+      "net",
+      "customers",
+      "add_customers",
+      "spend",
+      "inquiry",
+      "clicks",
+      "imps"
+    ],
+    "days": 7,
+    "baseline_window": 28,
+    "z_threshold": 3,
+    "data_end": "2026-10-25",
+    "cur_range": [
+      "2026-08-31",
+      "2026-10-25"
+    ],
+    "prev_range": [
+      "2026-07-28",
+      "2026-08-30"
+    ],
+    "note": "先按 SKU 汇总再算比率；退款=成交−净销售额；花费按跟单 SKU ID。"
+  },
+  "current": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 0.77,
+    "visitors": 10,
+    "add_cart": 2,
+    "orders": 0,
+    "roi": 0,
+    "cart_rate": 0.2,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "previous": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 0,
+    "visitors": 12,
+    "add_cart": 1,
+    "orders": 0,
+    "roi": null,
+    "cart_rate": 0.08333333333333333,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "delta_pct": {
+    "gmv": null,
+    "net_sales": null,
+    "refund": null,
+    "ad_spend": null,
+    "visitors": -0.16666666666666666,
+    "add_cart": 1,
+    "orders": null,
+    "roi": null,
+    "cart_rate": 1.4000000000000004,
+    "refund_rate": null,
+    "cvr": null
+  },
+  "anomalies": [
+    {
+      "key": "cart_rate",
+      "name": "加购率",
+      "value": 1,
+      "mean": 0.028846153846153848,
+      "sd": 0.10786387432600121,
+      "z": 9.00351347679845,
+      "pct": 33.666666666666664,
+      "goodUp": true,
+      "n": 26,
+      "good": true,
+      "date": "2026-08-31"
+    },
+    {
+      "key": "ad_spend",
+      "name": "推广花费",
+      "value": 0.77,
+      "mean": 0.01892857142857143,
+      "sd": 0.10016058534744529,
+      "z": 7.498672516400041,
+      "pct": 39.679245283018865,
+      "goodUp": false,
+      "n": 28,
+      "good": false,
+      "date": "2026-09-01"
+    },
+    {
+      "key": "visitors",
+      "name": "访客数",
+      "value": 5,
+      "mean": 1.2857142857142858,
+      "sd": 0.7628961803617723,
+      "z": 4.868664714672403,
+      "pct": 2.888888888888889,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-09-01"
+    }
+  ],
+  "attribution": {
+    "total": 0,
+    "rows": [
+      {
+        "key": "4+1【塑木长桌140×80】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "6+1【塑木长桌140×80】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "6+1【镀锌钢板长桌140x81】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "2+1【水纹玻璃圆桌D60】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "4+1【塑木方桌80×80】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "4把【椅子】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      }
+    ]
+  },
+  "judgement": {
+    "level": "warn",
+    "text": "检测到 1 项不利偏离（推广花费）；2 项有利偏离。"
+  },
+  "prompt": "只改写下列已算好的结论，不重新计算：检测到 1 项不利偏离（推广花费）；2 项有利偏离。；成交额 0.00，花费 0.77，访客 10；归因 4+1【塑木长桌140×80】 0.00；6+1【塑木长桌140×80】 0.00；6+1【镀锌钢板长桌140x81】 0.00；2+1【水纹玻璃圆桌D60】 0.00；4+1【塑木方桌80×80】 0.00；4把【椅子】 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
+  "narrative": "① 结论：检测到 1 项不利偏离（推广花费）；2 项有利偏离。近 7 天成交额 ¥0.00，花费 ¥0.77，访客 10（环比 -16.7%），ROI 0.00。\n② 可能原因：检测到 3 项显著偏离：加购率在 2026-08-31（z=9.00）、推广花费在 2026-09-01（z=7.50）、访客数在 2026-09-01（z=4.87）；花费未停但成交为 0，问题更可能在链接/库存/流量端，而非预算被砍；加购率上升但访客下降，说明来的人仍有兴趣，但不足以形成订单；仅用 SKU 明细 9 个字段，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 核对在售链接、库存与价格；花 ¥0.77 换 0 成交，建议先临时收紧该单品预算 3~5 天；2. 检查推广计划的人群/关键词/时段是否被收窄，或流量转向了别的链接。"
+}

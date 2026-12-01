@@ -1,0 +1,132 @@
+{
+  "meta": {
+    "spu": "10020380854561",
+    "label": "沙发椅-蜜香",
+    "source": "data/sku-detail/<SPU>.json",
+    "fields": [
+      "visitors",
+      "gmv",
+      "net",
+      "customers",
+      "add_customers",
+      "spend",
+      "inquiry",
+      "clicks",
+      "imps"
+    ],
+    "days": 7,
+    "baseline_window": 28,
+    "z_threshold": 3,
+    "data_end": "2026-11-10",
+    "cur_range": [
+      "2026-09-24",
+      "2026-11-10"
+    ],
+    "prev_range": [
+      "2026-07-03",
+      "2026-09-08"
+    ],
+    "note": "先按 SKU 汇总再算比率；退款=成交−净销售额；花费按跟单 SKU ID。"
+  },
+  "current": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 0,
+    "visitors": 5,
+    "add_cart": 2,
+    "orders": 0,
+    "roi": null,
+    "cart_rate": 0.4,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "previous": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 0.21,
+    "visitors": 7,
+    "add_cart": 0,
+    "orders": 0,
+    "roi": 0,
+    "cart_rate": 0,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "delta_pct": {
+    "gmv": null,
+    "net_sales": null,
+    "refund": null,
+    "ad_spend": -1,
+    "visitors": -0.2857142857142857,
+    "add_cart": null,
+    "orders": null,
+    "roi": null,
+    "cart_rate": null,
+    "refund_rate": null,
+    "cvr": null
+  },
+  "anomalies": [
+    {
+      "key": "cart_rate",
+      "name": "加购率",
+      "value": 1,
+      "mean": 0.07692307692307693,
+      "sd": 0.27174648819470304,
+      "z": 3.3968311024337865,
+      "pct": 12,
+      "goodUp": true,
+      "n": 26,
+      "good": true,
+      "date": "2026-10-18"
+    }
+  ],
+  "attribution": {
+    "total": 0,
+    "rows": [
+      {
+        "key": "1【椅子】+1【四角茶几】浅色",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "1把椅子棕色【户外专用编织绳】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "1把椅子浅色【凝丝绳编藤】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "1把椅子深灰【凝丝绳编藤】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      }
+    ]
+  },
+  "judgement": {
+    "level": "good",
+    "text": "1 项有利偏离。"
+  },
+  "prompt": "只改写下列已算好的结论，不重新计算：1 项有利偏离。；成交额 0.00，花费 0.00，访客 5；归因 1【椅子】+1【四角茶几】浅色 0.00；1把椅子棕色【户外专用编织绳】 0.00；1把椅子浅色【凝丝绳编藤】 0.00；1把椅子深灰【凝丝绳编藤】 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
+  "narrative": "① 结论：1 项有利偏离。近 7 天成交额 ¥0.00，花费 ¥0.00，访客 5（环比 -28.6%），ROI —。\n② 可能原因：检测到 1 项显著偏离：加购率在 2026-10-18（z=3.40）；加购率上升但访客下降，说明来的人仍有兴趣，但不足以形成订单；仅用 SKU 明细 9 个字段，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 检查推广计划的人群/关键词/时段是否被收窄，或流量转向了别的链接。"
+}

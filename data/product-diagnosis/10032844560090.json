@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "spu": "10032844560090",
+    "label": "伞-欧版（分链接）",
+    "source": "data/sku-detail/<SPU>.json",
+    "fields": [
+      "visitors",
+      "gmv",
+      "net",
+      "customers",
+      "add_customers",
+      "spend",
+      "inquiry",
+      "clicks",
+      "imps"
+    ],
+    "days": 7,
+    "baseline_window": 28,
+    "z_threshold": 3,
+    "data_end": "2026-11-10",
+    "cur_range": [
+      "2026-09-24",
+      "2026-11-10"
+    ],
+    "prev_range": [
+      "2026-08-15",
+      "2026-09-12"
+    ],
+    "note": "先按 SKU 汇总再算比率；退款=成交−净销售额；花费按跟单 SKU ID。"
+  },
+  "current": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 0,
+    "visitors": 11,
+    "add_cart": 5,
+    "orders": 0,
+    "roi": null,
+    "cart_rate": 0.45454545454545453,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "previous": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 0,
+    "visitors": 9,
+    "add_cart": 0,
+    "orders": 0,
+    "roi": null,
+    "cart_rate": 0,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "delta_pct": {
+    "gmv": null,
+    "net_sales": null,
+    "refund": null,
+    "ad_spend": null,
+    "visitors": 0.2222222222222222,
+    "add_cart": null,
+    "orders": null,
+    "roi": null,
+    "cart_rate": null,
+    "refund_rate": null,
+    "cvr": null
+  },
+  "anomalies": [
+    {
+      "key": "cart_rate",
+      "name": "加购率",
+      "value": 1.5,
+      "mean": 0.14,
+      "sd": 0.3068658773253662,
+      "z": 4.431903644203517,
+      "pct": 9.714285714285712,
+      "goodUp": true,
+      "n": 25,
+      "good": true,
+      "date": "2026-11-09"
+    },
+    {
+      "key": "visitors",
+      "name": "访客数",
+      "value": 4,
+      "mean": 1.2142857142857142,
+      "sd": 0.8325393042503718,
+      "z": 3.3460453716627536,
+      "pct": 2.294117647058824,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-10-10"
+    },
+    {
+      "key": "add_cart",
+      "name": "加购人数",
+      "value": 3,
+      "mean": 0.35714285714285715,
+      "sd": 0.8698354767504923,
+      "z": 3.0383414030550426,
+      "pct": 7.3999999999999995,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-11-09"
+    }
+  ],
+  "attribution": {
+    "total": 0,
+    "rows": [
+      {
+        "key": "3.5米方【106MM杆，500斤水箱】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "带灯3米方【106MM杆，370斤水箱】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "带灯2.5米方【106MM杆370斤水箱】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "2.5米方【106MM杆，370斤水箱】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "带灯3*4米【106MM杆，500斤水箱】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "3米方【106MM杆，370斤水箱】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      }
+    ]
+  },
+  "judgement": {
+    "level": "good",
+    "text": "3 项有利偏离。"
+  },
+  "prompt": "只改写下列已算好的结论，不重新计算：3 项有利偏离。；成交额 0.00，花费 0.00，访客 11；归因 3.5米方【106MM杆，500斤水箱】 0.00；带灯3米方【106MM杆，370斤水箱】 0.00；带灯2.5米方【106MM杆370斤水箱】 0.00；2.5米方【106MM杆，370斤水箱】 0.00；带灯3*4米【106MM杆，500斤水箱】 0.00；3米方【106MM杆，370斤水箱】 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
+  "narrative": "① 结论：3 项有利偏离。近 7 天成交额 ¥0.00，花费 ¥0.00，访客 11（环比 22.2%），ROI —。\n② 可能原因：检测到 3 项显著偏离：加购率在 2026-11-09（z=4.43）、访客数在 2026-10-10（z=3.35）、加购人数在 2026-11-09（z=3.04）；仅用 SKU 明细 9 个字段，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 维持现有投放，下个周期继续观察访客与转化是否延续当前趋势。"
+}

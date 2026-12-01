@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "spu": "14055676044",
+    "label": "桌椅-贝宁",
+    "source": "data/sku-detail/<SPU>.json",
+    "fields": [
+      "visitors",
+      "gmv",
+      "net",
+      "customers",
+      "add_customers",
+      "spend",
+      "inquiry",
+      "clicks",
+      "imps"
+    ],
+    "days": 7,
+    "baseline_window": 28,
+    "z_threshold": 3,
+    "data_end": "2026-11-26",
+    "cur_range": [
+      "2026-11-12",
+      "2026-11-26"
+    ],
+    "prev_range": [
+      "2026-10-27",
+      "2026-11-09"
+    ],
+    "note": "先按 SKU 汇总再算比率；退款=成交−净销售额；花费按跟单 SKU ID。"
+  },
+  "current": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 3.5,
+    "visitors": 9,
+    "add_cart": 1,
+    "orders": 0,
+    "roi": 0,
+    "cart_rate": 0.1111111111111111,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "previous": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 1.23,
+    "visitors": 10,
+    "add_cart": 1,
+    "orders": 0,
+    "roi": 0,
+    "cart_rate": 0.1,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "delta_pct": {
+    "gmv": null,
+    "net_sales": null,
+    "refund": null,
+    "ad_spend": 1.8455284552845528,
+    "visitors": -0.1,
+    "add_cart": 0,
+    "orders": null,
+    "roi": null,
+    "cart_rate": 0.111111111111111,
+    "refund_rate": null,
+    "cvr": null
+  },
+  "anomalies": [
+    {
+      "key": "add_cart",
+      "name": "加购人数",
+      "value": 1,
+      "mean": 0.03571428571428571,
+      "sd": 0.18898223650461365,
+      "z": 5.102520385624566,
+      "pct": 27.000000000000004,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-11-22"
+    },
+    {
+      "key": "cart_rate",
+      "name": "加购率",
+      "value": 0.25,
+      "mean": 0.012345679012345678,
+      "sd": 0.06415002990995843,
+      "z": 3.7046642273000985,
+      "pct": 19.25,
+      "goodUp": true,
+      "n": 27,
+      "good": true,
+      "date": "2026-11-22"
+    },
+    {
+      "key": "visitors",
+      "name": "访客数",
+      "value": 4,
+      "mean": 1.3214285714285714,
+      "sd": 0.8189230248533258,
+      "z": 3.270846401041389,
+      "pct": 2.027027027027027,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-11-22"
+    }
+  ],
+  "attribution": {
+    "total": 0,
+    "rows": [
+      {
+        "key": "2把【贝宁铝合金藤编椅】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "贝宁: 4+1【圆桌直径80cm】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "2把【达米尼铝合金藤编椅】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "达米尼:4+1【圆桌D80】棕色",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "达米尼: 4+1【圆桌D80】白色",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "1把【贝宁双人椅】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      }
+    ]
+  },
+  "judgement": {
+    "level": "good",
+    "text": "3 项有利偏离。"
+  },
+  "prompt": "只改写下列已算好的结论，不重新计算：3 项有利偏离。；成交额 0.00，花费 3.50，访客 9；归因 2把【贝宁铝合金藤编椅】 0.00；贝宁: 4+1【圆桌直径80cm】 0.00；2把【达米尼铝合金藤编椅】 0.00；达米尼:4+1【圆桌D80】棕色 0.00；达米尼: 4+1【圆桌D80】白色 0.00；1把【贝宁双人椅】 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
+  "narrative": "① 结论：3 项有利偏离。近 7 天成交额 ¥0.00，花费 ¥3.50，访客 9（环比 -10.0%），ROI 0.00。\n② 可能原因：检测到 3 项显著偏离：加购人数在 2026-11-22（z=5.10）、加购率在 2026-11-22（z=3.70）、访客数在 2026-11-22（z=3.27）；花费未停但成交为 0，问题更可能在链接/库存/流量端，而非预算被砍；加购率上升但访客下降，说明来的人仍有兴趣，但不足以形成订单；仅用 SKU 明细 9 个字段，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 核对在售链接、库存与价格；花 ¥3.50 换 0 成交，建议先临时收紧该单品预算 3~5 天。"
+}

@@ -1,0 +1,163 @@
+{
+  "meta": {
+    "spu": "10034046909515",
+    "label": "隔断卷帘",
+    "source": "data/sku-detail/<SPU>.json",
+    "fields": [
+      "visitors",
+      "gmv",
+      "net",
+      "customers",
+      "add_customers",
+      "spend",
+      "inquiry",
+      "clicks",
+      "imps"
+    ],
+    "days": 7,
+    "baseline_window": 28,
+    "z_threshold": 3,
+    "data_end": "2026-11-25",
+    "cur_range": [
+      "2026-11-17",
+      "2026-11-25"
+    ],
+    "prev_range": [
+      "2026-11-07",
+      "2026-11-16"
+    ],
+    "note": "先按 SKU 汇总再算比率；退款=成交−净销售额；花费按跟单 SKU ID。"
+  },
+  "current": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 0,
+    "visitors": 25,
+    "add_cart": 1,
+    "orders": 0,
+    "roi": null,
+    "cart_rate": 0.04,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "previous": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 0,
+    "visitors": 28,
+    "add_cart": 0,
+    "orders": 0,
+    "roi": null,
+    "cart_rate": 0,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "delta_pct": {
+    "gmv": null,
+    "net_sales": null,
+    "refund": null,
+    "ad_spend": null,
+    "visitors": -0.10714285714285714,
+    "add_cart": null,
+    "orders": null,
+    "roi": null,
+    "cart_rate": null,
+    "refund_rate": null,
+    "cvr": null
+  },
+  "anomalies": [
+    {
+      "key": "add_cart",
+      "name": "加购人数",
+      "value": 1,
+      "mean": 0.07142857142857142,
+      "sd": 0.26226526415648094,
+      "z": 3.540581066112496,
+      "pct": 13.000000000000002,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-11-21"
+    },
+    {
+      "key": "cart_rate",
+      "name": "加购率",
+      "value": 0.16666666666666666,
+      "mean": 0.011607142857142858,
+      "sd": 0.04382316255953666,
+      "z": 3.538300632658933,
+      "pct": 13.35897435897436,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-11-21"
+    }
+  ],
+  "attribution": {
+    "total": 0,
+    "rows": [
+      {
+        "key": "花纹色(开孔率5％)1平方",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "花纹色(开孔率5％)10平方",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "测量费",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "加装立柱1米",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "手动系统",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "花纹色(开孔率5％)5平方",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      }
+    ]
+  },
+  "judgement": {
+    "level": "good",
+    "text": "2 项有利偏离。"
+  },
+  "prompt": "只改写下列已算好的结论，不重新计算：2 项有利偏离。；成交额 0.00，花费 0.00，访客 25；归因 花纹色(开孔率5％)1平方 0.00；花纹色(开孔率5％)10平方 0.00；测量费 0.00；加装立柱1米 0.00；手动系统 0.00；花纹色(开孔率5％)5平方 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
+  "narrative": "① 结论：2 项有利偏离。近 7 天成交额 ¥0.00，花费 ¥0.00，访客 25（环比 -10.7%），ROI —。\n② 可能原因：检测到 2 项显著偏离：加购人数在 2026-11-21（z=3.54）、加购率在 2026-11-21（z=3.54）；花费基本持平而访客明显减少，优先排查投放覆盖、关键词与人群是否收窄；加购率上升但访客下降，说明来的人仍有兴趣，但不足以形成订单；仅用 SKU 明细 9 个字段，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 检查推广计划的人群/关键词/时段是否被收窄，或流量转向了别的链接。"
+}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>紫叶专卖店 · 数据看板工作台</title>
-<link rel="stylesheet" href="assets/styles.css?v=202611270939">
+<link rel="stylesheet" href="assets/styles.css?v=202612011621">
 </head>
 <body>
 <div id="gate" class="gate">
@@ -356,6 +356,12 @@
 
         <div class="profile" id="detailProfile"></div>
 
+        <section class="card" id="productDiagCard">
+          <div class="card-head"><h2>单品自动诊断</h2><span class="muted" id="diagNote">—</span></div>
+          <div id="diagBody" class="diag-body">—</div>
+          <div class="card-note">只按 SKU 明细算最近 7 天 vs 上一周期：访客/成交/花费/退款先汇总再算比率，异常用前 28 天滚动基线（z≥3）。文案由同一份结构化结果按规则生成，不调模型、不改数字；页面只读对应 SPU 的小文件。</div>
+        </section>
+
         <section class="card">
           <div class="card-head"><h2>日销售额 · 线上 / 线下堆叠</h2>
             <span class="legend"><i class="dot dot-on"></i>线上 <i class="dot dot-off"></i>线下 <i class="dot dot-cloud"></i>净销售额</span>
@@ -601,9 +607,9 @@
 
 <div id="toast" class="toast"></div>
 
-<script src="data/dataset.js?v=202611270939"></script>
-<script src="engine/metrics.js?v=202611270939"></script>
-<script src="assets/app.js?v=202611270939"></script>
-<script src="assets/gate.js?v=202611270939"></script>
+<script src="data/dataset.js?v=202612011621"></script>
+<script src="engine/metrics.js?v=202612011621"></script>
+<script src="assets/app.js?v=202612011621"></script>
+<script src="assets/gate.js?v=202612011621"></script>
 </body>
 </html>

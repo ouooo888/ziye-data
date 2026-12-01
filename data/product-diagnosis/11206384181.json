@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "spu": "11206384181",
+    "label": "桌椅-网布椅布拉格",
+    "source": "data/sku-detail/<SPU>.json",
+    "fields": [
+      "visitors",
+      "gmv",
+      "net",
+      "customers",
+      "add_customers",
+      "spend",
+      "inquiry",
+      "clicks",
+      "imps"
+    ],
+    "days": 7,
+    "baseline_window": 28,
+    "z_threshold": 3,
+    "data_end": "2026-11-22",
+    "cur_range": [
+      "2026-11-04",
+      "2026-11-22"
+    ],
+    "prev_range": [
+      "2026-10-25",
+      "2026-11-01"
+    ],
+    "note": "先按 SKU 汇总再算比率；退款=成交−净销售额；花费按跟单 SKU ID。"
+  },
+  "current": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 0,
+    "visitors": 15,
+    "add_cart": 5,
+    "orders": 0,
+    "roi": null,
+    "cart_rate": 0.3333333333333333,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "previous": {
+    "gmv": 725.03,
+    "net_sales": 62.82999999999993,
+    "refund": 662.2,
+    "ad_spend": 0,
+    "visitors": 17,
+    "add_cart": 8,
+    "orders": 1,
+    "roi": null,
+    "cart_rate": 0.47058823529411764,
+    "refund_rate": 0.9133415169027489,
+    "cvr": 0.058823529411764705
+  },
+  "delta_pct": {
+    "gmv": -1,
+    "net_sales": -1,
+    "refund": -1,
+    "ad_spend": null,
+    "visitors": -0.11764705882352941,
+    "add_cart": -0.375,
+    "orders": -1,
+    "roi": null,
+    "cart_rate": -0.2916666666666667,
+    "refund_rate": -1,
+    "cvr": -1
+  },
+  "anomalies": [],
+  "attribution": {
+    "total": -725.03,
+    "rows": [
+      {
+        "key": "4【椅】+1【香槟色玻璃圆桌有孔直径80cm】",
+        "cur": 0,
+        "prev": 725.03,
+        "delta": -725.03,
+        "share": 1,
+        "pct": -1,
+        "weight": 1
+      },
+      {
+        "key": "4【椅】+1【塑木方桌80x80cm】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": 0,
+        "pct": null,
+        "weight": 0
+      },
+      {
+        "key": "2【椅】+1【香槟色玻璃圆桌有孔直径80cm】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": 0,
+        "pct": null,
+        "weight": 0
+      },
+      {
+        "key": "4【椅】+1【宽板塑木长桌150x90cm】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": 0,
+        "pct": null,
+        "weight": 0
+      },
+      {
+        "key": "6【椅】+1【伸缩桌180/240x90cm】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": 0,
+        "pct": null,
+        "weight": 0
+      },
+      {
+        "key": "2【椅】+1【塑木方桌80x80cm】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": 0,
+        "pct": null,
+        "weight": 0
+      }
+    ]
+  },
+  "judgement": {
+    "level": "warn",
+    "text": "成交额环比下降 100.0%。"
+  },
+  "prompt": "只改写下列已算好的结论，不重新计算：成交额环比下降 100.0%。；成交额 0.00，花费 0.00，访客 15；归因 4【椅】+1【香槟色玻璃圆桌有孔直径80cm】 -725.03；4【椅】+1【塑木方桌80x80cm】 0.00；2【椅】+1【香槟色玻璃圆桌有孔直径80cm】 0.00；4【椅】+1【宽板塑木长桌150x90cm】 0.00；6【椅】+1【伸缩桌180/240x90cm】 0.00；2【椅】+1【塑木方桌80x80cm】 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
+  "narrative": "① 结论：成交额环比下降 100.0%。近 7 天成交额 ¥0.00，花费 ¥0.00，访客 15（环比 -11.8%），ROI —。\n② 可能原因：成交额变化主要来自「4【椅】+1【香槟色玻璃圆桌有孔直径80cm】」，差额 ¥-725.03（占总差额 100.0%）；各日指标未检出 z≥3 的显著偏离；花费基本持平而访客明显减少，优先排查投放覆盖、关键词与人群是否收窄；仅用 SKU 明细 9 个字段，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 优先复盘「4【椅】+1【香槟色玻璃圆桌有孔直径80cm】」近期曝光、点击与成交变化；2. 检查推广计划的人群/关键词/时段是否被收窄，或流量转向了别的链接。"
+}

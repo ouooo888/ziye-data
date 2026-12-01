@@ -1,0 +1,149 @@
+{
+  "meta": {
+    "spu": "14169047102",
+    "label": "桌椅-优君特M",
+    "source": "data/sku-detail/<SPU>.json",
+    "fields": [
+      "visitors",
+      "gmv",
+      "net",
+      "customers",
+      "add_customers",
+      "spend",
+      "inquiry",
+      "clicks",
+      "imps"
+    ],
+    "days": 7,
+    "baseline_window": 28,
+    "z_threshold": 3,
+    "data_end": "2026-11-11",
+    "cur_range": [
+      "2026-08-29",
+      "2026-11-11"
+    ],
+    "prev_range": [
+      "2026-04-18",
+      "2026-07-01"
+    ],
+    "note": "先按 SKU 汇总再算比率；退款=成交−净销售额；花费按跟单 SKU ID。"
+  },
+  "current": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 1.8399999999999999,
+    "visitors": 13,
+    "add_cart": 2,
+    "orders": 0,
+    "roi": 0,
+    "cart_rate": 0.15384615384615385,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "previous": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 1.12,
+    "visitors": 11,
+    "add_cart": 0,
+    "orders": 0,
+    "roi": 0,
+    "cart_rate": 0,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "delta_pct": {
+    "gmv": null,
+    "net_sales": null,
+    "refund": null,
+    "ad_spend": 0.6428571428571426,
+    "visitors": 0.18181818181818182,
+    "add_cart": null,
+    "orders": null,
+    "roi": null,
+    "cart_rate": null,
+    "refund_rate": null,
+    "cvr": null
+  },
+  "anomalies": [
+    {
+      "key": "add_cart",
+      "name": "加购人数",
+      "value": 1,
+      "mean": 0.03571428571428571,
+      "sd": 0.1889822365046137,
+      "z": 5.102520385624565,
+      "pct": 27.000000000000004,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-09-25"
+    },
+    {
+      "key": "visitors",
+      "name": "访客数",
+      "value": 6,
+      "mean": 1.4285714285714286,
+      "sd": 1.1031460542154956,
+      "z": 4.14399213409647,
+      "pct": 3.1999999999999997,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-11-11"
+    },
+    {
+      "key": "ad_spend",
+      "name": "推广花费",
+      "value": 0.83,
+      "mean": 0.04857142857142858,
+      "sd": 0.21481627439752266,
+      "z": 3.637660012586007,
+      "pct": 16.088235294117645,
+      "goodUp": false,
+      "n": 28,
+      "good": false,
+      "date": "2026-09-05"
+    }
+  ],
+  "attribution": {
+    "total": 0,
+    "rows": [
+      {
+        "key": "4【若水如歌椅】+1【铸铝方桌90X90】配坐垫",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "2把【优君特椅】配坐垫",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "4【优君特椅】+1【铸铝方桌90X90】配坐垫",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      }
+    ]
+  },
+  "judgement": {
+    "level": "warn",
+    "text": "检测到 1 项不利偏离（推广花费）；2 项有利偏离。"
+  },
+  "prompt": "只改写下列已算好的结论，不重新计算：检测到 1 项不利偏离（推广花费）；2 项有利偏离。；成交额 0.00，花费 1.84，访客 13；归因 4【若水如歌椅】+1【铸铝方桌90X90】配坐垫 0.00；2把【优君特椅】配坐垫 0.00；4【优君特椅】+1【铸铝方桌90X90】配坐垫 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
+  "narrative": "① 结论：检测到 1 项不利偏离（推广花费）；2 项有利偏离。近 7 天成交额 ¥0.00，花费 ¥1.84，访客 13（环比 18.2%），ROI 0.00。\n② 可能原因：检测到 3 项显著偏离：加购人数在 2026-09-25（z=5.10）、访客数在 2026-11-11（z=4.14）、推广花费在 2026-09-05（z=3.64）；花费未停但成交为 0，问题更可能在链接/库存/流量端，而非预算被砍；仅用 SKU 明细 9 个字段，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 核对在售链接、库存与价格；花 ¥1.84 换 0 成交，建议先临时收紧该单品预算 3~5 天。"
+}

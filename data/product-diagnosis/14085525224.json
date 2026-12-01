@@ -1,0 +1,163 @@
+{
+  "meta": {
+    "spu": "14085525224",
+    "label": "摇椅-莱娅",
+    "source": "data/sku-detail/<SPU>.json",
+    "fields": [
+      "visitors",
+      "gmv",
+      "net",
+      "customers",
+      "add_customers",
+      "spend",
+      "inquiry",
+      "clicks",
+      "imps"
+    ],
+    "days": 7,
+    "baseline_window": 28,
+    "z_threshold": 3,
+    "data_end": "2026-11-19",
+    "cur_range": [
+      "2026-11-05",
+      "2026-11-19"
+    ],
+    "prev_range": [
+      "2026-10-29",
+      "2026-11-04"
+    ],
+    "note": "先按 SKU 汇总再算比率；退款=成交−净销售额；花费按跟单 SKU ID。"
+  },
+  "current": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 0,
+    "visitors": 19,
+    "add_cart": 24,
+    "orders": 0,
+    "roi": null,
+    "cart_rate": 1.263157894736842,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "previous": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 0.2,
+    "visitors": 14,
+    "add_cart": 6,
+    "orders": 0,
+    "roi": 0,
+    "cart_rate": 0.42857142857142855,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "delta_pct": {
+    "gmv": null,
+    "net_sales": null,
+    "refund": null,
+    "ad_spend": -1,
+    "visitors": 0.35714285714285715,
+    "add_cart": 3,
+    "orders": null,
+    "roi": null,
+    "cart_rate": 1.9473684210526314,
+    "refund_rate": null,
+    "cvr": null
+  },
+  "anomalies": [
+    {
+      "key": "add_cart",
+      "name": "加购人数",
+      "value": 9,
+      "mean": 0.7142857142857143,
+      "sd": 1.38395950639602,
+      "z": 5.9869629475584745,
+      "pct": 11.600000000000001,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-11-05"
+    },
+    {
+      "key": "visitors",
+      "name": "访客数",
+      "value": 7,
+      "mean": 1.4642857142857142,
+      "sd": 1.1379690439434393,
+      "z": 4.864556127582525,
+      "pct": 3.780487804878049,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-11-06"
+    }
+  ],
+  "attribution": {
+    "total": 0,
+    "rows": [
+      {
+        "key": "摇椅【配坐垫抱枕】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "摇椅+脚凳+茶几+椅子【配垫枕】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "单个躺椅【配坐垫抱枕】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "椅子【配坐垫抱枕】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "椅子+茶几【配坐垫抱枕】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "椅子+脚蹬【配坐垫抱枕】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      }
+    ]
+  },
+  "judgement": {
+    "level": "good",
+    "text": "2 项有利偏离。"
+  },
+  "prompt": "只改写下列已算好的结论，不重新计算：2 项有利偏离。；成交额 0.00，花费 0.00，访客 19；归因 摇椅【配坐垫抱枕】 0.00；摇椅+脚凳+茶几+椅子【配垫枕】 0.00；单个躺椅【配坐垫抱枕】 0.00；椅子【配坐垫抱枕】 0.00；椅子+茶几【配坐垫抱枕】 0.00；椅子+脚蹬【配坐垫抱枕】 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
+  "narrative": "① 结论：2 项有利偏离。近 7 天成交额 ¥0.00，花费 ¥0.00，访客 19（环比 35.7%），ROI —。\n② 可能原因：检测到 2 项显著偏离：加购人数在 2026-11-05（z=5.99）、访客数在 2026-11-06（z=4.86）；仅用 SKU 明细 9 个字段，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 维持现有投放，下个周期继续观察访客与转化是否延续当前趋势。"
+}

@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "spu": "10036204413849",
+    "label": "桌椅-大马赛餐桌",
+    "source": "data/sku-detail/<SPU>.json",
+    "fields": [
+      "visitors",
+      "gmv",
+      "net",
+      "customers",
+      "add_customers",
+      "spend",
+      "inquiry",
+      "clicks",
+      "imps"
+    ],
+    "days": 7,
+    "baseline_window": 28,
+    "z_threshold": 3,
+    "data_end": "2026-11-16",
+    "cur_range": [
+      "2026-11-10",
+      "2026-11-16"
+    ],
+    "prev_range": [
+      "2026-10-26",
+      "2026-11-09"
+    ],
+    "note": "先按 SKU 汇总再算比率；退款=成交−净销售额；花费按跟单 SKU ID。"
+  },
+  "current": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 3.4400000000000004,
+    "visitors": 17,
+    "add_cart": 0,
+    "orders": 0,
+    "roi": 0,
+    "cart_rate": 0,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "previous": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 1.1,
+    "visitors": 12,
+    "add_cart": 1,
+    "orders": 0,
+    "roi": 0,
+    "cart_rate": 0.08333333333333333,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "delta_pct": {
+    "gmv": null,
+    "net_sales": null,
+    "refund": null,
+    "ad_spend": 2.1272727272727274,
+    "visitors": 0.4166666666666667,
+    "add_cart": -1,
+    "orders": null,
+    "roi": null,
+    "cart_rate": -1,
+    "refund_rate": null,
+    "cvr": null
+  },
+  "anomalies": [],
+  "attribution": {
+    "total": 0,
+    "rows": [
+      {
+        "key": "6【海德堡椅】+1【HPL板长桌160x90】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "8【海德堡椅】+1【HPL板长桌200x90】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "4【升级款马赛椅】+1【HPL板圆桌D120】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "4【海德堡椅】+1【HPL板圆桌D95】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "4【海德堡椅】+1【HPL板圆桌D120】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "6【海德堡椅】+1【HPL板圆桌D120】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      }
+    ]
+  },
+  "judgement": {
+    "level": "good",
+    "text": "各指标在基线区间内，暂无显著偏离。"
+  },
+  "prompt": "只改写下列已算好的结论，不重新计算：各指标在基线区间内，暂无显著偏离。；成交额 0.00，花费 3.44，访客 17；归因 6【海德堡椅】+1【HPL板长桌160x90】 0.00；8【海德堡椅】+1【HPL板长桌200x90】 0.00；4【升级款马赛椅】+1【HPL板圆桌D120】 0.00；4【海德堡椅】+1【HPL板圆桌D95】 0.00；4【海德堡椅】+1【HPL板圆桌D120】 0.00；6【海德堡椅】+1【HPL板圆桌D120】 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
+  "narrative": "① 结论：各指标在基线区间内，暂无显著偏离。近 7 天成交额 ¥0.00，花费 ¥3.44，访客 17（环比 41.7%），ROI 0.00。\n② 可能原因：各日指标未检出 z≥3 的显著偏离；花费未停但成交为 0，问题更可能在链接/库存/流量端，而非预算被砍；仅用 SKU 明细 9 个字段，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 核对在售链接、库存与价格；花 ¥3.44 换 0 成交，建议先临时收紧该单品预算 3~5 天。"
+}

@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "spu": "10023847584150",
+    "label": "摇椅-莉娅&莉娜",
+    "source": "data/sku-detail/<SPU>.json",
+    "fields": [
+      "visitors",
+      "gmv",
+      "net",
+      "customers",
+      "add_customers",
+      "spend",
+      "inquiry",
+      "clicks",
+      "imps"
+    ],
+    "days": 7,
+    "baseline_window": 28,
+    "z_threshold": 3,
+    "data_end": "2026-11-25",
+    "cur_range": [
+      "2026-11-15",
+      "2026-11-25"
+    ],
+    "prev_range": [
+      "2026-11-08",
+      "2026-11-14"
+    ],
+    "note": "先按 SKU 汇总再算比率；退款=成交−净销售额；花费按跟单 SKU ID。"
+  },
+  "current": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 0.7,
+    "visitors": 15,
+    "add_cart": 0,
+    "orders": 0,
+    "roi": 0,
+    "cart_rate": 0,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "previous": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 8.92,
+    "visitors": 51,
+    "add_cart": 5,
+    "orders": 0,
+    "roi": 0,
+    "cart_rate": 0.09803921568627451,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "delta_pct": {
+    "gmv": null,
+    "net_sales": null,
+    "refund": null,
+    "ad_spend": -0.9215246636771302,
+    "visitors": -0.7058823529411765,
+    "add_cart": -1,
+    "orders": null,
+    "roi": null,
+    "cart_rate": -1,
+    "refund_rate": null,
+    "cvr": null
+  },
+  "anomalies": [],
+  "attribution": {
+    "total": 0,
+    "rows": [
+      {
+        "key": "莉娅摇椅-黑框【曜石黑-腈纶坐垫-透气厚垫】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "映月摇椅-藤编【奶油白-化纤布坐垫-柔软亲肤厚垫】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "莉娜摇椅-藤编【深黑-腈纶布坐垫-透气厚垫】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "雪莉摇椅-藤编【星空灰-奥利芬坐垫-易清洁厚垫】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "莉娜摇椅+莉娜脚凳【深黑-腈纶布坐垫】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "莉娜摇椅+脚踏+雨棠茶几【深黑-腈纶布坐垫】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      }
+    ]
+  },
+  "judgement": {
+    "level": "good",
+    "text": "各指标在基线区间内，暂无显著偏离。"
+  },
+  "prompt": "只改写下列已算好的结论，不重新计算：各指标在基线区间内，暂无显著偏离。；成交额 0.00，花费 0.70，访客 15；归因 莉娅摇椅-黑框【曜石黑-腈纶坐垫-透气厚垫】 0.00；映月摇椅-藤编【奶油白-化纤布坐垫-柔软亲肤厚垫】 0.00；莉娜摇椅-藤编【深黑-腈纶布坐垫-透气厚垫】 0.00；雪莉摇椅-藤编【星空灰-奥利芬坐垫-易清洁厚垫】 0.00；莉娜摇椅+莉娜脚凳【深黑-腈纶布坐垫】 0.00；莉娜摇椅+脚踏+雨棠茶几【深黑-腈纶布坐垫】 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
+  "narrative": "① 结论：各指标在基线区间内，暂无显著偏离。近 7 天成交额 ¥0.00，花费 ¥0.70，访客 15（环比 -70.6%），ROI 0.00。\n② 可能原因：各日指标未检出 z≥3 的显著偏离；花费未停但成交为 0，问题更可能在链接/库存/流量端，而非预算被砍；仅用 SKU 明细 9 个字段，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 核对在售链接、库存与价格；花 ¥0.70 换 0 成交，建议先临时收紧该单品预算 3~5 天；2. 检查推广计划的人群/关键词/时段是否被收窄，或流量转向了别的链接。"
+}

@@ -1,0 +1,167 @@
+{
+  "meta": {
+    "spu": "14085198629",
+    "label": "遮阳棚-T2",
+    "source": "data/sku-detail/<SPU>.json",
+    "fields": [
+      "visitors",
+      "gmv",
+      "net",
+      "customers",
+      "add_customers",
+      "spend",
+      "inquiry",
+      "clicks",
+      "imps"
+    ],
+    "days": 7,
+    "baseline_window": 28,
+    "z_threshold": 3,
+    "data_end": "2026-09-07",
+    "cur_range": [
+      "2026-04-14",
+      "2026-09-07"
+    ],
+    "prev_range": [
+      "2026-03-24",
+      "2026-04-11"
+    ],
+    "note": "先按 SKU 汇总再算比率；退款=成交−净销售额；花费按跟单 SKU ID。"
+  },
+  "current": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 1.37,
+    "visitors": 8,
+    "add_cart": 1,
+    "orders": 0,
+    "roi": 0,
+    "cart_rate": 0.125,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "previous": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 0.41000000000000003,
+    "visitors": 11,
+    "add_cart": 0,
+    "orders": 0,
+    "roi": 0,
+    "cart_rate": 0,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "delta_pct": {
+    "gmv": null,
+    "net_sales": null,
+    "refund": null,
+    "ad_spend": 2.341463414634146,
+    "visitors": -0.2727272727272727,
+    "add_cart": null,
+    "orders": null,
+    "roi": null,
+    "cart_rate": null,
+    "refund_rate": null,
+    "cvr": null
+  },
+  "anomalies": [
+    {
+      "key": "add_cart",
+      "name": "加购人数",
+      "value": 1,
+      "mean": 0,
+      "sd": 0,
+      "z": null,
+      "pct": null,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-04-15"
+    },
+    {
+      "key": "cart_rate",
+      "name": "加购率",
+      "value": 1,
+      "mean": 0,
+      "sd": 0,
+      "z": null,
+      "pct": null,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-04-15"
+    },
+    {
+      "key": "ad_spend",
+      "name": "推广花费",
+      "value": 0.51,
+      "mean": 0.057142857142857155,
+      "sd": 0.13525989093311472,
+      "z": 3.34805195932827,
+      "pct": 7.924999999999998,
+      "goodUp": false,
+      "n": 28,
+      "good": false,
+      "date": "2026-04-14"
+    }
+  ],
+  "attribution": {
+    "total": 0,
+    "rows": [
+      {
+        "key": "64161285161",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "64161285176",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "64161285168",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "64161285166",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "64161285160",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      }
+    ]
+  },
+  "judgement": {
+    "level": "warn",
+    "text": "检测到 1 项不利偏离（推广花费）；2 项有利偏离。"
+  },
+  "prompt": "只改写下列已算好的结论，不重新计算：检测到 1 项不利偏离（推广花费）；2 项有利偏离。；成交额 0.00，花费 1.37，访客 8；归因 64161285161 0.00；64161285176 0.00；64161285168 0.00；64161285166 0.00；64161285160 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
+  "narrative": "① 结论：检测到 1 项不利偏离（推广花费）；2 项有利偏离。近 7 天成交额 ¥0.00，花费 ¥1.37，访客 8（环比 -27.3%），ROI 0.00。\n② 可能原因：检测到 3 项显著偏离：加购人数在 2026-04-15（z=Infinity）、加购率在 2026-04-15（z=Infinity）、推广花费在 2026-04-14（z=3.35）；花费未停但成交为 0，问题更可能在链接/库存/流量端，而非预算被砍；加购率上升但访客下降，说明来的人仍有兴趣，但不足以形成订单；仅用 SKU 明细 9 个字段，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 核对在售链接、库存与价格；花 ¥1.37 换 0 成交，建议先临时收紧该单品预算 3~5 天；2. 检查推广计划的人群/关键词/时段是否被收窄，或流量转向了别的链接。"
+}

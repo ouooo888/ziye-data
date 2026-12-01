@@ -2535,6 +2535,79 @@
   var skuCache = {};      // spu → {rows:{sku:{date:[...]}}}
   var skuReqToken = 0;    // 切商品/周期时作废旧请求，避免乱序覆盖
 
+  /* ==================== 单品自动诊断（2026-12-01）====================
+     数据源 data/product-diagnosis/<SPU>.json / .js，由 build_product_diagnosis.js 在全量重建时生成。
+     只含结构化结论 + 规则文案，页面按需加载单个 SPU（约 4KB），不进主 dataset.js。
+     数字口径与诊断报表完全一致；后续若接 LLM，只替换 narrative 字段即可。 */
+  var diagCache = {}, diagReqToken = 0;
+
+  function renderProductDiagnosis(keep) {
+    var note = $('diagNote'), body = $('diagBody');
+    if (!note || !body) return;
+    if (!keep) {
+      note.textContent = '—'; body.textContent = '—'; return;
+    }
+    var token = ++diagReqToken;
+    note.textContent = '加载中…';
+    body.textContent = '加载中…';
+
+    function fail(e) {
+      if (token !== diagReqToken) return;
+      note.textContent = '—';
+      body.textContent = '该单品历史不足 14 天或诊断文件缺失，暂无结论。';
+    }
+    function paint(d) {
+      if (token !== diagReqToken) return;
+      var lv = d.judgement && d.judgement.level || 'good';
+      var tag = lv === 'bad' ? '异常' : (lv === 'warn' ? '关注' : '良好');
+      var m = d.meta || {}, c = d.current || {}, delta = d.delta_pct || {};
+      var stats = [
+        ['成交额', M.money(c.gmv), delta.gmv], ['花费', M.money(c.ad_spend), delta.ad_spend],
+        ['访客', M.count(c.visitors), delta.visitors],
+        ['ROI', c.roi === null || c.roi === undefined ? '—' : c.roi.toFixed(2), null]
+      ].map(function (x) {
+        return '<span>' + esc(x[0]) + ' <b>' + esc(x[1]) + '</b>' +
+          (x[2] === null || x[2] === undefined ? '' :
+            ' <span class="' + (x[2] >= 0 ? 'cmp-up' : 'cmp-down') + '">' +
+            (x[2] * 100).toFixed(1) + '%</span>') + '</span>';
+      }).join('');
+      var parts = String(d.narrative || '').split(/\n+/).filter(Boolean);
+      var html = '<div class="diag-verdict ' + esc(lv) + ' diag-summary">' +
+        '<span class="diag-verdict-tag">' + esc(tag) + '</span>' +
+        '<span class="diag-verdict-text">' + esc((d.judgement && d.judgement.text) || '暂无显著偏离') + '</span></div>' +
+        '<div class="pdiag-stats">' + stats + '</div>' +
+        parts.map(function (p) {
+          var i = p.indexOf('：');
+          var head = i >= 0 ? p.slice(0, i + 1) : '';
+          var rest = i >= 0 ? p.slice(i + 1) : p;
+          return '<div class="pdiag-sec"><b>' + esc(head) + '</b><p>' + esc(rest) + '</p></div>';
+        }).join('');
+      note.textContent = (m.cur_range ? m.cur_range.join(' ~ ') : '—') +
+        ' · 对照 ' + (m.prev_range ? m.prev_range.join(' ~ ') : '—') +
+        ' · 异常 ' + ((d.anomalies || []).length) + ' 项';
+      body.innerHTML = html;
+    }
+    if (diagCache[keep]) { paint(diagCache[keep]); return; }
+
+    var base = 'data/product-diagnosis/' + encodeURIComponent(keep);
+    if (location.protocol === 'file:') {
+      var s = document.createElement('script');
+      s.src = base + '.js';
+      s.onload = function () {
+        var w = window.__PRODUCT_DIAGNOSIS__ || {};
+        if (w[keep]) { diagCache[keep] = w[keep]; paint(w[keep]); }
+        else fail(new Error('empty'));
+      };
+      s.onerror = function () { fail(new Error('missing')); };
+      document.head.appendChild(s);
+    } else {
+      fetch(base + '.json')
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (data) { diagCache[keep] = data; paint(data); })
+        .catch(fail);
+    }
+  }
+
   function renderSkuDetail(keep, range) {
     var note = $('skuNote'), table = $('skuTable'), foot = $('skuFootNote');
     if (!note || !table) return;
@@ -2812,6 +2885,7 @@
       '两者分母都含线下。<br>无成交 / 无推广的日子按 0 补齐，所以图表的 x 轴是连续的日历，不是「只有数据的那几天」。' +
       '线下由人工登记，只到货号级、没有访客与加购，因此线下成交日的访客可能为 0、加购率为 —，属正常。';
 
+    renderProductDiagnosis(keep);
     renderDetailScene(keep, range, tot);
     renderDetailKw(keep, range, tot);
     renderSkuDetail(keep, range);

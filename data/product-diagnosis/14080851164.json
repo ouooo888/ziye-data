@@ -1,0 +1,162 @@
+{
+  "meta": {
+    "spu": "14080851164",
+    "label": "沙发-姆斯",
+    "source": "data/sku-detail/<SPU>.json",
+    "fields": [
+      "visitors",
+      "gmv",
+      "net",
+      "customers",
+      "add_customers",
+      "spend",
+      "inquiry",
+      "clicks",
+      "imps"
+    ],
+    "days": 7,
+    "baseline_window": 28,
+    "z_threshold": 3,
+    "data_end": "2026-11-15",
+    "cur_range": [
+      "2026-11-06",
+      "2026-11-15"
+    ],
+    "prev_range": [
+      "2026-10-20",
+      "2026-11-05"
+    ],
+    "note": "先按 SKU 汇总再算比率；退款=成交−净销售额；花费按跟单 SKU ID。"
+  },
+  "current": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 35.61,
+    "visitors": 71,
+    "add_cart": 1,
+    "orders": 0,
+    "roi": 0,
+    "cart_rate": 0.014084507042253521,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "previous": {
+    "gmv": 0,
+    "net_sales": 0,
+    "refund": 0,
+    "ad_spend": 9.76,
+    "visitors": 26,
+    "add_cart": 0,
+    "orders": 0,
+    "roi": 0,
+    "cart_rate": 0,
+    "refund_rate": null,
+    "cvr": 0
+  },
+  "delta_pct": {
+    "gmv": null,
+    "net_sales": null,
+    "refund": null,
+    "ad_spend": 2.648565573770492,
+    "visitors": 1.7307692307692308,
+    "add_cart": null,
+    "orders": null,
+    "roi": null,
+    "cart_rate": null,
+    "refund_rate": null,
+    "cvr": null
+  },
+  "anomalies": [
+    {
+      "key": "add_cart",
+      "name": "加购人数",
+      "value": 1,
+      "mean": 0,
+      "sd": 0,
+      "z": null,
+      "pct": null,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-11-07"
+    },
+    {
+      "key": "cart_rate",
+      "name": "加购率",
+      "value": 0.08333333333333333,
+      "mean": 0,
+      "sd": 0,
+      "z": null,
+      "pct": null,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-11-07"
+    },
+    {
+      "key": "ad_spend",
+      "name": "推广花费",
+      "value": 6.92,
+      "mean": 0.6953571428571428,
+      "sd": 1.756607593657513,
+      "z": 3.5435591190757885,
+      "pct": 8.951720595788395,
+      "goodUp": false,
+      "n": 28,
+      "good": false,
+      "date": "2026-11-08"
+    },
+    {
+      "key": "visitors",
+      "name": "访客数",
+      "value": 12,
+      "mean": 2.357142857142857,
+      "sd": 2.921368092930354,
+      "z": 3.3008018284969443,
+      "pct": 4.090909090909091,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-11-07"
+    }
+  ],
+  "attribution": {
+    "total": 0,
+    "rows": [
+      {
+        "key": "1【三人】+2【单人】+大理石茶几",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "2【单人】+1【大理石茶几D60】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "三人位沙发",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      }
+    ]
+  },
+  "judgement": {
+    "level": "warn",
+    "text": "检测到 1 项不利偏离（推广花费）；3 项有利偏离。"
+  },
+  "prompt": "只改写下列已算好的结论，不重新计算：检测到 1 项不利偏离（推广花费）；3 项有利偏离。；成交额 0.00，花费 35.61，访客 71；归因 1【三人】+2【单人】+大理石茶几 0.00；2【单人】+1【大理石茶几D60】 0.00；三人位沙发 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
+  "narrative": "① 结论：检测到 1 项不利偏离（推广花费）；3 项有利偏离。近 7 天成交额 ¥0.00，花费 ¥35.61，访客 71（环比 173.1%），ROI 0.00。\n② 可能原因：检测到 4 项显著偏离：加购人数在 2026-11-07（z=Infinity）、加购率在 2026-11-07（z=Infinity）、推广花费在 2026-11-08（z=3.54）；花费未停但成交为 0，问题更可能在链接/库存/流量端，而非预算被砍；仅用 SKU 明细 9 个字段，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 核对在售链接、库存与价格；花 ¥35.61 换 0 成交，建议先临时收紧该单品预算 3~5 天。"
+}
