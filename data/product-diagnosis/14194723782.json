@@ -17,14 +17,14 @@
     "days": 7,
     "baseline_window": 28,
     "z_threshold": 3,
-    "data_end": "2026-11-30",
+    "data_end": "2026-12-01",
     "cur_range": [
-      "2026-11-24",
-      "2026-11-30"
+      "2026-11-25",
+      "2026-12-01"
     ],
     "prev_range": [
-      "2026-10-24",
-      "2026-10-30"
+      "2026-11-18",
+      "2026-11-24"
     ],
     "note": "诊断固定看数据末日往前 7 天；对比按单品页 KPI 同口径（同月取上月同日期，跨月取紧邻等长区间）。gmv 含线下；net_sales=gmv−refund；访客/客户/加购/花费取 spu_daily；SKU 明细只用于规格归因，对不上时不做归因。"
   },
@@ -33,39 +33,39 @@
     "net_sales": 0,
     "refund": 0,
     "ad_spend": 0,
-    "visitors": 9,
+    "visitors": 8,
     "add_cart": 2,
     "orders": 0,
     "roi": null,
-    "cart_rate": 0.2222222222222222,
+    "cart_rate": 0.25,
     "refund_rate": null,
     "cvr": 0
   },
   "previous": {
-    "gmv": 40,
-    "net_sales": 40,
+    "gmv": 0,
+    "net_sales": 0,
     "refund": 0,
     "ad_spend": 0,
-    "visitors": 1,
-    "add_cart": 1,
-    "orders": 1,
+    "visitors": 4,
+    "add_cart": 0,
+    "orders": 0,
     "roi": null,
-    "cart_rate": 1,
-    "refund_rate": 0,
-    "cvr": 1
+    "cart_rate": 0,
+    "refund_rate": null,
+    "cvr": 0
   },
   "delta_pct": {
-    "gmv": -1,
-    "net_sales": -1,
+    "gmv": null,
+    "net_sales": null,
     "refund": null,
     "ad_spend": null,
-    "visitors": 8,
-    "add_cart": 1,
-    "orders": -1,
+    "visitors": 1,
+    "add_cart": null,
+    "orders": null,
     "roi": null,
-    "cart_rate": -0.7777777777777778,
+    "cart_rate": null,
     "refund_rate": null,
-    "cvr": -1
+    "cvr": null
   },
   "anomalies": [
     {
@@ -83,25 +83,25 @@
     }
   ],
   "attribution": {
-    "total": -40,
+    "total": 0,
     "rows": [
       {
         "key": "10元差价",
         "cur": 0,
-        "prev": 40,
-        "delta": -40,
-        "share": 1,
-        "pct": -1,
-        "weight": 1
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
       }
     ],
     "reconciled": true,
     "gap": 0
   },
   "judgement": {
-    "level": "warn",
-    "text": "成交额环比下降 100.0%；1 项有利偏离。"
+    "level": "good",
+    "text": "1 项有利偏离。"
   },
-  "prompt": "只改写下列已算好的结论，不重新计算：成交额环比下降 100.0%；1 项有利偏离。；成交额 0.00，花费 0.00，访客 9；归因 10元差价 -40.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
-  "narrative": "① 结论：成交额环比下降 100.0%；1 项有利偏离。近 7 天成交额 ¥0.00，花费 ¥0.00，访客 9（环比 800.0%，对比 2026-10-24~2026-10-30），ROI —。\n② 可能原因：成交额变化主要来自「10元差价」，差额 ¥-40.00（占总差额 100.0%）；检测到 1 项显著偏离：加购人数在 2026-11-28（z=3.53）；仅用 SPU 日汇总 + SKU 规格归因，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 优先复盘「10元差价」近期曝光、点击与成交变化。"
+  "prompt": "只改写下列已算好的结论，不重新计算：1 项有利偏离。；成交额 0.00，花费 0.00，访客 8；归因 10元差价 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
+  "narrative": "① 结论：1 项有利偏离。近 7 天成交额 ¥0.00，花费 ¥0.00，访客 8（环比 100.0%，对比 2026-11-18~2026-11-24），ROI —。\n② 可能原因：检测到 1 项显著偏离：加购人数在 2026-11-28（z=3.53）；仅用 SPU 日汇总 + SKU 规格归因，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 维持现有投放，下个周期继续观察访客与转化是否延续当前趋势。"
 }

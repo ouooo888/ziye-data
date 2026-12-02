@@ -2539,72 +2539,124 @@
      数据源 data/product-diagnosis/<SPU>.json / .js，由 build_product_diagnosis.js 在全量重建时生成。
      只含结构化结论 + 规则文案，页面按需加载单个 SPU（约 4KB），不进主 dataset.js。
      数字口径与诊断报表完全一致；后续若接 LLM，只替换 narrative 字段即可。 */
-  var diagCache = {}, diagReqToken = 0;
+  var diagReqToken = 0;
 
-  function renderProductDiagnosis(keep) {
+  /* 诊断卡跟随页面所选周期：核心数字直接用 renderDetail 已算好的 tot / prev（与 KPI 同源），
+     异常用 metrics.js 在 SPU 全序列上扫描；SKU 明细只用于规格归因，对不上就不归因。 */
+  function skuSpecAttribution(data, range, prevRange, coreDelta) {
+    if (!data || !data.rows) return { rows: [], reconciled: false, gap: coreDelta };
+    var specs = data.specs || {}, ix = {};
+    (data.fields || []).forEach(function (k, i) { ix[k] = i; });
+    function sumRange(r) {
+      var out = {};
+      Object.keys(data.rows).forEach(function (sku) {
+        var days = data.rows[sku] || {};
+        Object.keys(days).forEach(function (d) {
+          if (!r || d < r.start || d > r.end) return;
+          var name = specs[sku] || sku;
+          out[name] = (out[name] || 0) + (Number(days[d][ix.gmv]) || 0);
+        });
+      });
+      return out;
+    }
+    var a = M.attributeDelta(Object.entries(sumRange(range)), Object.entries(sumRange(prevRange)), { limit: 6 });
+    return { rows: a.rows, reconciled: Math.abs(a.total - coreDelta) <= Math.max(1, Math.abs(coreDelta) * 0.005),
+             gap: a.total - coreDelta };
+  }
+
+  function renderProductDiagnosis(keep, range, prevRange, days, tot, prev) {
     var note = $('diagNote'), body = $('diagBody');
     if (!note || !body) return;
-    if (!keep) {
-      note.textContent = '—'; body.textContent = '—'; return;
-    }
+    if (!keep || !tot) { note.textContent = '—'; body.textContent = '—'; return; }
     var token = ++diagReqToken;
-    note.textContent = '加载中…';
-    body.textContent = '加载中…';
+    note.textContent = range.start + ' ~ ' + range.end + ' · 对照 ' +
+      (prevRange ? prevRange.start + ' ~ ' + prevRange.end : '—');
+    body.textContent = '计算中…';
 
-    function fail(e) {
+    var fullRange = { start: (DATA.meta && DATA.meta.date_range && DATA.meta.date_range[0]) || range.start,
+                      end: range.end };
+    var anomalies = M.scanRange(spuDaySeries(keep, fullRange), days || [],
+      { window: 28, limit: 8, zThreshold: 3 });
+    var delta = {};
+    ['gmv', 'spend', 'visitors', 'roi', 'add_rate', 'customers', 'refund'].forEach(function (k) {
+      delta[k] = prev ? M.deltaOf(tot[k] === undefined ? null : tot[k], prev[k]) : null;
+    });
+    var judgement = M.judgementText({ target: null, delta: { gmvPct: delta.gmv }, anomalies: anomalies });
+    var pct = function (v) { return v === null || v === undefined ? '—' : (v * 100).toFixed(1) + '%'; };
+
+    function paint(attr) {
       if (token !== diagReqToken) return;
-      note.textContent = '—';
-      body.textContent = '该单品历史不足 14 天或诊断文件缺失，暂无结论。';
-    }
-    function paint(d) {
-      if (token !== diagReqToken) return;
-      var lv = d.judgement && d.judgement.level || 'good';
-      var tag = lv === 'bad' ? '异常' : (lv === 'warn' ? '关注' : '良好');
-      var m = d.meta || {}, c = d.current || {}, delta = d.delta_pct || {};
+      var top = attr.rows.find(function (r) { return Math.abs(r.delta) > 0.005; });
+      var why = [];
+      if (top && attr.reconciled) why.push('成交额变化主要来自「' + top.key + '」，差额 ' +
+        M.money(top.delta) + '（占总差额 ' + pct(top.share) + '）');
+      else if (top) why.push('SKU 明细归因合计与 SPU 成交差 ' + M.money(attr.gap) + '，本次不把变化归到具体规格');
+      if (anomalies.length) why.push('检测到 ' + anomalies.length + ' 项显著偏离：' +
+        anomalies.slice(0, 3).map(function (a) { return a.name + '在 ' + a.date + '（z=' + a.z.toFixed(2) + '）'; }).join('、'));
+      else why.push('所选周期内未检出 z≥3 的显著偏离');
+      if (tot.gmv === 0 && tot.spend > 0) why.push('花费未停但成交为 0，问题更可能在链接/库存/流量端，而非预算被砍');
+      else if (delta.visitors !== null && delta.visitors < -0.1 &&
+               Math.abs(tot.spend - (prev ? prev.spend : 0)) < Math.max(prev ? prev.spend : 0, 1) * 0.1)
+        why.push('花费基本持平而访客明显减少，优先排查投放覆盖、关键词与人群是否收窄');
+      if (tot.add_rate !== null && prev && prev.add_rate !== null && tot.add_rate > prev.add_rate &&
+          delta.visitors !== null && delta.visitors < 0)
+        why.push('加购率上升但访客下降，说明来的人仍有兴趣，但不足以形成订单');
+      why.push('仅用 SPU 日汇总 + SKU 规格归因，未接库存、价格、链接状态，以上是待验证假设');
+
+      var actions = [];
+      if (tot.gmv === 0 && tot.spend > 0) actions.push('核对在售链接、库存与价格；花 ' + M.money(tot.spend) + ' 换 0 成交，建议先临时收紧该单品预算 3~5 天');
+      if (top && attr.reconciled && top.delta < 0) actions.push('优先复盘「' + top.key + '」近期曝光、点击与成交变化');
+      if (delta.visitors !== null && delta.visitors < -0.1) actions.push('检查推广计划的人群/关键词/时段是否被收窄，或流量转向了别的链接');
+      if (!actions.length) actions.push('维持现有投放，下个周期继续观察访客与转化是否延续当前趋势');
+
       var stats = [
-        ['成交额', M.money(c.gmv), delta.gmv], ['花费', M.money(c.ad_spend), delta.ad_spend],
-        ['访客', M.count(c.visitors), delta.visitors],
-        ['ROI', c.roi === null || c.roi === undefined ? '—' : c.roi.toFixed(2), null]
+        ['成交额', M.money(tot.gmv), delta.gmv], ['花费', M.money(tot.spend), delta.spend],
+        ['访客', M.count(tot.visitors), delta.visitors],
+        ['ROI', tot.roi === null || tot.roi === undefined ? '—' : tot.roi.toFixed(2), null]
       ].map(function (x) {
         return '<span>' + esc(x[0]) + ' <b>' + esc(x[1]) + '</b>' +
           (x[2] === null || x[2] === undefined ? '' :
             ' <span class="' + (x[2] >= 0 ? 'cmp-up' : 'cmp-down') + '">' +
             (x[2] * 100).toFixed(1) + '%</span>') + '</span>';
       }).join('');
-      var parts = String(d.narrative || '').split(/\n+/).filter(Boolean);
-      var html = '<div class="diag-verdict ' + esc(lv) + ' diag-summary">' +
-        '<span class="diag-verdict-tag">' + esc(tag) + '</span>' +
-        '<span class="diag-verdict-text">' + esc((d.judgement && d.judgement.text) || '暂无显著偏离') + '</span></div>' +
+      var narratives = [
+        '① 结论：' + judgement.text + '当期 ' + range.start + ' ~ ' + range.end +
+          '，对照 ' + (prevRange ? prevRange.start + ' ~ ' + prevRange.end : '—') +
+          '；花费 ' + M.money(tot.spend) + '，访客 ' + M.count(tot.visitors) +
+          '（环比 ' + pct(delta.visitors) + '），ROI ' + (tot.roi === null ? '—' : tot.roi.toFixed(2)) + '。',
+        '② 可能原因：' + why.join('；') + '。',
+        '③ 下一步动作：' + actions.map(function (a, i) { return (i + 1) + '. ' + a; }).join('；') + '。'
+      ];
+      body.innerHTML = '<div class="diag-verdict ' + esc(judgement.level) + ' diag-summary">' +
+        '<span class="diag-verdict-tag">' +
+        esc(judgement.level === 'bad' ? '异常' : (judgement.level === 'warn' ? '关注' : '良好')) +
+        '</span><span class="diag-verdict-text">' + esc(judgement.text) + '</span></div>' +
         '<div class="pdiag-stats">' + stats + '</div>' +
-        parts.map(function (p) {
+        narratives.map(function (p) {
           var i = p.indexOf('：');
-          var head = i >= 0 ? p.slice(0, i + 1) : '';
-          var rest = i >= 0 ? p.slice(i + 1) : p;
-          return '<div class="pdiag-sec"><b>' + esc(head) + '</b><p>' + esc(rest) + '</p></div>';
+          return '<div class="pdiag-sec"><b>' + esc(p.slice(0, i + 1)) + '</b><p>' + esc(p.slice(i + 1)) + '</p></div>';
         }).join('');
-      note.textContent = (m.cur_range ? m.cur_range.join(' ~ ') : '—') +
-        ' · 对照 ' + (m.prev_range ? m.prev_range.join(' ~ ') : '—') +
-        ' · 异常 ' + ((d.anomalies || []).length) + ' 项';
-      body.innerHTML = html;
     }
-    if (diagCache[keep]) { paint(diagCache[keep]); return; }
 
-    var base = 'data/product-diagnosis/' + encodeURIComponent(keep);
+    var coreDelta = tot.gmv - (prev ? prev.gmv : 0);
+    if (skuCache[keep]) { paint(skuSpecAttribution(skuCache[keep], range, prevRange, coreDelta)); return; }
+    var base = 'data/sku-detail/' + encodeURIComponent(keep), done = false;
+    function loaded(data) {
+      if (done) return; done = true;
+      skuCache[keep] = data;
+      paint(skuSpecAttribution(data, range, prevRange, coreDelta));
+    }
     if (location.protocol === 'file:') {
       var s = document.createElement('script');
       s.src = base + '.js';
-      s.onload = function () {
-        var w = window.__PRODUCT_DIAGNOSIS__ || {};
-        if (w[keep]) { diagCache[keep] = w[keep]; paint(w[keep]); }
-        else fail(new Error('empty'));
-      };
-      s.onerror = function () { fail(new Error('missing')); };
+      s.onload = function () { loaded((window.__SKU_DETAIL__ || {})[keep]); };
+      s.onerror = function () { paint({ rows: [], reconciled: false, gap: coreDelta }); };
       document.head.appendChild(s);
     } else {
       fetch(base + '.json')
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then(function (data) { diagCache[keep] = data; paint(data); })
-        .catch(fail);
+        .then(loaded)
+        .catch(function () { paint({ rows: [], reconciled: false, gap: coreDelta }); });
     }
   }
 
@@ -2885,7 +2937,7 @@
       '两者分母都含线下。<br>无成交 / 无推广的日子按 0 补齐，所以图表的 x 轴是连续的日历，不是「只有数据的那几天」。' +
       '线下由人工登记，只到货号级、没有访客与加购，因此线下成交日的访客可能为 0、加购率为 —，属正常。';
 
-    renderProductDiagnosis(keep);
+    renderProductDiagnosis(keep, range, prevRange, days, tot, prev);
     renderDetailScene(keep, range, tot);
     renderDetailKw(keep, range, tot);
     renderSkuDetail(keep, range);

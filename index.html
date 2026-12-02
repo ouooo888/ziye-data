@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>紫叶专卖店 · 数据看板工作台</title>
-<link rel="stylesheet" href="assets/styles.css?v=202612011653">
+<link rel="stylesheet" href="assets/styles.css?v=202612021200">
 </head>
 <body>
 <div id="gate" class="gate">
@@ -359,7 +359,7 @@
         <section class="card" id="productDiagCard">
           <div class="card-head"><h2>单品自动诊断</h2><span class="muted" id="diagNote">—</span></div>
           <div id="diagBody" class="diag-body">—</div>
-          <div class="card-note">核心指标取 SPU 日汇总（与上方 KPI 同口径），诊断固定看数据末日往前 7 天，对比上月同日期；异常用前 28 天滚动基线（z≥3）。SKU 明细只用于规格归因，对不上时不做归因。文案按规则生成，不调模型、不改数字。</div>
+          <div class="card-note">核心指标直接取当前所选周期的 KPI 汇总（SPU 日口径），切换周期自动刷新；异常用前 28 天滚动基线（z≥3）。SKU 明细只用于规格归因，对不上时不做归因。文案按规则生成，不调模型、不改数字。</div>
         </section>
 
         <section class="card">
@@ -607,9 +607,9 @@
 
 <div id="toast" class="toast"></div>
 
-<script src="data/dataset.js?v=202612011653"></script>
-<script src="engine/metrics.js?v=202612011653"></script>
-<script src="assets/app.js?v=202612011653"></script>
-<script src="assets/gate.js?v=202612011653"></script>
+<script src="data/dataset.js?v=202612021200"></script>
+<script src="engine/metrics.js?v=202612021200"></script>
+<script src="assets/app.js?v=202612021200"></script>
+<script src="assets/gate.js?v=202612021200"></script>
 </body>
 </html>

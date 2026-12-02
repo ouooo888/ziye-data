@@ -17,14 +17,14 @@
     "days": 7,
     "baseline_window": 28,
     "z_threshold": 3,
-    "data_end": "2026-11-30",
+    "data_end": "2026-12-01",
     "cur_range": [
-      "2026-11-24",
-      "2026-11-30"
+      "2026-11-25",
+      "2026-12-01"
     ],
     "prev_range": [
-      "2026-10-24",
-      "2026-10-30"
+      "2026-11-18",
+      "2026-11-24"
     ],
     "note": "诊断固定看数据末日往前 7 天；对比按单品页 KPI 同口径（同月取上月同日期，跨月取紧邻等长区间）。gmv 含线下；net_sales=gmv−refund；访客/客户/加购/花费取 spu_daily；SKU 明细只用于规格归因，对不上时不做归因。"
   },
@@ -33,39 +33,39 @@
     "net_sales": 180,
     "refund": 0,
     "ad_spend": 0,
-    "visitors": 7,
+    "visitors": 9,
     "add_cart": 1,
     "orders": 1,
     "roi": null,
-    "cart_rate": 0.14285714285714285,
+    "cart_rate": 0.1111111111111111,
     "refund_rate": 0,
-    "cvr": 0.14285714285714285
+    "cvr": 0.1111111111111111
   },
   "previous": {
-    "gmv": 0,
-    "net_sales": 0,
+    "gmv": 319.6,
+    "net_sales": 319.6,
     "refund": 0,
     "ad_spend": 0,
-    "visitors": 20,
-    "add_cart": 3,
-    "orders": 0,
+    "visitors": 11,
+    "add_cart": 1,
+    "orders": 2,
     "roi": null,
-    "cart_rate": 0.15,
-    "refund_rate": null,
-    "cvr": 0
+    "cart_rate": 0.09090909090909091,
+    "refund_rate": 0,
+    "cvr": 0.18181818181818182
   },
   "delta_pct": {
-    "gmv": null,
-    "net_sales": null,
+    "gmv": -0.4367959949937422,
+    "net_sales": -0.4367959949937422,
     "refund": null,
     "ad_spend": null,
-    "visitors": -0.65,
-    "add_cart": -0.6666666666666666,
-    "orders": null,
+    "visitors": -0.18181818181818182,
+    "add_cart": 0,
+    "orders": -0.5,
     "roi": null,
-    "cart_rate": -0.04761904761904764,
+    "cart_rate": 0.22222222222222213,
     "refund_rate": null,
-    "cvr": null
+    "cvr": -0.38888888888888895
   },
   "anomalies": [
     {
@@ -83,61 +83,70 @@
     }
   ],
   "attribution": {
-    "total": 0,
+    "total": -319.6,
     "rows": [
       {
         "key": "卡其色伞罩【配大尺寸罗马伞】",
         "cur": 0,
-        "prev": 0,
-        "delta": 0,
-        "share": null,
-        "pct": null,
-        "weight": null
+        "prev": 169.6,
+        "delta": -169.6,
+        "share": 0.5306633291614518,
+        "pct": -1,
+        "weight": 0.5306633291614518
       },
       {
         "key": "卡其色伞罩【配常规尺寸罗马伞】",
         "cur": 0,
-        "prev": 0,
-        "delta": 0,
-        "share": null,
-        "pct": null,
-        "weight": null
+        "prev": 150,
+        "delta": -150,
+        "share": 0.46933667083854813,
+        "pct": -1,
+        "weight": 0.46933667083854813
       },
       {
         "key": "十二色可调节遥控LED灯",
         "cur": 0,
         "prev": 0,
         "delta": 0,
-        "share": null,
+        "share": 0,
         "pct": null,
-        "weight": null
+        "weight": 0
       },
       {
         "key": "触摸式LED灯【单拍不发货】",
         "cur": 0,
         "prev": 0,
         "delta": 0,
-        "share": null,
+        "share": 0,
         "pct": null,
-        "weight": null
+        "weight": 0
+      },
+      {
+        "key": "蓝牙音箱LED灯【单拍不发货】",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": 0,
+        "pct": null,
+        "weight": 0
       },
       {
         "key": "卡其色伞罩【迪拜悉尼专属伞套】",
         "cur": 0,
         "prev": 0,
         "delta": 0,
-        "share": null,
+        "share": 0,
         "pct": null,
-        "weight": null
+        "weight": 0
       }
     ],
     "reconciled": false,
     "gap": -180
   },
   "judgement": {
-    "level": "good",
-    "text": "1 项有利偏离。"
+    "level": "warn",
+    "text": "成交额环比下降 43.7%；1 项有利偏离。"
   },
-  "prompt": "只改写下列已算好的结论，不重新计算：1 项有利偏离。；成交额 180.00，花费 0.00，访客 7；归因 未通过对账，不归因。输出结论/可能原因/下一步动作三段，务实不夸大。",
-  "narrative": "① 结论：1 项有利偏离。近 7 天成交额 ¥180.00，花费 ¥0.00，访客 7（环比 -65.0%，对比 2026-10-24~2026-10-30），ROI —。\n② 可能原因：检测到 1 项显著偏离：加购率在 2026-11-28（z=3.52）；花费基本持平而访客明显减少，优先排查投放覆盖、关键词与人群是否收窄；仅用 SPU 日汇总 + SKU 规格归因，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 检查推广计划的人群/关键词/时段是否被收窄，或流量转向了别的链接。"
+  "prompt": "只改写下列已算好的结论，不重新计算：成交额环比下降 43.7%；1 项有利偏离。；成交额 180.00，花费 0.00，访客 9；归因 未通过对账，不归因。输出结论/可能原因/下一步动作三段，务实不夸大。",
+  "narrative": "① 结论：成交额环比下降 43.7%；1 项有利偏离。近 7 天成交额 ¥180.00，花费 ¥0.00，访客 9（环比 -18.2%，对比 2026-11-18~2026-11-24），ROI —。\n② 可能原因：SKU 明细归因合计与 SPU 成交差 ¥-180.00，本次不把变化归到具体规格；检测到 1 项显著偏离：加购率在 2026-11-28（z=3.52）；花费基本持平而访客明显减少，优先排查投放覆盖、关键词与人群是否收窄；加购率上升但访客下降，说明来的人仍有兴趣，但不足以形成订单；仅用 SPU 日汇总 + SKU 规格归因，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 检查推广计划的人群/关键词/时段是否被收窄，或流量转向了别的链接。"
 }
