@@ -75,6 +75,8 @@ h1 { font-size: 20px; margin: 0 0 4px; }
 .sub { color: var(--muted); font-size: 12px; }
 .head-right { display: flex; gap: 8px; }
 .chip { padding: 4px 10px; border-radius: 20px; background: #e9edff; color: #3f54c4; font-size: 12px; }
+.chip.good { background: #e8f7f1; color: #12805d; }
+.chip.bad { background: #fdecea; color: #b02a20; }
 .chip.ghost { background: #eef1f5; color: #6b7689; }
 
 .notice {

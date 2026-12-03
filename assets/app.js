@@ -694,6 +694,49 @@
   }
 
 
+  /** 推广计划诊断：从当前区间的关键词计划聚合里取花费 TOP12，按规则给标签和建议。只读，不回写数据。 */
+  function renderPlanDiagnosis(P, K) {
+    var plans = (K.plans || []).slice().sort(function (a, b) { return b.spend - a.spend; }).slice(0, 12);
+    var t = $('planDiagTable'), note = $('planDiagNote'), foot = $('planDiagFoot');
+    if (!t || !note || !foot) return;
+    if (!plans.length) {
+      t.innerHTML = '<tbody><tr><td class="pk-empty">该区间没有关键词计划</td></tr></tbody>';
+      note.textContent = '—'; foot.textContent = ''; return;
+    }
+    function diag(p) {
+      var roi = p.roi === null || p.roi === undefined ? null : Number(p.roi);
+      if (roi !== null && roi < 1 && p.spend > 1000)
+        return ['高花费低回报', 'bad', '先复盘该计划的关键词与人群，必要时降预算 20%~30%'];
+      if (roi !== null && roi >= 2)
+        return ['高效', 'good', '可优先加预算，观察 ROI 是否稳定'];
+      if (p.ctr >= 3 && p.cvr < 0.2)
+        return ['高点击低转化', 'warn', '检查落地页价格、库存与评价'];
+      return ['观察', 'ghost', '维持当前预算，下周期再看'];
+    }
+    var rows = plans.map(function (p) {
+      var d = diag(p);
+      return '<tr><td class="ta-l" title="' + esc(p.name) + '">' + esc(p.name) + '</td>' +
+        '<td>' + esc(M.money(p.spend)) + '</td>' +
+        '<td>' + esc(M.money(p.order_amount)) + '</td>' +
+        '<td>' + esc(p.roi === null || p.roi === undefined ? '—' : Number(p.roi).toFixed(2)) + '</td>' +
+        '<td>' + esc(pkPct(p.ctr)) + '</td>' +
+        '<td>' + esc(pkPct(p.cvr)) + '</td>' +
+        '<td><span class="chip ' + d[1] + '">' + esc(d[0]) + '</span></td>' +
+        '<td class="ta-l">' + esc(d[2]) + '</td></tr>';
+    }).join('');
+    t.innerHTML = '<thead><tr><th>推广计划</th><th>花费</th><th>成交额</th><th>投产比（ROI）</th>' +
+      '<th>点击率（CTR）</th><th>成交转化率（CVR）</th><th>诊断</th><th>建议</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody>';
+    var c = { good: 0, bad: 0, warn: 0, ghost: 0 };
+    plans.forEach(function (p) { c[diag(p)[1]]++; });
+    note.textContent = P.label + ' · 按花费 TOP ' + plans.length +
+      ' · 高效 ' + c.good + ' / 高花费低回报 ' + c.bad + ' / 高点击低转化 ' + c.warn + ' / 观察 ' + c.ghost;
+    foot.innerHTML = '口径：只统计 <b>关键词类型=关键词</b>，按当前所选区间汇总；' +
+      '点击率（CTR）＝点击÷展现，成交转化率（CVR）＝订单行÷点击，投产比（ROI）＝成交额÷花费。' +
+      '诊断规则：ROI≥2 记高效；花费＞¥1,000 且 ROI＜1 记高花费低回报；CTR≥3% 且 CVR＜0.2% 记高点击低转化；其余记观察。' +
+      '规则只生成标签与建议，<b>不改数据、不自动调预算</b>；区间汇总无分日行。';
+  }
+
   function renderPlan() {
     var ps = planPeriods(), P = currentPlan();
     if (!P) return;
@@ -735,6 +778,7 @@
       function (x) { return x.key; },
       function (x) { return M.money(x.spend) + ' · ' + M.count(x.add_cart) + ' 加购'; });
 
+    renderPlanDiagnosis(P, K);
     renderPlanKeyword(P, K);
     renderPlanMarket(P, K);
 
