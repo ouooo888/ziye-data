@@ -77,6 +77,13 @@ h1 { font-size: 20px; margin: 0 0 4px; }
 .chip { padding: 4px 10px; border-radius: 20px; background: #e9edff; color: #3f54c4; font-size: 12px; }
 .chip.good { background: #e8f7f1; color: #12805d; }
 .chip.bad { background: #fdecea; color: #b02a20; }
+.data-table tbody tr.diag-red { background: #fff5f4; box-shadow: inset 3px 0 #d64545; }
+.data-table tbody tr.diag-yellow { background: #fffaf0; box-shadow: inset 3px 0 #e0a020; }
+.data-table tbody tr.diag-green { background: #f2faf6; box-shadow: inset 3px 0 #1a9c6e; }
+.diag-dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:7px; vertical-align:middle; }
+.diag-dot.red { background:#d64545; }
+.diag-dot.yellow { background:#e0a020; }
+.diag-dot.green { background:#1a9c6e; }
 .chip.ghost { background: #eef1f5; color: #6b7689; }
 
 .notice {

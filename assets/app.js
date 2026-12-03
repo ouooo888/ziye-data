@@ -707,20 +707,21 @@
     function diag(p) {
       var roi = p.roi === null || p.roi === undefined ? null : Number(p.roi);
       if (roi !== null && roi < 1 && p.spend > 1000)
-        return ['高花费低回报', 'bad', '先复盘该计划的关键词与人群，必要时降预算 20%~30%'];
+        return ['高花费低回报', 'bad', '先复盘该计划的关键词与人群，必要时降预算 20%~30%', 'red'];
       if (roi !== null && roi >= 2)
-        return ['高效', 'good', '可优先加预算，观察 ROI 是否稳定'];
+        return ['高效', 'good', '可优先加预算，观察 ROI 是否稳定', 'green'];
       if (p.ctr >= CTR_HIGH && p.cvr < CVR_LOW)
-        return ['高点击低转化', 'warn', 'CTR 不差但 CVR 偏低，检查落地页价格、库存与评价'];
+        return ['高点击低转化', 'warn', 'CTR 不差但 CVR 偏低，检查落地页价格、库存与评价', 'yellow'];
       if (p.ctr < CTR_LOW)
-        return ['点击率偏低', 'warn', '优先换主图/标题，或检查人群与匹配方式是否过宽'];
+        return ['点击率偏低', 'warn', '优先换主图/标题，或检查人群与匹配方式是否过宽', 'yellow'];
       if (p.cvr < CVR_LOW)
-        return ['转化率偏低', 'warn', '流量进了但下单少，核对价格、促销、评价与库存'];
-      return ['观察', 'ghost', '维持当前预算，下周期再看'];
+        return ['转化率偏低', 'warn', '流量进了但下单少，核对价格、促销、评价与库存', 'yellow'];
+      return ['观察', 'ghost', '维持当前预算，下周期再看', 'yellow'];
     }
     var rows = plans.map(function (p) {
       var d = diag(p);
-      return '<tr><td class="ta-l" title="' + esc(p.name) + '">' + esc(p.name) + '</td>' +
+      return '<tr class="diag-' + d[3] + '"><td class="ta-l" title="' + esc(p.name) + '">' +
+        '<span class="diag-dot ' + d[3] + '"></span>' + esc(p.name) + '</td>' +
         '<td>' + esc(M.money(p.spend)) + '</td>' +
         '<td>' + esc(M.money(p.order_amount)) + '</td>' +
         '<td>' + esc(p.roi === null || p.roi === undefined ? '—' : Number(p.roi).toFixed(2)) + '</td>' +
@@ -732,15 +733,21 @@
     t.innerHTML = '<thead><tr><th>推广计划</th><th>花费</th><th>成交额</th><th>投产比（ROI）</th>' +
       '<th>点击率（CTR）</th><th>成交转化率（CVR）</th><th>诊断</th><th>建议</th></tr></thead>' +
       '<tbody>' + rows + '</tbody>';
-    var c = {};
-    plans.forEach(function (p) { var k = diag(p)[0]; c[k] = (c[k] || 0) + 1; });
+    var c = {}, lv = { red: 0, yellow: 0, green: 0 };
+    plans.forEach(function (p) {
+      var d = diag(p);
+      c[d[0]] = (c[d[0]] || 0) + 1;
+      lv[d[3]]++;
+    });
     note.textContent = P.label + ' · 全部 ' + plans.length + ' 个计划（与下方计划列表一致） · ' +
+      '红 ' + lv.red + ' / 黄 ' + lv.yellow + ' / 绿 ' + lv.green + ' · ' +
       Object.keys(c).map(function (k) { return k + ' ' + c[k]; }).join(' / ');
     foot.innerHTML = '口径：只统计 <b>关键词类型=关键词</b>，按当前所选区间汇总，计划集合与下方「计划 × 关键词效果」完全一致；' +
       'CTR＝点击÷展现，CVR＝订单行÷点击，ROI＝成交额÷花费。' +
       '阈值建议：公开资料中京东快车 CTR 均值约 <b>1.8%~3.5%</b>、>3% 较好；家居建材 CVR 常见 <b>1%~3%</b>，' +
       '但本页 CVR 为订单行口径且户外家具客单高、决策周期长，实操降档为 <b>CTR＜2.5% 偏低、CVR＜0.5% 偏低</b>，' +
       'CTR≥3% 且 CVR＜0.5% 记「高点击低转化」。最终应以京准通「辅助功能 → 行业大盘」的本类目均值为准。' +
+      '颜色：<b>红</b>＝高花费低回报；<b>黄</b>＝点击率/转化率偏低、高点击低转化或观察；<b>绿</b>＝高效。' +
       '规则只生成标签与建议，<b>不改数据、不自动调预算</b>；区间汇总无分日行。';
   }
 
