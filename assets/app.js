@@ -694,9 +694,10 @@
   }
 
 
-  /** 推广计划诊断：从当前区间的关键词计划聚合里取花费 TOP12，按规则给标签和建议。只读，不回写数据。 */
+  /** 推广计划诊断：与下方「计划 × 关键词效果」共用同一份 K.plans，只读，不回写数据。 */
   function renderPlanDiagnosis(P, K) {
-    var plans = (K.plans || []).slice().sort(function (a, b) { return b.spend - a.spend; }).slice(0, 12);
+    var plans = (K.plans || []).slice().sort(function (a, b) { return b.spend - a.spend; });
+    var CTR_HIGH = 3.0, CTR_LOW = 2.5, CVR_LOW = 0.5;
     var t = $('planDiagTable'), note = $('planDiagNote'), foot = $('planDiagFoot');
     if (!t || !note || !foot) return;
     if (!plans.length) {
@@ -709,8 +710,12 @@
         return ['高花费低回报', 'bad', '先复盘该计划的关键词与人群，必要时降预算 20%~30%'];
       if (roi !== null && roi >= 2)
         return ['高效', 'good', '可优先加预算，观察 ROI 是否稳定'];
-      if (p.ctr >= 3 && p.cvr < 0.2)
-        return ['高点击低转化', 'warn', '检查落地页价格、库存与评价'];
+      if (p.ctr >= CTR_HIGH && p.cvr < CVR_LOW)
+        return ['高点击低转化', 'warn', 'CTR 不差但 CVR 偏低，检查落地页价格、库存与评价'];
+      if (p.ctr < CTR_LOW)
+        return ['点击率偏低', 'warn', '优先换主图/标题，或检查人群与匹配方式是否过宽'];
+      if (p.cvr < CVR_LOW)
+        return ['转化率偏低', 'warn', '流量进了但下单少，核对价格、促销、评价与库存'];
       return ['观察', 'ghost', '维持当前预算，下周期再看'];
     }
     var rows = plans.map(function (p) {
@@ -727,13 +732,15 @@
     t.innerHTML = '<thead><tr><th>推广计划</th><th>花费</th><th>成交额</th><th>投产比（ROI）</th>' +
       '<th>点击率（CTR）</th><th>成交转化率（CVR）</th><th>诊断</th><th>建议</th></tr></thead>' +
       '<tbody>' + rows + '</tbody>';
-    var c = { good: 0, bad: 0, warn: 0, ghost: 0 };
-    plans.forEach(function (p) { c[diag(p)[1]]++; });
-    note.textContent = P.label + ' · 按花费 TOP ' + plans.length +
-      ' · 高效 ' + c.good + ' / 高花费低回报 ' + c.bad + ' / 高点击低转化 ' + c.warn + ' / 观察 ' + c.ghost;
-    foot.innerHTML = '口径：只统计 <b>关键词类型=关键词</b>，按当前所选区间汇总；' +
-      '点击率（CTR）＝点击÷展现，成交转化率（CVR）＝订单行÷点击，投产比（ROI）＝成交额÷花费。' +
-      '诊断规则：ROI≥2 记高效；花费＞¥1,000 且 ROI＜1 记高花费低回报；CTR≥3% 且 CVR＜0.2% 记高点击低转化；其余记观察。' +
+    var c = {};
+    plans.forEach(function (p) { var k = diag(p)[0]; c[k] = (c[k] || 0) + 1; });
+    note.textContent = P.label + ' · 全部 ' + plans.length + ' 个计划（与下方计划列表一致） · ' +
+      Object.keys(c).map(function (k) { return k + ' ' + c[k]; }).join(' / ');
+    foot.innerHTML = '口径：只统计 <b>关键词类型=关键词</b>，按当前所选区间汇总，计划集合与下方「计划 × 关键词效果」完全一致；' +
+      'CTR＝点击÷展现，CVR＝订单行÷点击，ROI＝成交额÷花费。' +
+      '阈值建议：公开资料中京东快车 CTR 均值约 <b>1.8%~3.5%</b>、>3% 较好；家居建材 CVR 常见 <b>1%~3%</b>，' +
+      '但本页 CVR 为订单行口径且户外家具客单高、决策周期长，实操降档为 <b>CTR＜2.5% 偏低、CVR＜0.5% 偏低</b>，' +
+      'CTR≥3% 且 CVR＜0.5% 记「高点击低转化」。最终应以京准通「辅助功能 → 行业大盘」的本类目均值为准。' +
       '规则只生成标签与建议，<b>不改数据、不自动调预算</b>；区间汇总无分日行。';
   }
 
