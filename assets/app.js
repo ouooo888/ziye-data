@@ -2663,8 +2663,8 @@
     var max = cfg.max === null || cfg.max === undefined ? null : Number(cfg.max);
     if (value === null || value === undefined || !isFinite(value)) return { level: 'na', text: '暂无数据', dir: 'na' };
     if (min === null && max === null) return { level: 'pending', text: '待设置', dir: 'pending' };
-    if (min !== null && value < min) return { level: 'bad', text: '低于标准', dir: 'low' };
-    if (max !== null && value > max) return { level: 'bad', text: '高于标准', dir: 'high' };
+    if (min !== null && value < min) return { level: 'low', text: '低于标准', dir: 'low' };
+    if (max !== null && value > max) return { level: 'high', text: '高于标准', dir: 'high' };
     return { level: 'good', text: '正常', dir: 'good' };
   }
 
@@ -2682,11 +2682,13 @@
       var value = rule.value(tot), judge = monitorJudge(rule, value);
       return { rule: rule, value: value, judge: judge, standard: monitorStandardText(rule) };
     });
-    var bad = rows.filter(function (r) { return r.judge.level === 'bad'; }).length;
+    var low = rows.filter(function (r) { return r.judge.level === 'low'; }).length;
+    var high = rows.filter(function (r) { return r.judge.level === 'high'; }).length;
     var pending = rows.filter(function (r) { return r.judge.level === 'pending'; }).length;
     var na = rows.filter(function (r) { return r.judge.level === 'na'; }).length;
     var summary = [];
-    if (bad) summary.push('发现 ' + bad + ' 项超出标准');
+    if (low) summary.push('偏低 ' + low + ' 项');
+    if (high) summary.push('偏高 ' + high + ' 项');
     if (pending) summary.push(pending + ' 项待设置标准');
     if (na) summary.push(na + ' 项暂无数据');
     if (!summary.length) summary.push('全部在标准内');

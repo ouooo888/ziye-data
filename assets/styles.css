@@ -439,10 +439,12 @@ h1 { font-size: 20px; margin: 0 0 4px; }
 .monitor-status { display: inline-flex; align-items: center; justify-content: center; min-width: 58px;
   padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; white-space: nowrap; }
 .monitor-status.good { background: #d8f3e4; color: #137a4a; }
-.monitor-status.bad { background: #f9d7d2; color: #a52a20; }
+.monitor-status.low { background: #e3edfb; color: #1a5fb4; }
+.monitor-status.high { background: #f9d7d2; color: #a52a20; }
 .monitor-status.pending { background: #eef1f6; color: #4b5566; }
 .monitor-status.na { background: #f2f2f2; color: #7a8494; }
-.monitor-row.bad td:first-child { box-shadow: inset 3px 0 0 var(--up); }
+.monitor-row.low td:first-child { box-shadow: inset 3px 0 0 #4f8edb; }
+.monitor-row.high td:first-child { box-shadow: inset 3px 0 0 var(--up); }
 .monitor-advice { text-align: left; white-space: normal; line-height: 1.65; color: #4b5566; }
 .monitor-advice b { color: var(--text); }
 .monitor-advice ul { margin: 0; padding-left: 18px; }
