@@ -436,6 +436,7 @@ h1 { font-size: 20px; margin: 0 0 4px; }
 .monitor-metric { font-weight: 600; text-align: left; }
 .monitor-value { font-variant-numeric: tabular-nums; font-weight: 600; }
 .monitor-standard { color: var(--muted); font-variant-numeric: tabular-nums; }
+.monitor-table td.monitor-standard { white-space: normal; line-height: 1.5; }
 .monitor-status { display: inline-flex; align-items: center; justify-content: center; min-width: 58px;
   padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; white-space: nowrap; }
 .monitor-status.good { background: #d8f3e4; color: #137a4a; }

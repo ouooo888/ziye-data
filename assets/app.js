@@ -2598,7 +2598,7 @@
      建议是规则模板：公开电商运营资料 + GitHub 指标体系归纳，只给排查方向，不替代本店标准。 */
   var DETAIL_MONITOR_RULES = [
     {
-      key: 'add_rate', label: '加购率', kind: 'pct',
+      key: 'add_rate', label: '加购率', kind: 'pct', baseline: 'category_history',
       value: function (tot) { return tot ? tot.add_rate : null; },
       advice: {
         low: ['先核对标题/关键词与商品是否匹配，避免泛流量进店后货不对板。',
@@ -2646,25 +2646,72 @@
     return kind === 'pct' ? (value * 100).toFixed(2) + '%' : M.money(value);
   }
 
-  function monitorStandardText(rule) {
-    var cfg = (window.DETAIL_MONITOR_STANDARDS || {})[rule.key] || {};
-    var min = cfg.min, max = cfg.max;
-    if (min === null || min === undefined) min = null;
-    if (max === null || max === undefined) max = null;
-    if (min === null && max === null) return '待设置';
-    if (min !== null && max !== null) return monitorFmt(rule.kind, min) + ' ~ ' + monitorFmt(rule.kind, max);
-    if (min !== null) return '≥ ' + monitorFmt(rule.kind, min);
-    return '≤ ' + monitorFmt(rule.kind, max);
+  function monitorShift(dateStr, n) {
+    var d = new Date(dateStr + 'T00:00:00Z');
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
   }
 
-  function monitorJudge(rule, value) {
+  /** 同店同类目历史加权加购率：Σ加购人数 ÷ Σ访客数，取本期开始日之前的 N 天。 */
+  function categoryAddBaseline(cat, range) {
+    if (!cat || !DATA.spu_daily || !DATA.spu_daily.rows) return null;
+    var cfg = (window.DETAIL_MONITOR_STANDARDS || {}).add_rate || {};
+    var days = Number(cfg.baseline_days) || 28;
+    var end = monitorShift(range.start, -1);
+    var start = monitorShift(end, -(days - 1));
+    var minDate = (DATA.meta && DATA.meta.date_range && DATA.meta.date_range[0]) || start;
+    if (start < minDate) start = minDate;
+    if (start > end) return null;
+    var S = DATA.spu_daily, ix = {};
+    (S.fields || []).forEach(function (k, i) { ix[k] = i; });
+    var visitors = 0, adds = 0, spus = 0;
+    Object.keys(S.rows).forEach(function (spu) {
+      var m = (S.meta && S.meta[spu]) || [];
+      if ((m[1] || '') !== cat) return;
+      var hit = false, daysMap = S.rows[spu] || {};
+      Object.keys(daysMap).forEach(function (d) {
+        if (d < start || d > end) return;
+        var v = daysMap[d];
+        visitors += v[ix.visitors] || 0;
+        adds += v[ix.add_customers] || 0;
+        hit = true;
+      });
+      if (hit) spus++;
+    });
+    if (visitors <= 0) return null;
+    return { rate: adds / visitors, start: start, end: end, visitors: visitors, adds: adds, spus: spus, days: days };
+  }
+
+  function monitorEffective(rule, baseline) {
     var cfg = (window.DETAIL_MONITOR_STANDARDS || {})[rule.key] || {};
     var min = cfg.min === null || cfg.min === undefined ? null : Number(cfg.min);
     var max = cfg.max === null || cfg.max === undefined ? null : Number(cfg.max);
+    if (rule.baseline === 'category_history') {
+      if (!baseline) return { min: null, max: null, missing: true };
+      min = baseline.rate;
+    }
+    return { min: min, max: max, missing: false };
+  }
+
+  function monitorStandardText(rule, baseline) {
+    if (rule.baseline === 'category_history') {
+      if (!baseline) return '同类目基线（数据不足）';
+      return '同类目' + baseline.days + '天基线 ' + monitorFmt('pct', baseline.rate);
+    }
+    var eff = monitorEffective(rule, baseline);
+    if (eff.min === null && eff.max === null) return '待设置';
+    if (eff.min !== null && eff.max !== null) return monitorFmt(rule.kind, eff.min) + ' ~ ' + monitorFmt(rule.kind, eff.max);
+    if (eff.min !== null) return '≥ ' + monitorFmt(rule.kind, eff.min);
+    return '≤ ' + monitorFmt(rule.kind, eff.max);
+  }
+
+  function monitorJudge(rule, value, baseline) {
+    var eff = monitorEffective(rule, baseline);
     if (value === null || value === undefined || !isFinite(value)) return { level: 'na', text: '暂无数据', dir: 'na' };
-    if (min === null && max === null) return { level: 'pending', text: '待设置', dir: 'pending' };
-    if (min !== null && value < min) return { level: 'low', text: '低于标准', dir: 'low' };
-    if (max !== null && value > max) return { level: 'high', text: '高于标准', dir: 'high' };
+    if (eff.missing) return { level: 'pending', text: '基线不足', dir: 'pending' };
+    if (eff.min === null && eff.max === null) return { level: 'pending', text: '待设置', dir: 'pending' };
+    if (eff.min !== null && value < eff.min) return { level: 'low', text: '低于标准', dir: 'low' };
+    if (eff.max !== null && value > eff.max) return { level: 'high', text: '高于标准', dir: 'high' };
     return { level: 'good', text: '正常', dir: 'good' };
   }
 
@@ -2672,15 +2719,23 @@
     return '<ul>' + (list || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
   }
 
-  function renderDetailMonitor(keep, range, tot) {
+  function renderDetailMonitor(keep, range, tot, cat) {
     var note = $('detailMonitorNote'), table = $('detailMonitorTable'), foot = $('detailMonitorFoot');
     if (!note || !table || !foot) return;
     if (!keep || !tot) {
       note.textContent = '—'; table.innerHTML = ''; foot.textContent = ''; return;
     }
+    var baseline = categoryAddBaseline(cat, range);
     var rows = DETAIL_MONITOR_RULES.map(function (rule) {
-      var value = rule.value(tot), judge = monitorJudge(rule, value);
-      return { rule: rule, value: value, judge: judge, standard: monitorStandardText(rule) };
+      var value = rule.value(tot);
+      var ruleBase = rule.baseline ? baseline : null;
+      return {
+        rule: rule, value: value,
+        judge: monitorJudge(rule, value, ruleBase),
+        standard: monitorStandardText(rule, ruleBase),
+        standardTitle: ruleBase ? '同店同类目 ' + ruleBase.start + ' ~ ' + ruleBase.end +
+          '：' + ruleBase.spus + ' 个 SPU，加购 ' + M.count(ruleBase.adds) + ' / 访客 ' + M.count(ruleBase.visitors) : ''
+      };
     });
     var low = rows.filter(function (r) { return r.judge.level === 'low'; }).length;
     var high = rows.filter(function (r) { return r.judge.level === 'high'; }).length;
@@ -2699,13 +2754,16 @@
         return '<tr class="monitor-row ' + esc(r.judge.level) + '">' +
           '<td class="monitor-metric">' + esc(r.rule.label) + '</td>' +
           '<td class="monitor-value">' + esc(monitorFmt(r.rule.kind, r.value)) + '</td>' +
-          '<td class="monitor-standard">' + esc(r.standard) + '</td>' +
+          '<td class="monitor-standard"' + (r.standardTitle ? ' title="' + esc(r.standardTitle) + '"' : '') + '>' +
+            esc(r.standard) + '</td>' +
           '<td><span class="monitor-status ' + esc(r.judge.level) + '">' + esc(r.judge.text) + '</span></td>' +
           '<td class="monitor-advice">' + monitorAdviceHtml(advice) + '</td></tr>';
       }).join('') + '</tbody>';
     foot.innerHTML = '<b>口径</b>：加购率 = 加购人数 ÷ 访客数（仅线上）；推广占比 = 推广费用 ÷ 销售额（线上 + 线下，未扣退款）；' +
       '询单成本 = 询单覆盖期内推广费用 ÷ 询单人数（按顾客 × SPU 去重）。' +
-      '<br>标准在 <code>assets/detail-monitor-standards.js</code> 单独配置；建议为规则模板，只作排查方向，最终以本店标准与同类目基线为准。';
+      '<br><b>加购率基线</b>：同店同类目、本期开始日前 <b>28 天</b>的加权加购率（Σ加购人数 ÷ Σ访客数，不含本期）；' +
+      '推广占比标准暂为上限 10%；标准可在 <code>assets/detail-monitor-standards.js</code> 调整。' +
+      '<br>建议为规则模板，只作排查方向，最终以本店标准与同类目基线为准。';
   }
 
   /* ==================== 单品自动诊断（2026-12-01）====================
@@ -2998,7 +3056,7 @@
       $('detailSceneLegend').innerHTML = '';
       $('detailSceneTable').innerHTML = '';
       $('detailSceneFootNote').textContent = '';
-      renderDetailMonitor(null, range, null);
+      renderDetailMonitor(null, range, null, null);
       return;
     }
 
@@ -3111,7 +3169,7 @@
       '两者分母都含线下。<br>无成交 / 无推广的日子按 0 补齐，所以图表的 x 轴是连续的日历，不是「只有数据的那几天」。' +
       '线下由人工登记，只到货号级、没有访客与加购，因此线下成交日的访客可能为 0、加购率为 —，属正常。';
 
-    renderDetailMonitor(keep, range, tot);
+    renderDetailMonitor(keep, range, tot, sel.cat || '');
     renderProductDiagnosis(keep, range, prevRange, days, tot, prev);
     renderDetailScene(keep, range, tot);
     renderDetailKw(keep, range, tot);
