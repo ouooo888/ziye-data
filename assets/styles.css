@@ -424,6 +424,31 @@ h1 { font-size: 20px; margin: 0 0 4px; }
   align-items: center; padding: 6px 0; border-bottom: 1px solid #f0f2f6; font-size: 12px; }
 .diag-driver-row:last-child { border-bottom: 0; }
 
+/* 单品指标监控卡（2026-12-05）：三项指标 + 可配置标准 + 规则建议 */
+.monitor-wrap { overflow-x: auto; }
+.monitor-table { min-width: 920px; }
+.monitor-table th, .monitor-table td { vertical-align: middle; }
+.monitor-table th:nth-child(1) { width: 110px; }
+.monitor-table th:nth-child(2) { width: 120px; }
+.monitor-table th:nth-child(3) { width: 150px; }
+.monitor-table th:nth-child(4) { width: 96px; }
+.monitor-table th:nth-child(5) { width: auto; }
+.monitor-metric { font-weight: 600; text-align: left; }
+.monitor-value { font-variant-numeric: tabular-nums; font-weight: 600; }
+.monitor-standard { color: var(--muted); font-variant-numeric: tabular-nums; }
+.monitor-status { display: inline-flex; align-items: center; justify-content: center; min-width: 58px;
+  padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.monitor-status.good { background: #d8f3e4; color: #137a4a; }
+.monitor-status.bad { background: #f9d7d2; color: #a52a20; }
+.monitor-status.pending { background: #eef1f6; color: #4b5566; }
+.monitor-status.na { background: #f2f2f2; color: #7a8494; }
+.monitor-row.bad td:first-child { box-shadow: inset 3px 0 0 var(--up); }
+.monitor-advice { text-align: left; white-space: normal; line-height: 1.65; color: #4b5566; }
+.monitor-advice b { color: var(--text); }
+.monitor-advice ul { margin: 0; padding-left: 18px; }
+.monitor-advice li { margin: 1px 0; }
+.monitor-foot-alert { color: #a52a20; font-weight: 600; }
+
 /* 单品自动诊断卡（2026-12-01）：结构化结论 + 规则文案，不进主 dataset.js */
 .pdiag-stats { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 10px;
   font-size: 12px; color: var(--muted); }

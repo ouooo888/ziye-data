@@ -136,7 +136,26 @@
   ],
   "attribution": {
     "total": 0,
-    "rows": [],
+    "rows": [
+      {
+        "key": "午休椅通用头枕",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      },
+      {
+        "key": "【不含椅】午休椅专用坐垫E款",
+        "cur": 0,
+        "prev": 0,
+        "delta": 0,
+        "share": null,
+        "pct": null,
+        "weight": null
+      }
+    ],
     "reconciled": false,
     "gap": -133.45
   },

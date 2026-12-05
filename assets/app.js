@@ -2593,6 +2593,119 @@
   var skuCache = {};      // spu → {rows:{sku:{date:[...]}}}
   var skuReqToken = 0;    // 切商品/周期时作废旧请求，避免乱序覆盖
 
+  /* ==================== 单品指标监控（2026-12-05）====================
+     标准放在 assets/detail-monitor-standards.js，未配置时只展示当前值，不套行业均值误判。
+     建议是规则模板：公开电商运营资料 + GitHub 指标体系归纳，只给排查方向，不替代本店标准。 */
+  var DETAIL_MONITOR_RULES = [
+    {
+      key: 'add_rate', label: '加购率', kind: 'pct',
+      value: function (tot) { return tot ? tot.add_rate : null; },
+      advice: {
+        low: ['先核对标题/关键词与商品是否匹配，避免泛流量进店后货不对板。',
+              '详情页前三屏补齐核心卖点、规格尺寸、价格，以及运费/配件等隐性成本。',
+              '检查评价、问大家和同价位竞品权益；必要时测试加购礼、券等承接动作。'],
+        high: ['若加购高但成交低，优先查价格、运费、评价、发货时效和加购未付款触达。',
+               '若成交同步正常，保持当前承接并观察放量后的稳定性。'],
+        good: ['当前在标准内；结合上一周期和同类目基线确认趋势。'],
+        pending: ['标准未配置：先展示当前值。建议用本店同类目均值或历史基线定标准，不直接套行业统一线。'],
+        na: ['当前周期缺少访客或加购数据，暂不判断。']
+      }
+    },
+    {
+      key: 'ad_ratio', label: '推广占比', kind: 'pct',
+      value: function (tot) { return tot ? tot.ad_ratio : null; },
+      advice: {
+        low: ['占比低不等于应立即加预算，先确认 ROI、毛利、库存和自然流量是否健康。',
+              '若各项均稳定且仍有余量，再小步测试高意向词与人群。'],
+        high: ['按计划/关键词/人群/时段拆花费，暂停低转化或无成交的高消耗单元。',
+               '把预算集中到高意向词和已验证人群，避免用提价掩盖商品承接问题。',
+               '结合毛利与退款核对经济性；连续 3~5 天小范围调整，避免频繁改动打断学习。'],
+        good: ['当前在标准内；保持观察，不因单日波动频繁调价。'],
+        pending: ['标准未配置：先展示当前值。推广占比必须与本页「花费 ÷ 销售额」同口径比较。'],
+        na: ['当前周期缺少销售额或推广费用，暂不判断。']
+      }
+    },
+    {
+      key: 'inq_cost', label: '询单成本', kind: 'money',
+      value: function (tot) { return tot ? tot.inq_cost : null; },
+      advice: {
+        low: ['成本低不能单独判为优秀，要同时看询单人数、询单转化和成交产出。',
+              '若询单过少或成交同步偏低，优先排查流量和商品承接，不要只追求低成本。'],
+        high: ['把价格、运费、尺寸、发货、售后等高频问题前置到详情页/FAQ，减少重复咨询。',
+               '检查首次有效响应、需求确认和推荐结论；复杂问题及时转人工。',
+               '按咨询高峰排班，并复盘未成交对话，把有效话术沉淀到快捷回复。'],
+        good: ['当前在标准内；同时观察询单人数与成交产出，避免只看成本。'],
+        pending: ['标准未配置：先展示当前值。询单成本需与询单人数、询单转化一起判断。'],
+        na: ['当前周期没有可用询单人数或覆盖期内推广费用，暂不判断。']
+      }
+    }
+  ];
+
+  function monitorFmt(kind, value) {
+    if (value === null || value === undefined || !isFinite(value)) return '—';
+    return kind === 'pct' ? (value * 100).toFixed(2) + '%' : M.money(value);
+  }
+
+  function monitorStandardText(rule) {
+    var cfg = (window.DETAIL_MONITOR_STANDARDS || {})[rule.key] || {};
+    var min = cfg.min, max = cfg.max;
+    if (min === null || min === undefined) min = null;
+    if (max === null || max === undefined) max = null;
+    if (min === null && max === null) return '待设置';
+    if (min !== null && max !== null) return monitorFmt(rule.kind, min) + ' ~ ' + monitorFmt(rule.kind, max);
+    if (min !== null) return '≥ ' + monitorFmt(rule.kind, min);
+    return '≤ ' + monitorFmt(rule.kind, max);
+  }
+
+  function monitorJudge(rule, value) {
+    var cfg = (window.DETAIL_MONITOR_STANDARDS || {})[rule.key] || {};
+    var min = cfg.min === null || cfg.min === undefined ? null : Number(cfg.min);
+    var max = cfg.max === null || cfg.max === undefined ? null : Number(cfg.max);
+    if (value === null || value === undefined || !isFinite(value)) return { level: 'na', text: '暂无数据', dir: 'na' };
+    if (min === null && max === null) return { level: 'pending', text: '待设置', dir: 'pending' };
+    if (min !== null && value < min) return { level: 'bad', text: '低于标准', dir: 'low' };
+    if (max !== null && value > max) return { level: 'bad', text: '高于标准', dir: 'high' };
+    return { level: 'good', text: '正常', dir: 'good' };
+  }
+
+  function monitorAdviceHtml(list) {
+    return '<ul>' + (list || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+  }
+
+  function renderDetailMonitor(keep, range, tot) {
+    var note = $('detailMonitorNote'), table = $('detailMonitorTable'), foot = $('detailMonitorFoot');
+    if (!note || !table || !foot) return;
+    if (!keep || !tot) {
+      note.textContent = '—'; table.innerHTML = ''; foot.textContent = ''; return;
+    }
+    var rows = DETAIL_MONITOR_RULES.map(function (rule) {
+      var value = rule.value(tot), judge = monitorJudge(rule, value);
+      return { rule: rule, value: value, judge: judge, standard: monitorStandardText(rule) };
+    });
+    var bad = rows.filter(function (r) { return r.judge.level === 'bad'; }).length;
+    var pending = rows.filter(function (r) { return r.judge.level === 'pending'; }).length;
+    var na = rows.filter(function (r) { return r.judge.level === 'na'; }).length;
+    var summary = [];
+    if (bad) summary.push('发现 ' + bad + ' 项超出标准');
+    if (pending) summary.push(pending + ' 项待设置标准');
+    if (na) summary.push(na + ' 项暂无数据');
+    if (!summary.length) summary.push('全部在标准内');
+    note.textContent = range.start + ' ~ ' + range.end + ' · ' + summary.join(' · ');
+    table.innerHTML = '<thead><tr><th>指标</th><th>当前值</th><th>标准</th><th>状态</th><th>优化改进建议</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        var advice = r.rule.advice[r.judge.dir] || r.rule.advice.good;
+        return '<tr class="monitor-row ' + esc(r.judge.level) + '">' +
+          '<td class="monitor-metric">' + esc(r.rule.label) + '</td>' +
+          '<td class="monitor-value">' + esc(monitorFmt(r.rule.kind, r.value)) + '</td>' +
+          '<td class="monitor-standard">' + esc(r.standard) + '</td>' +
+          '<td><span class="monitor-status ' + esc(r.judge.level) + '">' + esc(r.judge.text) + '</span></td>' +
+          '<td class="monitor-advice">' + monitorAdviceHtml(advice) + '</td></tr>';
+      }).join('') + '</tbody>';
+    foot.innerHTML = '<b>口径</b>：加购率 = 加购人数 ÷ 访客数（仅线上）；推广占比 = 推广费用 ÷ 销售额（线上 + 线下，未扣退款）；' +
+      '询单成本 = 询单覆盖期内推广费用 ÷ 询单人数（按顾客 × SPU 去重）。' +
+      '<br>标准在 <code>assets/detail-monitor-standards.js</code> 单独配置；建议为规则模板，只作排查方向，最终以本店标准与同类目基线为准。';
+  }
+
   /* ==================== 单品自动诊断（2026-12-01）====================
      数据源 data/product-diagnosis/<SPU>.json / .js，由 build_product_diagnosis.js 在全量重建时生成。
      只含结构化结论 + 规则文案，页面按需加载单个 SPU（约 4KB），不进主 dataset.js。
@@ -2883,6 +2996,7 @@
       $('detailSceneLegend').innerHTML = '';
       $('detailSceneTable').innerHTML = '';
       $('detailSceneFootNote').textContent = '';
+      renderDetailMonitor(null, range, null);
       return;
     }
 
@@ -2995,6 +3109,7 @@
       '两者分母都含线下。<br>无成交 / 无推广的日子按 0 补齐，所以图表的 x 轴是连续的日历，不是「只有数据的那几天」。' +
       '线下由人工登记，只到货号级、没有访客与加购，因此线下成交日的访客可能为 0、加购率为 —，属正常。';
 
+    renderDetailMonitor(keep, range, tot);
     renderProductDiagnosis(keep, range, prevRange, days, tot, prev);
     renderDetailScene(keep, range, tot);
     renderDetailKw(keep, range, tot);
