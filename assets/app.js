@@ -2672,40 +2672,95 @@
     return '<ul>' + (list || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
   }
 
-  function renderDetailMonitor(keep, range, tot) {
-    var note = $('detailMonitorNote'), table = $('detailMonitorTable'), foot = $('detailMonitorFoot');
-    if (!note || !table || !foot) return;
+  function monitorTrend(rule, cur, prev) {
+    if (cur === null || cur === undefined || prev === null || prev === undefined ||
+        !isFinite(cur) || !isFinite(prev) || prev === 0) return null;
+    var delta = (cur - prev) / prev;
+    var better = (rule.key === 'ad_ratio' || rule.key === 'inq_cost') ? delta < 0 : delta > 0;
+    return { delta: delta, better: better };
+  }
+
+  function monitorStatusChip(judge) {
+    return '<span class="monitor-status ' + esc(judge.level) + '">' + esc(judge.text) + '</span>';
+  }
+
+  function renderDetailMonitor(keep, range, tot, prev, prevRange) {
+    var note = $('detailMonitorNote'), table = $('detailMonitorTable'),
+        foot = $('detailMonitorFoot'), diag = $('detailMonitorDiag');
+    if (!note || !table || !foot || !diag) return;
     if (!keep || !tot) {
-      note.textContent = '—'; table.innerHTML = ''; foot.textContent = ''; return;
+      note.textContent = '—'; table.innerHTML = ''; foot.textContent = ''; diag.innerHTML = ''; return;
     }
     var rows = DETAIL_MONITOR_RULES.map(function (rule) {
-      var value = rule.value(tot), judge = monitorJudge(rule, value);
-      return { rule: rule, value: value, judge: judge, standard: monitorStandardText(rule) };
+      var value = rule.value(tot), prevValue = prev ? rule.value(prev) : null;
+      return {
+        rule: rule, value: value, standard: monitorStandardText(rule),
+        judge: monitorJudge(rule, value),
+        prevValue: prevValue,
+        prevJudge: prev ? monitorJudge(rule, prevValue) : null,
+        trend: monitorTrend(rule, value, prevValue)
+      };
     });
     var low = rows.filter(function (r) { return r.judge.level === 'low'; }).length;
     var high = rows.filter(function (r) { return r.judge.level === 'high'; }).length;
     var pending = rows.filter(function (r) { return r.judge.level === 'pending'; }).length;
     var na = rows.filter(function (r) { return r.judge.level === 'na'; }).length;
     var summary = [];
-    if (low) summary.push('偏低 ' + low + ' 项');
-    if (high) summary.push('偏高 ' + high + ' 项');
+    if (low) summary.push('本期偏低 ' + low + ' 项');
+    if (high) summary.push('本期偏高 ' + high + ' 项');
     if (pending) summary.push(pending + ' 项待设置标准');
     if (na) summary.push(na + ' 项暂无数据');
-    if (!summary.length) summary.push('全部在标准内');
-    note.textContent = range.start + ' ~ ' + range.end + ' · ' + summary.join(' · ');
-    table.innerHTML = '<thead><tr><th>指标</th><th>当前值</th><th>标准</th><th>状态</th><th>优化改进建议</th></tr></thead><tbody>' +
+    if (!summary.length) summary.push('本期全部在标准内');
+    var prevText = prevRange ? prevRange.start + ' ~ ' + prevRange.end : '—';
+    note.textContent = range.start + ' ~ ' + range.end + ' · 对照 ' + prevText + ' · ' + summary.join(' · ');
+
+    // 经营面摘要：让监控卡和自动诊断共用同一个 GMV 对照，不重复造结论
+    var gmvDelta = (prev && prev.gmv > 0) ? (tot.gmv - prev.gmv) / prev.gmv : null;
+    var judge = M.judgementText({ target: null, delta: { gmvPct: gmvDelta }, anomalies: [] });
+    var levelText = judge.level === 'bad' ? '异常' : (judge.level === 'warn' ? '关注' : '良好');
+    var metricAlert = low || high;
+    var diagLine = '成交额 ' + (gmvDelta === null ? '—' : (gmvDelta > 0 ? '+' : '') + (gmvDelta * 100).toFixed(1) + '%') +
+      (prevRange ? '（对照 ' + prevText + '）' : '') + '；' +
+      (metricAlert ? '指标监控有偏离，原因与动作见下方自动诊断。' :
+        (pending || na ? '标准或数据未齐，暂不做偏离判断。' : '三项指标未触发标准偏离。'));
+    diag.innerHTML = '<span class="monitor-diag-tag ' + esc(judge.level) + '">' + esc(levelText) + '</span>' +
+      '<span class="monitor-diag-text">' + esc(diagLine) + '</span>' +
+      '<a class="monitor-diag-link" id="detailMonitorDiagLink" href="#productDiagCard">查看自动诊断 ↓</a>';
+
+    table.innerHTML = '<thead><tr><th>指标</th><th>本期</th><th>上期</th><th>变化</th><th>标准</th>' +
+      '<th>本期状态</th><th>上期状态</th><th>优化改进建议</th></tr></thead><tbody>' +
       rows.map(function (r) {
-        var advice = r.rule.advice[r.judge.dir] || r.rule.advice.good;
+        var advice = (r.rule.advice[r.judge.dir] || r.rule.advice.good).slice();
+        if (r.trend) {
+          advice.unshift('较上期 ' + (r.trend.delta > 0 ? '+' : '') + (r.trend.delta * 100).toFixed(1) +
+            '%，' + (r.trend.better ? '方向改善。' : '方向恶化，优先处理。'));
+        }
+        var trendHtml = r.trend
+          ? '<span class="monitor-change ' + (r.trend.better ? 'improve' : 'worsen') + '">' +
+            (r.trend.delta > 0 ? '+' : '') + (r.trend.delta * 100).toFixed(1) + '% ' +
+            (r.trend.better ? '改善' : '恶化') + '</span>'
+          : '<span class="monitor-standard">—</span>';
+        var prevStatus = r.prevJudge ? monitorStatusChip(r.prevJudge) : '<span class="monitor-standard">—</span>';
         return '<tr class="monitor-row ' + esc(r.judge.level) + '">' +
           '<td class="monitor-metric">' + esc(r.rule.label) + '</td>' +
           '<td class="monitor-value">' + esc(monitorFmt(r.rule.kind, r.value)) + '</td>' +
+          '<td class="monitor-value">' + esc(monitorFmt(r.rule.kind, r.prevValue)) + '</td>' +
+          '<td class="monitor-change-cell">' + trendHtml + '</td>' +
           '<td class="monitor-standard">' + esc(r.standard) + '</td>' +
-          '<td><span class="monitor-status ' + esc(r.judge.level) + '">' + esc(r.judge.text) + '</span></td>' +
+          '<td>' + monitorStatusChip(r.judge) + '</td>' +
+          '<td>' + prevStatus + '</td>' +
           '<td class="monitor-advice">' + monitorAdviceHtml(advice) + '</td></tr>';
       }).join('') + '</tbody>';
     foot.innerHTML = '<b>口径</b>：加购率 = 加购人数 ÷ 访客数（仅线上）；推广占比 = 推广费用 ÷ 销售额（线上 + 线下，未扣退款）；' +
       '询单成本 = 询单覆盖期内推广费用 ÷ 询单人数（按顾客 × SPU 去重）。' +
-      '<br>标准在 <code>assets/detail-monitor-standards.js</code> 单独配置；建议为规则模板，只作排查方向，最终以本店标准与同类目基线为准。';
+      '<br><b>区间对比</b>：上期取页面当前对照周期（“上一周期”为紧邻等长周期，“同比”为去年同期）；变化=（本期−上期）÷上期。' +
+      '标准在 <code>assets/detail-monitor-standards.js</code> 单独配置；建议为规则模板，只作排查方向，最终以本店标准与同类目基线为准。';
+    var link = $('detailMonitorDiagLink');
+    if (link) link.onclick = function (e) {
+      e.preventDefault();
+      var card = $('productDiagCard');
+      if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
   }
 
   /* ==================== 单品自动诊断（2026-12-01）====================
@@ -2998,7 +3053,7 @@
       $('detailSceneLegend').innerHTML = '';
       $('detailSceneTable').innerHTML = '';
       $('detailSceneFootNote').textContent = '';
-      renderDetailMonitor(null, range, null);
+      renderDetailMonitor(null, range, null, null, null);
       return;
     }
 
@@ -3111,7 +3166,7 @@
       '两者分母都含线下。<br>无成交 / 无推广的日子按 0 补齐，所以图表的 x 轴是连续的日历，不是「只有数据的那几天」。' +
       '线下由人工登记，只到货号级、没有访客与加购，因此线下成交日的访客可能为 0、加购率为 —，属正常。';
 
-    renderDetailMonitor(keep, range, tot);
+    renderDetailMonitor(keep, range, tot, prev, prevRange);
     renderProductDiagnosis(keep, range, prevRange, days, tot, prev);
     renderDetailScene(keep, range, tot);
     renderDetailKw(keep, range, tot);
