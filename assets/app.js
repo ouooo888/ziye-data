@@ -2612,6 +2612,20 @@
       }
     },
     {
+      key: 'ctr', label: '点击率', kind: 'pct',
+      value: function (tot) { return tot ? tot.ctr : null; },
+      advice: {
+        low: ['先核对主图、标题与关键词是否匹配，排除曝光人群不精准或词不对品。',
+              '对比同屏竞品的主图、价格、促销和评价，优先修正第一眼差异。',
+              '检查搜索曝光是否集中在低意向词；必要时收缩匹配方式或调整出价。'],
+        high: ['点击率高但加购/成交低时，优先查详情页承接、价格、运费、评价和库存。',
+               '不要只继续抬点击；把预算留给能形成加购和成交的流量。'],
+        good: ['当前在标准内；结合点击后的加购率一起看，避免只看前端点击。'],
+        pending: ['标准未配置：先展示当前值。建议按本店同类目搜索点击率基线设置。'],
+        na: ['SKU 明细里没有搜索曝光或点击次数，暂不判断。']
+      }
+    },
+    {
       key: 'ad_ratio', label: '推广占比', kind: 'pct',
       value: function (tot) { return tot ? tot.ad_ratio : null; },
       advice: {
@@ -2719,19 +2733,70 @@
     return '<ul>' + (list || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
   }
 
-  function renderDetailMonitor(keep, range, tot, cat) {
+  var monitorCtrToken = 0;
+
+  /** 点击率只在 SKU 明细里有：Σ搜索点击次数 ÷ Σ搜索曝光次数，先汇总再相除。 */
+  function skuCtrInRange(data, range) {
+    var fields = data.fields || (data.meta && data.meta.fields) || [];
+    var ic = fields.indexOf('clicks'), ii = fields.indexOf('imps');
+    if (ic < 0 || ii < 0) return { loaded: true, ctr: null, clicks: 0, imps: 0 };
+    var clicks = 0, imps = 0, coverEnd = null;
+    Object.keys(data.rows || {}).forEach(function (sku) {
+      var days = data.rows[sku] || {};
+      Object.keys(days).forEach(function (d) {
+        if (d < range.start || d > range.end) return;
+        clicks += days[d][ic] || 0;
+        imps += days[d][ii] || 0;
+      });
+      Object.keys(days).forEach(function (d) {
+        if ((days[d][ii] || 0) > 0 && (!coverEnd || d > coverEnd)) coverEnd = d;
+      });
+    });
+    return { loaded: true, ctr: imps > 0 ? clicks / imps : null, clicks: clicks, imps: imps, coverEnd: coverEnd };
+  }
+
+  function loadSkuForMonitor(keep, done) {
+    if (skuCache[keep]) { done(skuCache[keep]); return; }
+    var base = 'data/sku-detail/' + encodeURIComponent(keep), fired = false;
+    function finish(data) {
+      if (fired) return; fired = true;
+      if (data) skuCache[keep] = data;
+      done(data);
+    }
+    if (location.protocol === 'file:') {
+      var s = document.createElement('script');
+      s.src = base + '.js';
+      s.onload = function () { finish((window.__SKU_DETAIL__ || {})[keep]); };
+      s.onerror = function () { finish(null); };
+      document.head.appendChild(s);
+    } else {
+      fetch(base + '.json')
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(finish)
+        .catch(function () { finish(null); });
+    }
+  }
+
+  function renderDetailMonitor(keep, range, tot, cat, ctrInfo) {
     var note = $('detailMonitorNote'), table = $('detailMonitorTable'), foot = $('detailMonitorFoot');
     if (!note || !table || !foot) return;
     if (!keep || !tot) {
+      monitorCtrToken++;
       note.textContent = '—'; table.innerHTML = ''; foot.textContent = ''; return;
     }
     var baseline = categoryAddBaseline(cat, range);
+    var ctrData = ctrInfo || (skuCache[keep] ? skuCtrInRange(skuCache[keep], range) : null);
+    var renderToken = ++monitorCtrToken;
     var rows = DETAIL_MONITOR_RULES.map(function (rule) {
-      var value = rule.value(tot);
+      var isCtr = rule.key === 'ctr';
+      var value = isCtr ? (ctrData ? ctrData.ctr : null) : rule.value(tot);
       var ruleBase = rule.baseline ? baseline : null;
+      var loading = isCtr && !ctrData;
       return {
         rule: rule, value: value,
-        judge: monitorJudge(rule, value, ruleBase),
+        valueText: loading ? '加载中…' : monitorFmt(rule.kind, value),
+        valueTitle: isCtr && ctrData ? '搜索点击 ' + M.count(ctrData.clicks) + ' / 搜索曝光 ' + M.count(ctrData.imps) : '',
+        judge: loading ? { level: 'na', text: '加载中', dir: 'na' } : monitorJudge(rule, value, ruleBase),
         standard: monitorStandardText(rule, ruleBase),
         standardTitle: ruleBase ? '同店同类目 ' + ruleBase.start + ' ~ ' + ruleBase.end +
           '：' + ruleBase.spus + ' 个 SPU，加购 ' + M.count(ruleBase.adds) + ' / 访客 ' + M.count(ruleBase.visitors) : ''
@@ -2753,17 +2818,29 @@
         var advice = r.rule.advice[r.judge.dir] || r.rule.advice.good;
         return '<tr class="monitor-row ' + esc(r.judge.level) + '">' +
           '<td class="monitor-metric">' + esc(r.rule.label) + '</td>' +
-          '<td class="monitor-value">' + esc(monitorFmt(r.rule.kind, r.value)) + '</td>' +
+          '<td class="monitor-value"' + (r.valueTitle ? ' title="' + esc(r.valueTitle) + '"' : '') + '>' +
+            esc(r.valueText) + '</td>' +
           '<td class="monitor-standard"' + (r.standardTitle ? ' title="' + esc(r.standardTitle) + '"' : '') + '>' +
             esc(r.standard) + '</td>' +
           '<td><span class="monitor-status ' + esc(r.judge.level) + '">' + esc(r.judge.text) + '</span></td>' +
           '<td class="monitor-advice">' + monitorAdviceHtml(advice) + '</td></tr>';
       }).join('') + '</tbody>';
-    foot.innerHTML = '<b>口径</b>：加购率 = 加购人数 ÷ 访客数（仅线上）；推广占比 = 推广费用 ÷ 销售额（线上 + 线下，未扣退款）；' +
-      '询单成本 = 询单覆盖期内推广费用 ÷ 询单人数（按顾客 × SPU 去重）。' +
+    foot.innerHTML = '<b>口径</b>：加购率 = 加购人数 ÷ 访客数（仅线上）；点击率 = 搜索点击次数 ÷ 搜索曝光次数（SKU 明细区间汇总后相除）；' +
+      '推广占比 = 推广费用 ÷ 销售额（线上 + 线下，未扣退款）；询单成本 = 询单覆盖期内推广费用 ÷ 询单人数（按顾客 × SPU 去重）。' +
       '<br><b>加购率基线</b>：同店同类目、本期开始日前 <b>28 天</b>的加权加购率（Σ加购人数 ÷ Σ访客数，不含本期）；' +
-      '推广占比标准暂为上限 10%；标准可在 <code>assets/detail-monitor-standards.js</code> 调整。' +
+      '推广占比标准暂为上限 10%；点击率标准暂未设置；标准可在 <code>assets/detail-monitor-standards.js</code> 调整。' +
       '<br>建议为规则模板，只作排查方向，最终以本店标准与同类目基线为准。';
+    if (ctrData && ctrData.ctr === null && ctrData.coverEnd) {
+      foot.innerHTML += '<br><b>点击率覆盖</b>：SKU 明细的搜索曝光数据到 ' + esc(ctrData.coverEnd) +
+        '；当前区间没有可计算的点击/曝光。';
+    }
+    if (!ctrData) {
+      loadSkuForMonitor(keep, function (data) {
+        if (renderToken !== monitorCtrToken) return;
+        renderDetailMonitor(keep, range, tot, cat,
+          data ? skuCtrInRange(data, range) : { loaded: true, ctr: null, clicks: 0, imps: 0 });
+      });
+    }
   }
 
   /* ==================== 单品自动诊断（2026-12-01）====================
