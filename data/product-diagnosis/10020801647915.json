@@ -17,110 +17,57 @@
     "days": 7,
     "baseline_window": 28,
     "z_threshold": 3,
-    "data_end": "2026-12-03",
+    "data_end": "2026-12-04",
     "cur_range": [
-      "2026-11-27",
-      "2026-12-03"
+      "2026-11-28",
+      "2026-12-04"
     ],
     "prev_range": [
-      "2026-11-20",
-      "2026-11-26"
+      "2026-11-21",
+      "2026-11-27"
     ],
     "note": "诊断固定看数据末日往前 7 天；对比按单品页 KPI 同口径（同月取上月同日期，跨月取紧邻等长区间）。gmv 含线下；net_sales=gmv−refund；访客/客户/加购/花费取 spu_daily；SKU 明细只用于规格归因，对不上时不做归因。"
   },
   "current": {
-    "gmv": 1912.5,
-    "net_sales": 1912.5,
-    "refund": 0,
-    "ad_spend": 3.49,
-    "visitors": 50,
-    "add_cart": 2,
-    "orders": 1,
-    "roi": 547.9942693409741,
-    "cart_rate": 0.04,
-    "refund_rate": 0,
-    "cvr": 0.02
-  },
-  "previous": {
     "gmv": 0,
     "net_sales": 0,
     "refund": 0,
-    "ad_spend": 3.2600000000000007,
-    "visitors": 36,
-    "add_cart": 0,
+    "ad_spend": 3.55,
+    "visitors": 40,
+    "add_cart": 1,
     "orders": 0,
     "roi": 0,
-    "cart_rate": 0,
+    "cart_rate": 0.025,
     "refund_rate": null,
     "cvr": 0
   },
-  "delta_pct": {
-    "gmv": null,
-    "net_sales": null,
-    "refund": null,
-    "ad_spend": 0.07055214723926365,
-    "visitors": 0.3888888888888889,
-    "add_cart": null,
-    "orders": null,
-    "roi": null,
-    "cart_rate": null,
-    "refund_rate": null,
-    "cvr": null
+  "previous": {
+    "gmv": 1912.5,
+    "net_sales": 1912.5,
+    "refund": 0,
+    "ad_spend": 3.66,
+    "visitors": 45,
+    "add_cart": 1,
+    "orders": 1,
+    "roi": 522.5409836065573,
+    "cart_rate": 0.022222222222222223,
+    "refund_rate": 0,
+    "cvr": 0.022222222222222223
   },
-  "anomalies": [
-    {
-      "key": "gmv",
-      "name": "成交额",
-      "value": 1912.5,
-      "mean": 0,
-      "sd": 0,
-      "z": null,
-      "pct": null,
-      "goodUp": true,
-      "n": 28,
-      "good": true,
-      "date": "2026-11-27"
-    },
-    {
-      "key": "net_sales",
-      "name": "净销售额",
-      "value": 1912.5,
-      "mean": 0,
-      "sd": 0,
-      "z": null,
-      "pct": null,
-      "goodUp": true,
-      "n": 28,
-      "good": true,
-      "date": "2026-11-27"
-    },
-    {
-      "key": "orders",
-      "name": "成交单量",
-      "value": 1,
-      "mean": 0,
-      "sd": 0,
-      "z": null,
-      "pct": null,
-      "goodUp": true,
-      "n": 28,
-      "good": true,
-      "date": "2026-11-27"
-    },
-    {
-      "key": "roi",
-      "name": "综合ROI",
-      "value": 2732.1428571428573,
-      "mean": 0,
-      "sd": 0,
-      "z": null,
-      "pct": null,
-      "goodUp": true,
-      "n": 28,
-      "good": true,
-      "date": "2026-11-27"
-    }
-  ],
+  "delta_pct": {
+    "gmv": -1,
+    "net_sales": -1,
+    "refund": null,
+    "ad_spend": -0.030054644808743255,
+    "visitors": -0.1111111111111111,
+    "add_cart": 0,
+    "orders": -1,
+    "roi": -1,
+    "cart_rate": 0.12500000000000003,
+    "refund_rate": null,
+    "cvr": -1
+  },
+  "anomalies": [],
   "attribution": {
     "total": 0,
     "rows": [
@@ -170,7 +117,7 @@
         "weight": null
       },
       {
-        "key": "象牙白吊篮+陶瓷面茶几+沙发椅",
+        "key": "升级加粗象牙白【极光绒绿升级坐垫-防污易清洗】",
         "cur": 0,
         "prev": 0,
         "delta": 0,
@@ -180,12 +127,12 @@
       }
     ],
     "reconciled": false,
-    "gap": -1912.5
+    "gap": 1912.5
   },
   "judgement": {
-    "level": "good",
-    "text": "4 项有利偏离。"
+    "level": "warn",
+    "text": "成交额环比下降 100.0%。"
   },
-  "prompt": "只改写下列已算好的结论，不重新计算：4 项有利偏离。；成交额 1912.50，花费 3.49，访客 50；归因 未通过对账，不归因。输出结论/可能原因/下一步动作三段，务实不夸大。",
-  "narrative": "① 结论：4 项有利偏离。近 7 天成交额 ¥1912.50，花费 ¥3.49，访客 50（环比 38.9%，对比 2026-11-20~2026-11-26），ROI 547.99。\n② 可能原因：检测到 4 项显著偏离：成交额在 2026-11-27（z=Infinity）、净销售额在 2026-11-27（z=Infinity）、成交单量在 2026-11-27（z=Infinity）；仅用 SPU 日汇总 + SKU 规格归因，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 维持现有投放，下个周期继续观察访客与转化是否延续当前趋势。"
+  "prompt": "只改写下列已算好的结论，不重新计算：成交额环比下降 100.0%。；成交额 0.00，花费 3.55，访客 40；归因 未通过对账，不归因。输出结论/可能原因/下一步动作三段，务实不夸大。",
+  "narrative": "① 结论：成交额环比下降 100.0%。近 7 天成交额 ¥0.00，花费 ¥3.55，访客 40（环比 -11.1%，对比 2026-11-21~2026-11-27），ROI 0.00。\n② 可能原因：各日指标未检出 z≥3 的显著偏离；花费未停但成交为 0，问题更可能在链接/库存/流量端，而非预算被砍；加购率上升但访客下降，说明来的人仍有兴趣，但不足以形成订单；仅用 SPU 日汇总 + SKU 规格归因，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 核对在售链接、库存与价格；花 ¥3.55 换 0 成交，建议先临时收紧该单品预算 3~5 天；2. 检查推广计划的人群/关键词/时段是否被收窄，或流量转向了别的链接。"
 }
