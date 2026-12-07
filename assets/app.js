@@ -43,6 +43,70 @@
     clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('show'); }, 2400);
   }
 
+  /* 首屏只加载 dataset-core.js；这些数据按页面懒加载，避免每次打开都拉全量。 */
+  var VIEW_LAZY = {
+    spu: ['spu_daily'],
+    detail: ['spu_daily', 'keyword_insight'],
+    metrics: ['spu_daily', '__monitorExtras'],
+    category: ['spu_daily'],
+    compare: ['spu_daily'],
+    adspu: ['spu_plan_daily', 'spu_scene_daily'],
+    plan: ['keyword_insight']
+  };
+  var LAZY_FILES = {
+    spu_daily: 'data/dataset-spu-daily.js',
+    spu_plan_daily: 'data/dataset-ad-detail.js',
+    spu_scene_daily: 'data/dataset-ad-detail.js',
+    keyword_insight: 'data/dataset-keywords.js',
+    __monitorExtras: 'data/monitor-extras.js'
+  };
+  var lazyLoading = {};
+
+  function hasLazy(key) {
+    if (key === '__monitorExtras') return !!window.__MONITOR_EXTRAS__;
+    return !!DATA && DATA[key] !== undefined;
+  }
+
+  function mergeLazy() {
+    var L = window.__DASHBOARD_LAZY__ || {};
+    Object.keys(L).forEach(function (k) { if (DATA) DATA[k] = L[k]; });
+  }
+
+  function lazyLoad(src, cb) {
+    if (lazyLoading[src]) { lazyLoading[src].push(cb); return; }
+    lazyLoading[src] = [cb];
+    var s = document.createElement('script'), done = false;
+    var v = (DATA && DATA.meta && DATA.meta.generated_at) || '';
+    s.src = src + (v ? '?v=' + encodeURIComponent(v) : '');
+    s.onload = function () {
+      if (done) return; done = true; mergeLazy();
+      var q = lazyLoading[src] || []; delete lazyLoading[src];
+      q.forEach(function (fn) { fn(true); });
+    };
+    s.onerror = function () {
+      if (done) return; done = true;
+      var q = lazyLoading[src] || []; delete lazyLoading[src];
+      q.forEach(function (fn) { fn(false); });
+    };
+    document.head.appendChild(s);
+  }
+
+  function ensureData(keys, done) {
+    var missing = keys.filter(function (k) { return !hasLazy(k); });
+    if (!missing.length) { done(true); return; }
+    var files = {};
+    missing.forEach(function (k) { files[LAZY_FILES[k]] = 1; });
+    var srcs = Object.keys(files), left = srcs.length, failed = false;
+    srcs.forEach(function (src) {
+      lazyLoad(src, function (ok) {
+        if (!ok) failed = true;
+        if (--left > 0) return;
+        if (failed) { toast('数据加载失败，请刷新重试'); done(false); return; }
+        done(true);
+      });
+    });
+  }
+
   async function load() {
     if (window.dashboardAPI && window.dashboardAPI.isElectron) {
       var r = await window.dashboardAPI.getDataset();
@@ -1264,6 +1328,20 @@
   function renderView() {
     var meta = VIEW_META[state.view] || VIEW_META.bi;
     $('viewTitle').textContent = meta.title;
+    var need = VIEW_LAZY[state.view] || [];
+    var missing = need.filter(function (k) { return !hasLazy(k); });
+    if (missing.length) {
+      ['view-bi', 'view-plan', 'view-master', 'view-monitor', 'view-spu', 'view-detail',
+       'view-metrics', 'view-category', 'view-adspu', 'view-compare', 'view-diagnosis']
+        .forEach(function (id) { if ($(id)) $(id).hidden = true; });
+      $('view-other').hidden = false;
+      $('emptyIcon').textContent = '…';
+      $('emptyTitle').textContent = '正在加载数据';
+      $('emptyDesc').textContent = '首次进入该页需要加载对应明细，之后会缓存。';
+      $('emptyNote').textContent = '';
+      ensureData(missing, function (ok) { if (ok) render(); });
+      return;
+    }
     var isBi = state.view === 'bi';
     var isPlan = state.view === 'plan' && planPeriods().length > 0;
     var isMaster = state.view === 'master' && !!masterData();
