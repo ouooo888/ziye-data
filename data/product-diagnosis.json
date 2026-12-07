@@ -16,9 +16,9 @@
     "days": 7,
     "baseline_window": 28,
     "z_threshold": 3,
-    "generated_at": "2026-12-05T01:51:25.867Z",
-    "spu_count": 367,
-    "anomaly_hits": 226,
+    "generated_at": "2026-12-07T02:40:59.852Z",
+    "spu_count": 378,
+    "anomaly_hits": 217,
     "metric_source": "dataset.spu_daily（与单品页 KPI 同口径）",
     "note": "结构化结论与文案均离线生成；页面按需加载单个 SPU 的 .js/.json，不进主 dataset.js。"
   },
@@ -28,9 +28,9 @@
       "label": "波尔多代吊椅吊篮L",
       "level": "good",
       "gmv": 0,
-      "spend": 0,
-      "visitors": 2,
-      "anomalies": 0
+      "spend": 0.1,
+      "visitors": 5,
+      "anomalies": 1
     },
     {
       "spu": "10020378086376",
@@ -38,7 +38,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 5,
+      "visitors": 9,
       "anomalies": 0
     },
     {
@@ -47,7 +47,7 @@
       "level": "warn",
       "gmv": 0,
       "spend": 0.1,
-      "visitors": 1,
+      "visitors": 2,
       "anomalies": 1
     },
     {
@@ -73,7 +73,7 @@
       "label": "艾斯折叠摇椅L",
       "level": "warn",
       "gmv": 0,
-      "spend": 0.1,
+      "spend": 0.2,
       "visitors": 7,
       "anomalies": 1
     },
@@ -83,7 +83,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 2,
+      "visitors": 1,
       "anomalies": 1
     },
     {
@@ -100,8 +100,8 @@
       "label": "秋千-凡尔赛组合",
       "level": "good",
       "gmv": 0,
-      "spend": 0,
-      "visitors": 1,
+      "spend": 0.1,
+      "visitors": 2,
       "anomalies": 0
     },
     {
@@ -119,7 +119,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0.24,
-      "visitors": 4,
+      "visitors": 3,
       "anomalies": 0
     },
     {
@@ -127,8 +127,8 @@
       "label": "檀花秋千H",
       "level": "good",
       "gmv": 2197.65,
-      "spend": 148.57,
-      "visitors": 414,
+      "spend": 152.21,
+      "visitors": 402,
       "anomalies": 5
     },
     {
@@ -136,7 +136,7 @@
       "label": "阳台-埃罗",
       "level": "good",
       "gmv": 0,
-      "spend": 3.19,
+      "spend": 2.74,
       "visitors": 22,
       "anomalies": 0
     },
@@ -145,8 +145,8 @@
       "label": "阳台-马丁",
       "level": "good",
       "gmv": 0,
-      "spend": 1.6500000000000001,
-      "visitors": 13,
+      "spend": 1.33,
+      "visitors": 11,
       "anomalies": 0
     },
     {
@@ -172,18 +172,18 @@
       "label": "阳台-贵妃椅",
       "level": "good",
       "gmv": 0,
-      "spend": 83.64000000000001,
-      "visitors": 257,
+      "spend": 82.9,
+      "visitors": 274,
       "anomalies": 0
     },
     {
       "spu": "10020470837095",
       "label": "阳台-藤编综合",
-      "level": "warn",
+      "level": "good",
       "gmv": 0,
-      "spend": 5.96,
-      "visitors": 27,
-      "anomalies": 2
+      "spend": 3.6000000000000005,
+      "visitors": 21,
+      "anomalies": 1
     },
     {
       "spu": "10020470840027",
@@ -206,19 +206,19 @@
     {
       "spu": "10020741793475",
       "label": "理查德午休椅L",
-      "level": "good",
+      "level": "warn",
       "gmv": 324.7,
-      "spend": 0.1,
-      "visitors": 7,
-      "anomalies": 4
+      "spend": 1.44,
+      "visitors": 12,
+      "anomalies": 5
     },
     {
       "spu": "10020801127751",
       "label": "凉亭-观星阁",
       "level": "good",
       "gmv": 0,
-      "spend": 61.07,
-      "visitors": 121,
+      "spend": 65.03,
+      "visitors": 133,
       "anomalies": 0
     },
     {
@@ -226,18 +226,18 @@
       "label": "米罗吊篮",
       "level": "warn",
       "gmv": 0,
-      "spend": 3.55,
-      "visitors": 40,
+      "spend": 4.1,
+      "visitors": 39,
       "anomalies": 0
     },
     {
       "spu": "10020876307197",
       "label": "秋千-汉克",
-      "level": "good",
-      "gmv": 2648.1000000000004,
-      "spend": 76.91,
-      "visitors": 241,
-      "anomalies": 4
+      "level": "warn",
+      "gmv": 892.7,
+      "spend": 82.67,
+      "visitors": 262,
+      "anomalies": 0
     },
     {
       "spu": "10020921776803",
@@ -253,8 +253,8 @@
       "label": "桌椅-克里斯&克兰斯",
       "level": "good",
       "gmv": 0,
-      "spend": 4.709999999999999,
-      "visitors": 10,
+      "spend": 3.2700000000000005,
+      "visitors": 6,
       "anomalies": 0
     },
     {
@@ -280,7 +280,7 @@
       "label": "桌椅-莫罗娜",
       "level": "good",
       "gmv": 0,
-      "spend": 0.44,
+      "spend": 0.24,
       "visitors": 5,
       "anomalies": 2
     },
@@ -299,8 +299,8 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 2,
-      "anomalies": 2
+      "visitors": 0,
+      "anomalies": 0
     },
     {
       "spu": "10020958945132",
@@ -317,7 +317,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 1,
+      "visitors": 0,
       "anomalies": 0
     },
     {
@@ -325,7 +325,7 @@
       "label": "桌椅-铸铝烧烤长桌",
       "level": "good",
       "gmv": 0,
-      "spend": 0.12,
+      "spend": 0,
       "visitors": 1,
       "anomalies": 0
     },
@@ -335,17 +335,17 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 1,
+      "visitors": 0,
       "anomalies": 0
     },
     {
       "spu": "10021091061387",
       "label": "桌椅-铸铝圆综合",
-      "level": "good",
-      "gmv": 2182.86,
-      "spend": 175.87,
-      "visitors": 440,
-      "anomalies": 3
+      "level": "warn",
+      "gmv": 0,
+      "spend": 161.70000000000002,
+      "visitors": 424,
+      "anomalies": 2
     },
     {
       "spu": "10021187052262",
@@ -362,7 +362,16 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 2,
+      "visitors": 1,
+      "anomalies": 0
+    },
+    {
+      "spu": "10021187310830",
+      "label": "老船木茶桌",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "visitors": 1,
       "anomalies": 1
     },
     {
@@ -384,21 +393,12 @@
       "anomalies": 1
     },
     {
-      "spu": "10021216355151",
-      "label": "沙发-特尔斯",
-      "level": "good",
-      "gmv": 0,
-      "spend": 0,
-      "visitors": 0,
-      "anomalies": 0
-    },
-    {
       "spu": "10021217022216",
       "label": "沙发椅-埃罗",
       "level": "good",
       "gmv": 0,
-      "spend": 1.98,
-      "visitors": 15,
+      "spend": 1.02,
+      "visitors": 20,
       "anomalies": 1
     },
     {
@@ -406,8 +406,17 @@
       "label": "阳台-莱娅",
       "level": "warn",
       "gmv": 0,
-      "spend": 18.13,
-      "visitors": 60,
+      "spend": 18.6,
+      "visitors": 59,
+      "anomalies": 2
+    },
+    {
+      "spu": "10021376587655",
+      "label": "午休椅-酷里南",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 1.16,
+      "visitors": 3,
       "anomalies": 2
     },
     {
@@ -415,8 +424,8 @@
       "label": "桌椅-凯利塑木",
       "level": "good",
       "gmv": 0,
-      "spend": 5.14,
-      "visitors": 31,
+      "spend": 4.91,
+      "visitors": 28,
       "anomalies": 0
     },
     {
@@ -424,8 +433,8 @@
       "label": "阳台-晓露",
       "level": "good",
       "gmv": 0,
-      "spend": 10.21,
-      "visitors": 48,
+      "spend": 9.51,
+      "visitors": 50,
       "anomalies": 0
     },
     {
@@ -434,7 +443,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 3,
+      "visitors": 2,
       "anomalies": 0
     },
     {
@@ -443,17 +452,17 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 0,
-      "anomalies": 0
+      "visitors": 2,
+      "anomalies": 1
     },
     {
       "spu": "10021579096471",
       "label": "阳台-白露",
       "level": "good",
       "gmv": 0,
-      "spend": 6.54,
-      "visitors": 35,
-      "anomalies": 0
+      "spend": 8.040000000000001,
+      "visitors": 39,
+      "anomalies": 2
     },
     {
       "spu": "10021592448582",
@@ -470,8 +479,8 @@
       "level": "warn",
       "gmv": 0,
       "spend": 0.36,
-      "visitors": 5,
-      "anomalies": 2
+      "visitors": 1,
+      "anomalies": 1
     },
     {
       "spu": "10021592638135",
@@ -486,10 +495,10 @@
       "spu": "10021622253111",
       "label": "摇椅-贝壳",
       "level": "warn",
-      "gmv": 362.25,
+      "gmv": 0,
       "spend": 0.82,
-      "visitors": 8,
-      "anomalies": 5
+      "visitors": 6,
+      "anomalies": 2
     },
     {
       "spu": "10021622341316",
@@ -497,7 +506,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 1,
+      "visitors": 0,
       "anomalies": 0
     },
     {
@@ -524,7 +533,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 0,
+      "visitors": 1,
       "anomalies": 0
     },
     {
@@ -533,25 +542,25 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 1,
+      "visitors": 0,
       "anomalies": 0
     },
     {
       "spu": "10021794420647",
       "label": "凉亭-赏月蓬",
       "level": "good",
-      "gmv": 0,
+      "gmv": 9536.65,
       "spend": 0.2,
-      "visitors": 15,
-      "anomalies": 0
+      "visitors": 16,
+      "anomalies": 4
     },
     {
       "spu": "10021794733807",
       "label": "遮阳棚-S7",
       "level": "good",
       "gmv": 0,
-      "spend": 6.000000000000001,
-      "visitors": 16,
+      "spend": 6.4300000000000015,
+      "visitors": 19,
       "anomalies": 0
     },
     {
@@ -568,8 +577,8 @@
       "label": "阳台-马赛",
       "level": "good",
       "gmv": 1634.75,
-      "spend": 101.88999999999999,
-      "visitors": 176,
+      "spend": 92.80999999999999,
+      "visitors": 180,
       "anomalies": 2
     },
     {
@@ -578,17 +587,17 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 4,
-      "anomalies": 1
+      "visitors": 2,
+      "anomalies": 0
     },
     {
       "spu": "10021889284520",
       "label": "秋千-卡莱尔",
       "level": "warn",
       "gmv": 0,
-      "spend": 4.64,
-      "visitors": 12,
-      "anomalies": 3
+      "spend": 3.5500000000000003,
+      "visitors": 10,
+      "anomalies": 1
     },
     {
       "spu": "10021975107346",
@@ -596,12 +605,21 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 4,
-      "anomalies": 2
+      "visitors": 3,
+      "anomalies": 0
     },
     {
       "spu": "10022011562979",
       "label": "沙发-杰拉德",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "visitors": 1,
+      "anomalies": 1
+    },
+    {
+      "spu": "10022047034218",
+      "label": "阳台-绿萝",
       "level": "good",
       "gmv": 0,
       "spend": 0,
@@ -623,8 +641,8 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 2,
-      "anomalies": 0
+      "visitors": 4,
+      "anomalies": 1
     },
     {
       "spu": "10022073008557",
@@ -632,7 +650,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 2,
+      "visitors": 1,
       "anomalies": 0
     },
     {
@@ -645,22 +663,13 @@
       "anomalies": 0
     },
     {
-      "spu": "10022098196931",
-      "label": "秋千-里安",
-      "level": "good",
-      "gmv": 0,
-      "spend": 0,
-      "visitors": 0,
-      "anomalies": 0
-    },
-    {
       "spu": "10022184346676",
       "label": "秋千-维尔趣味吊椅",
       "level": "good",
       "gmv": 0,
-      "spend": 0.14,
-      "visitors": 1,
-      "anomalies": 0
+      "spend": 0,
+      "visitors": 3,
+      "anomalies": 1
     },
     {
       "spu": "10022244132929",
@@ -686,7 +695,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 2,
+      "visitors": 1,
       "anomalies": 1
     },
     {
@@ -695,8 +704,8 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 1,
-      "anomalies": 1
+      "visitors": 0,
+      "anomalies": 0
     },
     {
       "spu": "10022425141606",
@@ -712,8 +721,8 @@
       "label": "桌椅-贝克斯",
       "level": "warn",
       "gmv": 0,
-      "spend": 73.87,
-      "visitors": 336,
+      "spend": 77.68,
+      "visitors": 327,
       "anomalies": 1
     },
     {
@@ -722,26 +731,26 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 3,
-      "anomalies": 1
+      "visitors": 4,
+      "anomalies": 0
     },
     {
       "spu": "10022496755424",
       "label": "躺床-伯尔尼",
       "level": "good",
       "gmv": 0,
-      "spend": 1.44,
-      "visitors": 7,
+      "spend": 1.27,
+      "visitors": 5,
       "anomalies": 0
     },
     {
       "spu": "10022500044832",
       "label": "桌椅-尼克斯",
-      "level": "warn",
+      "level": "good",
       "gmv": 0,
-      "spend": 1.7400000000000002,
-      "visitors": 9,
-      "anomalies": 1
+      "spend": 1.02,
+      "visitors": 10,
+      "anomalies": 0
     },
     {
       "spu": "10022532074207",
@@ -749,25 +758,25 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 1,
+      "visitors": 2,
       "anomalies": 1
     },
     {
       "spu": "10022562249312",
       "label": "桌椅-马赛餐桌椅",
-      "level": "warn",
+      "level": "good",
       "gmv": 0,
-      "spend": 0.9,
-      "visitors": 5,
-      "anomalies": 1
+      "spend": 0,
+      "visitors": 2,
+      "anomalies": 0
     },
     {
       "spu": "10022562430306",
       "label": "沙发椅-马赛贵妃椅",
       "level": "good",
       "gmv": 0,
-      "spend": 0.62,
-      "visitors": 6,
+      "spend": 0,
+      "visitors": 3,
       "anomalies": 0
     },
     {
@@ -784,8 +793,8 @@
       "label": "阳台-夏荷",
       "level": "good",
       "gmv": 0,
-      "spend": 5.5600000000000005,
-      "visitors": 32,
+      "spend": 4.53,
+      "visitors": 31,
       "anomalies": 0
     },
     {
@@ -820,8 +829,8 @@
       "label": "沙发椅-云舒贵妃椅",
       "level": "good",
       "gmv": 0,
-      "spend": 1.8900000000000001,
-      "visitors": 10,
+      "spend": 1.37,
+      "visitors": 7,
       "anomalies": 0
     },
     {
@@ -839,7 +848,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 1,
+      "visitors": 2,
       "anomalies": 0
     },
     {
@@ -856,17 +865,8 @@
       "label": "伞-悉尼伞",
       "level": "good",
       "gmv": 0,
-      "spend": 56.13999999999999,
-      "visitors": 56,
-      "anomalies": 0
-    },
-    {
-      "spu": "10022741352420",
-      "label": "桌椅-伊利诺",
-      "level": "good",
-      "gmv": 0,
-      "spend": 0,
-      "visitors": 0,
+      "spend": 53.11,
+      "visitors": 52,
       "anomalies": 0
     },
     {
@@ -883,31 +883,13 @@
       "label": "艾米-双人吊篮",
       "level": "good",
       "gmv": 0,
-      "spend": 55.23,
-      "visitors": 221,
+      "spend": 54.81,
+      "visitors": 227,
       "anomalies": 0
     },
     {
       "spu": "10022835871096",
       "label": "吊篮-树叶",
-      "level": "warn",
-      "gmv": 0,
-      "spend": 0.1,
-      "visitors": 1,
-      "anomalies": 1
-    },
-    {
-      "spu": "10022878435064",
-      "label": "茶桌-雨荷",
-      "level": "warn",
-      "gmv": 0,
-      "spend": 2.0700000000000003,
-      "visitors": 7,
-      "anomalies": 1
-    },
-    {
-      "spu": "10022898384640",
-      "label": "沙发-MK沙发",
       "level": "good",
       "gmv": 0,
       "spend": 0,
@@ -915,12 +897,30 @@
       "anomalies": 0
     },
     {
+      "spu": "10022878435064",
+      "label": "茶桌-雨荷",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 1.9700000000000002,
+      "visitors": 6,
+      "anomalies": 1
+    },
+    {
+      "spu": "10022878551029",
+      "label": "茶桌-高山流水",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "visitors": 1,
+      "anomalies": 1
+    },
+    {
       "spu": "10022898679258",
       "label": "沙发-檀花大组合",
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 1,
+      "visitors": 0,
       "anomalies": 0
     },
     {
@@ -929,7 +929,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 3,
+      "visitors": 2,
       "anomalies": 1
     },
     {
@@ -938,16 +938,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 0,
-      "anomalies": 0
-    },
-    {
-      "spu": "10022957599909",
-      "label": "奇乐秋千",
-      "level": "good",
-      "gmv": 0,
-      "spend": 0,
-      "visitors": 0,
+      "visitors": 1,
       "anomalies": 0
     },
     {
@@ -955,7 +946,7 @@
       "label": "秋千-库奇",
       "level": "good",
       "gmv": 0,
-      "spend": 0.16,
+      "spend": 0,
       "visitors": 2,
       "anomalies": 0
     },
@@ -964,8 +955,8 @@
       "label": "凉亭-星辰阁",
       "level": "good",
       "gmv": 0,
-      "spend": 312.98,
-      "visitors": 442,
+      "spend": 345,
+      "visitors": 455,
       "anomalies": 0
     },
     {
@@ -982,8 +973,8 @@
       "label": "桌椅-科托尔",
       "level": "good",
       "gmv": 0,
-      "spend": 151.99,
-      "visitors": 233,
+      "spend": 136.63,
+      "visitors": 190,
       "anomalies": 0
     },
     {
@@ -1001,7 +992,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 0,
+      "visitors": 1,
       "anomalies": 0
     },
     {
@@ -1010,7 +1001,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 2,
+      "visitors": 1,
       "anomalies": 0
     },
     {
@@ -1018,8 +1009,8 @@
       "label": "桌椅-尼克斯塑木扶手",
       "level": "good",
       "gmv": 0,
-      "spend": 0.30000000000000004,
-      "visitors": 2,
+      "spend": 0.1,
+      "visitors": 1,
       "anomalies": 0
     },
     {
@@ -1032,30 +1023,21 @@
       "anomalies": 1
     },
     {
-      "spu": "10023307413599",
-      "label": "沙发椅-雨棠",
-      "level": "good",
-      "gmv": 0,
-      "spend": 0,
-      "visitors": 0,
-      "anomalies": 0
-    },
-    {
       "spu": "10023307766254",
       "label": "秋千-雨棠",
-      "level": "good",
+      "level": "warn",
       "gmv": 0,
-      "spend": 0,
-      "visitors": 4,
-      "anomalies": 1
+      "spend": 0.17,
+      "visitors": 3,
+      "anomalies": 2
     },
     {
       "spu": "10023319377190",
       "label": "凉亭-清雅阁",
       "level": "good",
       "gmv": 0,
-      "spend": 0.2,
-      "visitors": 2,
+      "spend": 0,
+      "visitors": 1,
       "anomalies": 0
     },
     {
@@ -1064,8 +1046,17 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 2,
+      "visitors": 1,
       "anomalies": 0
+    },
+    {
+      "spu": "10023402162042",
+      "label": "摇椅-雨棠主",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "visitors": 1,
+      "anomalies": 1
     },
     {
       "spu": "10023500363765",
@@ -1079,11 +1070,11 @@
     {
       "spu": "10023558280270",
       "label": "茶桌-香茗",
-      "level": "good",
+      "level": "warn",
       "gmv": 0,
-      "spend": 2.66,
-      "visitors": 6,
-      "anomalies": 0
+      "spend": 4.76,
+      "visitors": 8,
+      "anomalies": 2
     },
     {
       "spu": "10023593225531",
@@ -1099,8 +1090,8 @@
       "label": "吊篮-拉斐尔",
       "level": "good",
       "gmv": 0,
-      "spend": 0.1,
-      "visitors": 1,
+      "spend": 0,
+      "visitors": 0,
       "anomalies": 0
     },
     {
@@ -1109,7 +1100,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 0,
+      "visitors": 1,
       "anomalies": 0
     },
     {
@@ -1124,11 +1115,11 @@
     {
       "spu": "10023797555997",
       "label": "秋千-明轩",
-      "level": "good",
+      "level": "warn",
       "gmv": 0,
-      "spend": 0,
+      "spend": 1.02,
       "visitors": 2,
-      "anomalies": 0
+      "anomalies": 1
     },
     {
       "spu": "10023846109512",
@@ -1136,8 +1127,8 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 1,
-      "anomalies": 2
+      "visitors": 2,
+      "anomalies": 0
     },
     {
       "spu": "10023847584150",
@@ -1145,8 +1136,8 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 9,
-      "anomalies": 1
+      "visitors": 5,
+      "anomalies": 0
     },
     {
       "spu": "10023862683944",
@@ -1154,12 +1145,21 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 4,
-      "anomalies": 2
+      "visitors": 2,
+      "anomalies": 0
     },
     {
       "spu": "10023873043617",
       "label": "茶桌-雨荷温馨黄",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "visitors": 1,
+      "anomalies": 1
+    },
+    {
+      "spu": "10023894674850",
+      "label": "秋千-凯茜",
       "level": "good",
       "gmv": 0,
       "spend": 0,
@@ -1180,8 +1180,8 @@
       "label": "午休椅-米南德",
       "level": "good",
       "gmv": 0,
-      "spend": 0.25,
-      "visitors": 2,
+      "spend": 1.63,
+      "visitors": 8,
       "anomalies": 0
     },
     {
@@ -1189,9 +1189,9 @@
       "label": "阳台-花雨间茶桌",
       "level": "good",
       "gmv": 0,
-      "spend": 60.77,
-      "visitors": 178,
-      "anomalies": 2
+      "spend": 56.79,
+      "visitors": 158,
+      "anomalies": 0
     },
     {
       "spu": "10024073252810",
@@ -1225,8 +1225,8 @@
       "label": "桌椅-波尔多升级",
       "level": "good",
       "gmv": 795.6,
-      "spend": 2.61,
-      "visitors": 12,
+      "spend": 3.66,
+      "visitors": 15,
       "anomalies": 4
     },
     {
@@ -1235,7 +1235,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 2,
+      "visitors": 0,
       "anomalies": 0
     },
     {
@@ -1244,7 +1244,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 5,
+      "visitors": 3,
       "anomalies": 0
     },
     {
@@ -1262,8 +1262,8 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 1,
-      "anomalies": 1
+      "visitors": 0,
+      "anomalies": 0
     },
     {
       "spu": "10024558247198",
@@ -1271,7 +1271,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 1,
+      "visitors": 2,
       "anomalies": 0
     },
     {
@@ -1279,8 +1279,17 @@
       "label": "桌椅-木纹马里亚",
       "level": "good",
       "gmv": 0,
-      "spend": 171.88000000000002,
-      "visitors": 91,
+      "spend": 143.76,
+      "visitors": 81,
+      "anomalies": 0
+    },
+    {
+      "spu": "10024676425386",
+      "label": "凉亭-蝴蝶蓬",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "visitors": 1,
       "anomalies": 0
     },
     {
@@ -1289,7 +1298,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 1,
+      "visitors": 0,
       "anomalies": 0
     },
     {
@@ -1297,8 +1306,8 @@
       "label": "桌椅-克兰斯&克里斯",
       "level": "warn",
       "gmv": 0,
-      "spend": 2.98,
-      "visitors": 8,
+      "spend": 2.7,
+      "visitors": 4,
       "anomalies": 1
     },
     {
@@ -1307,17 +1316,17 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 10,
+      "visitors": 9,
       "anomalies": 0
     },
     {
       "spu": "10024935402000",
       "label": "阳台-奶油马赛",
-      "level": "warn",
-      "gmv": 0,
-      "spend": 552.53,
-      "visitors": 557,
-      "anomalies": 0
+      "level": "good",
+      "gmv": 1998.75,
+      "spend": 576.0600000000001,
+      "visitors": 595,
+      "anomalies": 1
     },
     {
       "spu": "10025068049922",
@@ -1325,7 +1334,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 1,
+      "visitors": 2,
       "anomalies": 0
     },
     {
@@ -1352,7 +1361,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 1,
+      "visitors": 2,
       "anomalies": 1
     },
     {
@@ -1361,7 +1370,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 1,
+      "visitors": 2,
       "anomalies": 0
     },
     {
@@ -1370,7 +1379,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 2,
+      "visitors": 3,
       "anomalies": 0
     },
     {
@@ -1379,7 +1388,7 @@
       "level": "warn",
       "gmv": 0,
       "spend": 0.75,
-      "visitors": 4,
+      "visitors": 3,
       "anomalies": 1
     },
     {
@@ -1397,7 +1406,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 1,
+      "visitors": 2,
       "anomalies": 1
     },
     {
@@ -1405,8 +1414,8 @@
       "label": "阳台-夏至",
       "level": "good",
       "gmv": 0,
-      "spend": 0.6,
-      "visitors": 3,
+      "spend": 0.7,
+      "visitors": 4,
       "anomalies": 0
     },
     {
@@ -1423,8 +1432,8 @@
       "label": "桌椅-圣托里尼",
       "level": "warn",
       "gmv": 0,
-      "spend": 9.82,
-      "visitors": 52,
+      "spend": 8.66,
+      "visitors": 46,
       "anomalies": 1
     },
     {
@@ -1442,7 +1451,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 3,
+      "visitors": 2,
       "anomalies": 0
     },
     {
@@ -1460,7 +1469,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 1,
+      "visitors": 2,
       "anomalies": 0
     },
     {
@@ -1477,8 +1486,8 @@
       "label": "阳台-马莱",
       "level": "good",
       "gmv": 0,
-      "spend": 2.47,
-      "visitors": 17,
+      "spend": 2.22,
+      "visitors": 15,
       "anomalies": 0
     },
     {
@@ -1491,13 +1500,22 @@
       "anomalies": 1
     },
     {
-      "spu": "10025827954228",
-      "label": "遮阳棚-双开棚",
+      "spu": "10025714471194",
+      "label": "凉亭-清辉阁",
       "level": "good",
       "gmv": 0,
-      "spend": 20.740000000000002,
-      "visitors": 84,
+      "spend": 0,
+      "visitors": 1,
       "anomalies": 1
+    },
+    {
+      "spu": "10025827954228",
+      "label": "遮阳棚-双开棚",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 24.65,
+      "visitors": 92,
+      "anomalies": 2
     },
     {
       "spu": "10025899063666",
@@ -1522,8 +1540,8 @@
       "label": "秋千-汉斯",
       "level": "good",
       "gmv": 0,
-      "spend": 3.6,
-      "visitors": 10,
+      "spend": 4.04,
+      "visitors": 11,
       "anomalies": 0
     },
     {
@@ -1540,8 +1558,8 @@
       "label": "阳台-里奇菲尔德",
       "level": "good",
       "gmv": 0,
-      "spend": 0.6,
-      "visitors": 5,
+      "spend": 0.33999999999999997,
+      "visitors": 4,
       "anomalies": 0
     },
     {
@@ -1558,8 +1576,8 @@
       "label": "阳台-庞克电陶炉",
       "level": "good",
       "gmv": 0,
-      "spend": 146.99,
-      "visitors": 153,
+      "spend": 134,
+      "visitors": 152,
       "anomalies": 0
     },
     {
@@ -1568,7 +1586,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 1,
+      "visitors": 2,
       "anomalies": 1
     },
     {
@@ -1576,8 +1594,8 @@
       "label": "秋千-晚棠",
       "level": "good",
       "gmv": 0,
-      "spend": 3.49,
-      "visitors": 9,
+      "spend": 3.85,
+      "visitors": 10,
       "anomalies": 0
     },
     {
@@ -1603,8 +1621,8 @@
       "label": "凉亭-星光蓬玻璃门",
       "level": "warn",
       "gmv": 0,
-      "spend": 15.959999999999999,
-      "visitors": 52,
+      "spend": 16.16,
+      "visitors": 46,
       "anomalies": 2
     },
     {
@@ -1612,9 +1630,9 @@
       "label": "秋千-晚晴",
       "level": "good",
       "gmv": 0,
-      "spend": 16.37,
-      "visitors": 39,
-      "anomalies": 0
+      "spend": 19.93,
+      "visitors": 43,
+      "anomalies": 1
     },
     {
       "spu": "10026528006162",
@@ -1630,8 +1648,8 @@
       "label": "遮阳棚-单开x2",
       "level": "good",
       "gmv": 0,
-      "spend": 1.24,
-      "visitors": 9,
+      "spend": 1.67,
+      "visitors": 15,
       "anomalies": 2
     },
     {
@@ -1639,8 +1657,8 @@
       "label": "午休椅-维娜",
       "level": "warn",
       "gmv": 0,
-      "spend": 0.52,
-      "visitors": 5,
+      "spend": 0,
+      "visitors": 3,
       "anomalies": 0
     },
     {
@@ -1648,17 +1666,17 @@
       "label": "户外沙发-极简沙发",
       "level": "good",
       "gmv": 0,
-      "spend": 0.47,
-      "visitors": 6,
+      "spend": 0.15,
+      "visitors": 3,
       "anomalies": 0
     },
     {
       "spu": "10027179781630",
       "label": "伞-挪威吊伞",
-      "level": "warn",
+      "level": "good",
       "gmv": 0,
-      "spend": 0.62,
-      "visitors": 2,
+      "spend": 1.53,
+      "visitors": 3,
       "anomalies": 0
     },
     {
@@ -1666,18 +1684,18 @@
       "label": "阳台-马赛围炉",
       "level": "good",
       "gmv": 0,
-      "spend": 110.6,
-      "visitors": 194,
+      "spend": 126.88,
+      "visitors": 196,
       "anomalies": 0
     },
     {
-      "spu": "10027676219564",
-      "label": "地毯-兰登",
+      "spu": "10027492692526",
+      "label": "摇椅-摇椅配件",
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 0,
-      "anomalies": 0
+      "visitors": 2,
+      "anomalies": 1
     },
     {
       "spu": "10027798586345",
@@ -1685,17 +1703,17 @@
       "level": "warn",
       "gmv": 0,
       "spend": 0,
-      "visitors": 8,
+      "visitors": 11,
       "anomalies": 1
     },
     {
       "spu": "10027940539447",
       "label": "躺床-索菲亚",
-      "level": "warn",
+      "level": "good",
       "gmv": 0,
-      "spend": 1.04,
-      "visitors": 3,
-      "anomalies": 1
+      "spend": 0,
+      "visitors": 0,
+      "anomalies": 0
     },
     {
       "spu": "10028022665129",
@@ -1711,8 +1729,8 @@
       "label": "吊篮-维尔&伊芙",
       "level": "good",
       "gmv": 0,
-      "spend": 0.1,
-      "visitors": 26,
+      "spend": 0,
+      "visitors": 18,
       "anomalies": 0
     },
     {
@@ -1721,8 +1739,8 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 11,
-      "anomalies": 1
+      "visitors": 4,
+      "anomalies": 0
     },
     {
       "spu": "10028256640928",
@@ -1738,8 +1756,8 @@
       "label": "阳台-小香风",
       "level": "warn",
       "gmv": 0,
-      "spend": 9.54,
-      "visitors": 27,
+      "spend": 8.24,
+      "visitors": 23,
       "anomalies": 2
     },
     {
@@ -1757,7 +1775,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 1,
+      "visitors": 0,
       "anomalies": 0
     },
     {
@@ -1765,8 +1783,8 @@
       "label": "遮阳棚-Q3大尺寸",
       "level": "good",
       "gmv": 0,
-      "spend": 6.94,
-      "visitors": 15,
+      "spend": 6.9,
+      "visitors": 16,
       "anomalies": 0
     },
     {
@@ -1781,11 +1799,11 @@
     {
       "spu": "10028897026414",
       "label": "阳台-清欢",
-      "level": "warn",
+      "level": "good",
       "gmv": 0,
-      "spend": 3.93,
-      "visitors": 45,
-      "anomalies": 1
+      "spend": 2.9300000000000006,
+      "visitors": 39,
+      "anomalies": 0
     },
     {
       "spu": "10028960073878",
@@ -1806,6 +1824,15 @@
       "anomalies": 0
     },
     {
+      "spu": "10029125114006",
+      "label": "遮阳棚-M7",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "visitors": 1,
+      "anomalies": 1
+    },
+    {
       "spu": "10029164364958",
       "label": "阳台-圣乔治",
       "level": "good",
@@ -1819,8 +1846,8 @@
       "label": "午休椅-江南",
       "level": "warn",
       "gmv": 0,
-      "spend": 0.9,
-      "visitors": 5,
+      "spend": 1.08,
+      "visitors": 7,
       "anomalies": 1
     },
     {
@@ -1828,8 +1855,8 @@
       "label": "桌椅-海拉尔",
       "level": "good",
       "gmv": 0,
-      "spend": 11.93,
-      "visitors": 75,
+      "spend": 16.03,
+      "visitors": 76,
       "anomalies": 1
     },
     {
@@ -1837,8 +1864,8 @@
       "label": "沙发-圣托里尼",
       "level": "good",
       "gmv": 0,
-      "spend": 10.910000000000002,
-      "visitors": 19,
+      "spend": 9.840000000000002,
+      "visitors": 17,
       "anomalies": 0
     },
     {
@@ -1846,17 +1873,26 @@
       "label": "阳台-贝利",
       "level": "good",
       "gmv": 0,
-      "spend": 2.08,
-      "visitors": 7,
+      "spend": 1.8400000000000003,
+      "visitors": 9,
       "anomalies": 0
+    },
+    {
+      "spu": "10029967174649",
+      "label": "沙发椅-悠梦",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.48,
+      "visitors": 2,
+      "anomalies": 2
     },
     {
       "spu": "10030097415705",
       "label": "阳台-圣托里尼",
       "level": "warn",
       "gmv": 0,
-      "spend": 1.93,
-      "visitors": 13,
+      "spend": 4.25,
+      "visitors": 16,
       "anomalies": 1
     },
     {
@@ -1864,8 +1900,8 @@
       "label": "阳台-云居",
       "level": "good",
       "gmv": 0,
-      "spend": 1.27,
-      "visitors": 18,
+      "spend": 1.1300000000000001,
+      "visitors": 17,
       "anomalies": 0
     },
     {
@@ -1873,8 +1909,8 @@
       "label": "阳台-金克斯",
       "level": "good",
       "gmv": 0,
-      "spend": 5.41,
-      "visitors": 16,
+      "spend": 3.93,
+      "visitors": 13,
       "anomalies": 0
     },
     {
@@ -1884,6 +1920,15 @@
       "gmv": 0,
       "spend": 0,
       "visitors": 1,
+      "anomalies": 1
+    },
+    {
+      "spu": "10030233214511",
+      "label": "伞-喜茶美国布",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "visitors": 4,
       "anomalies": 1
     },
     {
@@ -1909,8 +1954,8 @@
       "label": "沙发-托斯卡纳",
       "level": "good",
       "gmv": 0,
-      "spend": 27.900000000000002,
-      "visitors": 56,
+      "spend": 24.76,
+      "visitors": 50,
       "anomalies": 0
     },
     {
@@ -1918,8 +1963,8 @@
       "label": "桌椅-普罗旺斯",
       "level": "good",
       "gmv": 0,
-      "spend": 6.659999999999999,
-      "visitors": 37,
+      "spend": 7.709999999999999,
+      "visitors": 39,
       "anomalies": 0
     },
     {
@@ -1927,8 +1972,8 @@
       "label": "阳台-长安",
       "level": "warn",
       "gmv": 0,
-      "spend": 95,
-      "visitors": 153,
+      "spend": 95.73,
+      "visitors": 149,
       "anomalies": 0
     },
     {
@@ -1936,27 +1981,27 @@
       "label": "秋千-缪斯",
       "level": "good",
       "gmv": 0,
-      "spend": 6.140000000000001,
-      "visitors": 23,
-      "anomalies": 0
+      "spend": 8.56,
+      "visitors": 25,
+      "anomalies": 2
     },
     {
       "spu": "10032121544000",
       "label": "遮阳棚-Y7",
       "level": "good",
       "gmv": 0,
-      "spend": 9.48,
-      "visitors": 161,
-      "anomalies": 0
+      "spend": 7.42,
+      "visitors": 217,
+      "anomalies": 2
     },
     {
       "spu": "10032344095174",
       "label": "桌椅-托斯卡纳",
       "level": "good",
       "gmv": 0,
-      "spend": 150.93,
-      "visitors": 115,
-      "anomalies": 0
+      "spend": 135.26,
+      "visitors": 105,
+      "anomalies": 1
     },
     {
       "spu": "10032350452835",
@@ -1973,7 +2018,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 1,
+      "visitors": 0,
       "anomalies": 0
     },
     {
@@ -1981,9 +2026,18 @@
       "label": "阳台-莱恩",
       "level": "good",
       "gmv": 0,
-      "spend": 0.1,
-      "visitors": 2,
+      "spend": 0.30000000000000004,
+      "visitors": 3,
       "anomalies": 0
+    },
+    {
+      "spu": "10032881176890",
+      "label": "凉亭-星辰阁142",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "visitors": 1,
+      "anomalies": 1
     },
     {
       "spu": "10032987071447",
@@ -2018,7 +2072,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 28,
+      "visitors": 26,
       "anomalies": 1
     },
     {
@@ -2026,8 +2080,8 @@
       "label": "吊篮-孔雀",
       "level": "warn",
       "gmv": 0,
-      "spend": 6.090000000000001,
-      "visitors": 16,
+      "spend": 6.680000000000001,
+      "visitors": 19,
       "anomalies": 1
     },
     {
@@ -2035,8 +2089,8 @@
       "label": "U8",
       "level": "good",
       "gmv": 0,
-      "spend": 14.579999999999998,
-      "visitors": 47,
+      "spend": 12.11,
+      "visitors": 43,
       "anomalies": 0
     },
     {
@@ -2054,7 +2108,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 21,
+      "visitors": 23,
       "anomalies": 3
     },
     {
@@ -2062,7 +2116,7 @@
       "label": "海拉尔沙发",
       "level": "warn",
       "gmv": 0,
-      "spend": 14.76,
+      "spend": 15.16,
       "visitors": 16,
       "anomalies": 3
     },
@@ -2072,7 +2126,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 3,
+      "visitors": 2,
       "anomalies": 1
     },
     {
@@ -2080,7 +2134,7 @@
       "label": "桌椅-爱琴海",
       "level": "good",
       "gmv": 0,
-      "spend": 3.03,
+      "spend": 3.12,
       "visitors": 19,
       "anomalies": 2
     },
@@ -2089,8 +2143,8 @@
       "label": "秋千-梦云",
       "level": "warn",
       "gmv": 0,
-      "spend": 1.01,
-      "visitors": 3,
+      "spend": 1.87,
+      "visitors": 4,
       "anomalies": 1
     },
     {
@@ -2105,7 +2159,7 @@
     {
       "spu": "10036324086148",
       "label": "伞-Abba中柱伞",
-      "level": "warn",
+      "level": "good",
       "gmv": 0,
       "spend": 0,
       "visitors": 3,
@@ -2125,8 +2179,8 @@
       "label": "桌椅-铸铝伊丽莎白",
       "level": "warn",
       "gmv": 0,
-      "spend": 0.68,
-      "visitors": 1,
+      "spend": 1.1300000000000001,
+      "visitors": 2,
       "anomalies": 1
     },
     {
@@ -2153,7 +2207,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 2,
+      "visitors": 1,
       "anomalies": 0
     },
     {
@@ -2162,7 +2216,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0.1,
-      "visitors": 2,
+      "visitors": 4,
       "anomalies": 0
     },
     {
@@ -2170,17 +2224,26 @@
       "label": "秋千-巴拿马",
       "level": "good",
       "gmv": 0,
-      "spend": 1.73,
-      "visitors": 21,
+      "spend": 2.02,
+      "visitors": 32,
       "anomalies": 1
+    },
+    {
+      "spu": "10540497689",
+      "label": "伞-慕尼黑&卢森堡",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0.3,
+      "visitors": 1,
+      "anomalies": 0
     },
     {
       "spu": "10540528092",
       "label": "伞-海拉尔",
       "level": "good",
       "gmv": 0,
-      "spend": 93.33000000000001,
-      "visitors": 76,
+      "spend": 98.78999999999999,
+      "visitors": 89,
       "anomalies": 0
     },
     {
@@ -2188,7 +2251,7 @@
       "label": "伞-小罗马灯泡伞",
       "level": "warn",
       "gmv": 1857.6,
-      "spend": 249.92,
+      "spend": 278.03999999999996,
       "visitors": 154,
       "anomalies": 1
     },
@@ -2198,7 +2261,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 9,
+      "visitors": 6,
       "anomalies": 0
     },
     {
@@ -2207,7 +2270,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 1,
+      "visitors": 0,
       "anomalies": 0
     },
     {
@@ -2216,7 +2279,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 1,
+      "visitors": 0,
       "anomalies": 0
     },
     {
@@ -2233,17 +2296,17 @@
       "label": "桌椅-波尔多",
       "level": "warn",
       "gmv": 0,
-      "spend": 12.57,
-      "visitors": 36,
+      "spend": 13.5,
+      "visitors": 39,
       "anomalies": 1
     },
     {
       "spu": "10628573243",
       "label": "伞-欧版",
-      "level": "warn",
+      "level": "good",
       "gmv": 2837.5,
-      "spend": 498.89,
-      "visitors": 366,
+      "spend": 485.90999999999997,
+      "visitors": 382,
       "anomalies": 0
     },
     {
@@ -2267,10 +2330,10 @@
     {
       "spu": "10638278191",
       "label": "桌椅-星巴克",
-      "level": "warn",
+      "level": "good",
       "gmv": 0,
-      "spend": 25.54,
-      "visitors": 163,
+      "spend": 30.379999999999995,
+      "visitors": 254,
       "anomalies": 1
     },
     {
@@ -2279,16 +2342,16 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 4,
+      "visitors": 3,
       "anomalies": 0
     },
     {
       "spu": "10656378283",
       "label": "蚕豆",
       "level": "good",
-      "gmv": 914.75,
-      "spend": 143.22,
-      "visitors": 509,
+      "gmv": 2739.25,
+      "spend": 159.52,
+      "visitors": 545,
       "anomalies": 1
     },
     {
@@ -2303,28 +2366,28 @@
     {
       "spu": "10659413534",
       "label": "桌椅-若水如歌H",
-      "level": "good",
-      "gmv": 5405.05,
+      "level": "warn",
+      "gmv": 0,
       "spend": 0.15,
-      "visitors": 9,
-      "anomalies": 5
+      "visitors": 7,
+      "anomalies": 0
     },
     {
       "spu": "10667711295",
       "label": "伞-小罗马伞",
-      "level": "good",
-      "gmv": 1200,
-      "spend": 8.06,
-      "visitors": 17,
-      "anomalies": 3
+      "level": "warn",
+      "gmv": 0,
+      "spend": 12.96,
+      "visitors": 16,
+      "anomalies": 0
     },
     {
       "spu": "10684803729",
       "label": "桌椅-里奇菲尔德",
       "level": "good",
       "gmv": 0,
-      "spend": 5.44,
-      "visitors": 23,
+      "spend": 5.620000000000001,
+      "visitors": 25,
       "anomalies": 0
     },
     {
@@ -2332,8 +2395,8 @@
       "label": "桌椅-曼哈顿",
       "level": "good",
       "gmv": 0,
-      "spend": 519.1,
-      "visitors": 272,
+      "spend": 528.0600000000001,
+      "visitors": 285,
       "anomalies": 0
     },
     {
@@ -2359,8 +2422,8 @@
       "label": "蚕豆吊篮M",
       "level": "good",
       "gmv": 0,
-      "spend": 0.1,
-      "visitors": 1,
+      "spend": 0.2,
+      "visitors": 2,
       "anomalies": 0
     },
     {
@@ -2368,8 +2431,8 @@
       "label": "秋千-斯特林材质",
       "level": "good",
       "gmv": 0,
-      "spend": 0.52,
-      "visitors": 3,
+      "spend": 0.1,
+      "visitors": 2,
       "anomalies": 0
     },
     {
@@ -2377,8 +2440,8 @@
       "label": "伞-大弯伞&双弯伞",
       "level": "good",
       "gmv": 0,
-      "spend": 0,
-      "visitors": 1,
+      "spend": 0.26,
+      "visitors": 2,
       "anomalies": 0
     },
     {
@@ -2393,11 +2456,11 @@
     {
       "spu": "11062965366",
       "label": "桌椅-美藤双管",
-      "level": "good",
-      "gmv": 2064,
-      "spend": 3.5999999999999996,
-      "visitors": 33,
-      "anomalies": 5
+      "level": "warn",
+      "gmv": 0,
+      "spend": 3.87,
+      "visitors": 31,
+      "anomalies": 0
     },
     {
       "spu": "11087746851",
@@ -2413,8 +2476,8 @@
       "label": "凉亭-丹尼葡萄架",
       "level": "good",
       "gmv": 0,
-      "spend": 55.54,
-      "visitors": 119,
+      "spend": 56.779999999999994,
+      "visitors": 117,
       "anomalies": 0
     },
     {
@@ -2423,7 +2486,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 5,
+      "visitors": 7,
       "anomalies": 0
     },
     {
@@ -2440,8 +2503,8 @@
       "label": "阳台-檀花",
       "level": "warn",
       "gmv": 0,
-      "spend": 3.8800000000000003,
-      "visitors": 46,
+      "spend": 4.36,
+      "visitors": 41,
       "anomalies": 1
     },
     {
@@ -2458,8 +2521,8 @@
       "label": "桌椅-海迪森",
       "level": "good",
       "gmv": 0,
-      "spend": 2.7,
-      "visitors": 25,
+      "spend": 2.85,
+      "visitors": 23,
       "anomalies": 0
     },
     {
@@ -2467,8 +2530,8 @@
       "label": "桌椅-迪亚伸缩桌",
       "level": "good",
       "gmv": 0,
-      "spend": 5.82,
-      "visitors": 37,
+      "spend": 6.43,
+      "visitors": 39,
       "anomalies": 0
     },
     {
@@ -2476,7 +2539,7 @@
       "label": "凉亭-多功能葡萄架",
       "level": "good",
       "gmv": 0,
-      "spend": 0.62,
+      "spend": 0.78,
       "visitors": 8,
       "anomalies": 0
     },
@@ -2494,18 +2557,18 @@
       "label": "伞-圣保罗&海拉尔",
       "level": "good",
       "gmv": 0,
-      "spend": 91.95,
-      "visitors": 87,
+      "spend": 75.91,
+      "visitors": 66,
       "anomalies": 0
     },
     {
       "spu": "11728354227",
       "label": "秋千-檀花躺床秋千",
-      "level": "warn",
+      "level": "good",
       "gmv": 0,
-      "spend": 0.62,
-      "visitors": 8,
-      "anomalies": 1
+      "spend": 0.30000000000000004,
+      "visitors": 6,
+      "anomalies": 0
     },
     {
       "spu": "11728386337",
@@ -2513,7 +2576,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 6,
+      "visitors": 5,
       "anomalies": 0
     },
     {
@@ -2521,8 +2584,8 @@
       "label": "桌椅-姆巴斐",
       "level": "good",
       "gmv": 0,
-      "spend": 8.74,
-      "visitors": 37,
+      "spend": 7.4399999999999995,
+      "visitors": 36,
       "anomalies": 0
     },
     {
@@ -2533,6 +2596,15 @@
       "spend": 0.17,
       "visitors": 2,
       "anomalies": 0
+    },
+    {
+      "spu": "11799929224",
+      "label": "公园椅-菱形网格",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "visitors": 1,
+      "anomalies": 1
     },
     {
       "spu": "11801748675",
@@ -2576,7 +2648,7 @@
       "level": "warn",
       "gmv": 0,
       "spend": 0.36,
-      "visitors": 14,
+      "visitors": 11,
       "anomalies": 1
     },
     {
@@ -2585,8 +2657,8 @@
       "level": "warn",
       "gmv": 0,
       "spend": 1.6500000000000001,
-      "visitors": 6,
-      "anomalies": 2
+      "visitors": 4,
+      "anomalies": 1
     },
     {
       "spu": "12564167124",
@@ -2630,26 +2702,26 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 4,
+      "visitors": 3,
       "anomalies": 0
     },
     {
       "spu": "13066441696",
       "label": "桌椅-达米尼",
-      "level": "good",
+      "level": "warn",
       "gmv": 0,
-      "spend": 0.30000000000000004,
-      "visitors": 4,
-      "anomalies": 0
+      "spend": 1.1,
+      "visitors": 3,
+      "anomalies": 1
     },
     {
       "spu": "13132286367",
       "label": "蚕豆吊篮",
-      "level": "good",
+      "level": "warn",
       "gmv": 0,
-      "spend": 0,
+      "spend": 0.28,
       "visitors": 1,
-      "anomalies": 0
+      "anomalies": 1
     },
     {
       "spu": "13211219348",
@@ -2661,12 +2733,21 @@
       "anomalies": 1
     },
     {
+      "spu": "13342832915",
+      "label": "贝琳达秋千H",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "visitors": 1,
+      "anomalies": 0
+    },
+    {
       "spu": "14025718303",
       "label": "秋千-威尼斯",
       "level": "good",
       "gmv": 0,
-      "spend": 40.56999999999999,
-      "visitors": 138,
+      "spend": 38.949999999999996,
+      "visitors": 135,
       "anomalies": 0
     },
     {
@@ -2683,8 +2764,8 @@
       "label": "吊篮-波浪",
       "level": "good",
       "gmv": 0,
-      "spend": 5.05,
-      "visitors": 25,
+      "spend": 4.29,
+      "visitors": 23,
       "anomalies": 0
     },
     {
@@ -2693,7 +2774,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0.19,
-      "visitors": 4,
+      "visitors": 2,
       "anomalies": 0
     },
     {
@@ -2702,7 +2783,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 1,
+      "visitors": 0,
       "anomalies": 0
     },
     {
@@ -2719,36 +2800,36 @@
       "label": "班哈吊篮M",
       "level": "good",
       "gmv": 0,
-      "spend": 16.69,
-      "visitors": 46,
+      "spend": 17.06,
+      "visitors": 47,
       "anomalies": 2
     },
     {
       "spu": "14073889747",
       "label": "卡夫卡吊篮H",
-      "level": "good",
+      "level": "warn",
       "gmv": 0,
-      "spend": 0,
-      "visitors": 0,
-      "anomalies": 0
+      "spend": 0.27,
+      "visitors": 1,
+      "anomalies": 2
     },
     {
       "spu": "14074156654",
       "label": "伞-凯撒伞",
       "level": "good",
       "gmv": 0,
-      "spend": 63.58,
-      "visitors": 89,
-      "anomalies": 1
+      "spend": 61.10999999999999,
+      "visitors": 79,
+      "anomalies": 0
     },
     {
       "spu": "14074232691",
       "label": "伞-迪拜伞",
       "level": "warn",
       "gmv": 0,
-      "spend": 45.230000000000004,
-      "visitors": 60,
-      "anomalies": 4
+      "spend": 43.230000000000004,
+      "visitors": 55,
+      "anomalies": 2
     },
     {
       "spu": "14074985150",
@@ -2756,17 +2837,8 @@
       "level": "good",
       "gmv": 882.3,
       "spend": 0,
-      "visitors": 15,
+      "visitors": 12,
       "anomalies": 3
-    },
-    {
-      "spu": "14075026023",
-      "label": "桌椅-方背椅",
-      "level": "good",
-      "gmv": 0,
-      "spend": 0,
-      "visitors": 0,
-      "anomalies": 0
     },
     {
       "spu": "14075050345",
@@ -2774,7 +2846,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 0,
+      "visitors": 1,
       "anomalies": 0
     },
     {
@@ -2782,9 +2854,9 @@
       "label": "桌椅-比加达",
       "level": "good",
       "gmv": 0,
-      "spend": 0,
-      "visitors": 1,
-      "anomalies": 0
+      "spend": 0.1,
+      "visitors": 4,
+      "anomalies": 1
     },
     {
       "spu": "14075297820",
@@ -2810,7 +2882,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 3,
+      "visitors": 4,
       "anomalies": 0
     },
     {
@@ -2818,8 +2890,8 @@
       "label": "阳台-圣兰",
       "level": "good",
       "gmv": 0,
-      "spend": 14.129999999999999,
-      "visitors": 54,
+      "spend": 12.76,
+      "visitors": 47,
       "anomalies": 0
     },
     {
@@ -2827,8 +2899,8 @@
       "label": "阳台-贝壳",
       "level": "good",
       "gmv": 796.45,
-      "spend": 4.050000000000001,
-      "visitors": 34,
+      "spend": 2.7600000000000002,
+      "visitors": 31,
       "anomalies": 4
     },
     {
@@ -2836,8 +2908,8 @@
       "label": "阳台-单椅",
       "level": "good",
       "gmv": 0,
-      "spend": 1.02,
-      "visitors": 10,
+      "spend": 0.79,
+      "visitors": 6,
       "anomalies": 0
     },
     {
@@ -2864,8 +2936,8 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 3,
-      "anomalies": 0
+      "visitors": 7,
+      "anomalies": 1
     },
     {
       "spu": "14083135971",
@@ -2873,16 +2945,16 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 2,
-      "anomalies": 1
+      "visitors": 1,
+      "anomalies": 0
     },
     {
       "spu": "14083139644",
       "label": "阳台-摩纳哥",
       "level": "good",
       "gmv": 0,
-      "spend": 1.03,
-      "visitors": 9,
+      "spend": 0.29000000000000004,
+      "visitors": 6,
       "anomalies": 0
     },
     {
@@ -2891,8 +2963,8 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 1,
-      "anomalies": 0
+      "visitors": 3,
+      "anomalies": 1
     },
     {
       "spu": "14083502406",
@@ -2917,8 +2989,8 @@
       "label": "桌椅-波尔多",
       "level": "good",
       "gmv": 0,
-      "spend": 0.2,
-      "visitors": 2,
+      "spend": 0,
+      "visitors": 1,
       "anomalies": 0
     },
     {
@@ -2927,7 +2999,16 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 2,
+      "visitors": 1,
+      "anomalies": 0
+    },
+    {
+      "spu": "14083734073",
+      "label": "桌椅-条纹波尔多",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "visitors": 1,
       "anomalies": 0
     },
     {
@@ -2967,12 +3048,21 @@
       "anomalies": 0
     },
     {
+      "spu": "14084770295",
+      "label": "躺床-卡尔维经典款",
+      "level": "warn",
+      "gmv": 0,
+      "spend": 0.23,
+      "visitors": 1,
+      "anomalies": 2
+    },
+    {
       "spu": "14084866298",
       "label": "凉亭-凉亭综合",
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 7,
+      "visitors": 6,
       "anomalies": 0
     },
     {
@@ -2989,8 +3079,8 @@
       "label": "遮阳棚-X4",
       "level": "good",
       "gmv": 0,
-      "spend": 1.0100000000000002,
-      "visitors": 13,
+      "spend": 1.11,
+      "visitors": 16,
       "anomalies": 2
     },
     {
@@ -2998,8 +3088,8 @@
       "label": "遮阳棚-X8全盒",
       "level": "good",
       "gmv": 0,
-      "spend": 0.5,
-      "visitors": 1,
+      "spend": 0.8,
+      "visitors": 2,
       "anomalies": 0
     },
     {
@@ -3007,8 +3097,8 @@
       "label": "遮阳棚-X7全盒",
       "level": "good",
       "gmv": 0,
-      "spend": 123.00999999999999,
-      "visitors": 262,
+      "spend": 129.27,
+      "visitors": 255,
       "anomalies": 0
     },
     {
@@ -3016,8 +3106,8 @@
       "label": "午休椅-乔伊",
       "level": "good",
       "gmv": 0,
-      "spend": 0.82,
-      "visitors": 5,
+      "spend": 1.6800000000000002,
+      "visitors": 8,
       "anomalies": 0
     },
     {
@@ -3026,7 +3116,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 4,
+      "visitors": 7,
       "anomalies": 0
     },
     {
@@ -3035,7 +3125,7 @@
       "level": "warn",
       "gmv": 0,
       "spend": 0.3,
-      "visitors": 16,
+      "visitors": 15,
       "anomalies": 2
     },
     {
@@ -3044,7 +3134,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 5,
+      "visitors": 3,
       "anomalies": 0
     },
     {
@@ -3053,7 +3143,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 3,
+      "visitors": 1,
       "anomalies": 0
     },
     {
@@ -3062,7 +3152,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 1,
+      "visitors": 0,
       "anomalies": 0
     },
     {
@@ -3071,7 +3161,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 2,
+      "visitors": 3,
       "anomalies": 1
     },
     {
@@ -3080,7 +3170,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 3,
+      "visitors": 4,
       "anomalies": 0
     },
     {
@@ -3088,8 +3178,8 @@
       "label": "吊篮-戴斯双人",
       "level": "good",
       "gmv": 0,
-      "spend": 22.9,
-      "visitors": 79,
+      "spend": 21.23,
+      "visitors": 74,
       "anomalies": 0
     },
     {
@@ -3105,9 +3195,9 @@
       "spu": "14194723782",
       "label": "CJ",
       "level": "good",
-      "gmv": 0,
+      "gmv": 1055,
       "spend": 0,
-      "visitors": 7,
+      "visitors": 8,
       "anomalies": 1
     },
     {
@@ -3116,8 +3206,8 @@
       "level": "good",
       "gmv": 180,
       "spend": 0,
-      "visitors": 6,
-      "anomalies": 1
+      "visitors": 9,
+      "anomalies": 0
     },
     {
       "spu": "14308602283",
@@ -3140,29 +3230,29 @@
     {
       "spu": "14308614637",
       "label": "桌椅-塑木",
-      "level": "good",
+      "level": "warn",
       "gmv": 0,
-      "spend": 0.5,
-      "visitors": 13,
-      "anomalies": 0
+      "spend": 1.73,
+      "visitors": 16,
+      "anomalies": 1
     },
     {
       "spu": "14316231470",
       "label": "阳台-波尔多",
       "level": "good",
       "gmv": 0,
-      "spend": 2.35,
-      "visitors": 25,
+      "spend": 1.7500000000000002,
+      "visitors": 22,
       "anomalies": 0
     },
     {
       "spu": "14316545958",
       "label": "阳台-收纳圆",
-      "level": "good",
-      "gmv": 768.7,
-      "spend": 2.8500000000000005,
-      "visitors": 56,
-      "anomalies": 5
+      "level": "warn",
+      "gmv": 0,
+      "spend": 1.7900000000000003,
+      "visitors": 57,
+      "anomalies": 1
     },
     {
       "spu": "14320672314",
@@ -3170,8 +3260,8 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 1,
-      "anomalies": 1
+      "visitors": 0,
+      "anomalies": 0
     },
     {
       "spu": "14364966088",
@@ -3187,8 +3277,8 @@
       "label": "桌椅-玻璃桌综合",
       "level": "warn",
       "gmv": 0,
-      "spend": 1.27,
-      "visitors": 9,
+      "spend": 1.17,
+      "visitors": 8,
       "anomalies": 1
     },
     {
@@ -3196,27 +3286,36 @@
       "label": "阳台-尤里卡",
       "level": "good",
       "gmv": 0,
-      "spend": 3.2699999999999996,
+      "spend": 2.4699999999999998,
       "visitors": 21,
       "anomalies": 0
+    },
+    {
+      "spu": "14395332411",
+      "label": "伞-定制斜边伞",
+      "level": "good",
+      "gmv": 0,
+      "spend": 0,
+      "visitors": 1,
+      "anomalies": 1
     },
     {
       "spu": "14468981876",
       "label": "阳台-花雨间",
       "level": "warn",
       "gmv": 0,
-      "spend": 139.74,
-      "visitors": 220,
+      "spend": 153.01,
+      "visitors": 217,
       "anomalies": 3
     },
     {
       "spu": "14469013239",
       "label": "阳台-流云",
-      "level": "good",
+      "level": "warn",
       "gmv": 0,
-      "spend": 4.609999999999999,
-      "visitors": 25,
-      "anomalies": 0
+      "spend": 6.32,
+      "visitors": 23,
+      "anomalies": 1
     },
     {
       "spu": "14469017851",
@@ -3241,8 +3340,8 @@
       "label": "遮阳棚-X6",
       "level": "good",
       "gmv": 0,
-      "spend": 0.6,
-      "visitors": 8,
+      "spend": 0.7,
+      "visitors": 9,
       "anomalies": 0
     },
     {
@@ -3259,8 +3358,8 @@
       "label": "遮阳棚-Q2",
       "level": "good",
       "gmv": 0,
-      "spend": 57.63999999999999,
-      "visitors": 112,
+      "spend": 55.959999999999994,
+      "visitors": 118,
       "anomalies": 0
     },
     {
@@ -3268,8 +3367,8 @@
       "label": "阳台-仲夏",
       "level": "good",
       "gmv": 0,
-      "spend": 1.69,
-      "visitors": 27,
+      "spend": 2.19,
+      "visitors": 37,
       "anomalies": 0
     },
     {
@@ -3277,8 +3376,8 @@
       "label": "秋千-杰贝尔",
       "level": "good",
       "gmv": 0,
-      "spend": 3.54,
-      "visitors": 17,
+      "spend": 2.58,
+      "visitors": 18,
       "anomalies": 0
     },
     {
@@ -3287,7 +3386,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 2,
+      "visitors": 3,
       "anomalies": 0
     },
     {
@@ -3295,7 +3394,7 @@
       "label": "阳台-沉香",
       "level": "good",
       "gmv": 0,
-      "spend": 286.83,
+      "spend": 294.4,
       "visitors": 380,
       "anomalies": 1
     },
@@ -3314,7 +3413,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0,
-      "visitors": 2,
+      "visitors": 1,
       "anomalies": 0
     },
     {
@@ -3323,7 +3422,7 @@
       "level": "good",
       "gmv": 0,
       "spend": 0.2,
-      "visitors": 2,
+      "visitors": 4,
       "anomalies": 0
     }
   ]
