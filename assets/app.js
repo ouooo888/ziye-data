@@ -2860,6 +2860,8 @@
     { level: 'na', label: '暂无数据', cls: 'na' }
   ];
 
+  var METRICS_SHOW_BUCKETS = METRICS_BUCKETS.slice(0, 3);  // 总览页只展示偏低 / 偏高 / 正常
+
   function metricsCtr(spu, range) {
     var MX = window.__MONITOR_EXTRAS__;
     if (!MX || !MX.rows) return null;
@@ -2935,20 +2937,19 @@
       miniKpi('覆盖单品', M.count(rows.length), range.start + ' ~ ' + range.end),
       miniKpi('异常项', M.count(lowN + highN), '偏低 + 偏高'),
       miniKpi('正常项', M.count(goodN), '已设标准且正常'),
-      miniKpi('待判定', M.count(pendingN + naN), '标准未设 / 数据缺失'),
       miniKpi('异常单品', M.count(Object.keys(alertSpu).length), '任一指标偏离')
     ].join('');
     $('metricsSummary').textContent = rows.length + ' 个 SPU · ' + groups.length + ' 项指标';
     $('metricsNotice').textContent = '跟随当前周期 ' + range.start + ' ~ ' + range.end +
-      '；按指标分组，再按偏低 / 偏高 / 正常 / 待设置 / 暂无数据归类。' +
-      '加购率按同店同类目历史基线，推广占比上限 10%；点货号进入该单品的监控卡片。';
+      '；按指标分组，只展示偏低 / 偏高 / 正常三类，标准未设或数据缺失的单品不进列表。' +
+      '加购率按同店同类目历史基线，点击率 ≥ 6%，推广占比上限 10%，询单成本 ≤ ¥50；点货号进入该单品的监控卡片。';
 
     var LIMIT = 15;
     $('metricsGroups').innerHTML = groups.map(function (g) {
       return '<section class="card metrics-group">' +
         '<div class="card-head"><h2>' + esc(g.rule.label) + '</h2>' +
         '<span class="muted">标准：' + esc(metricsGroupStandard(g.rule)) + '</span></div>' +
-        '<div class="metrics-buckets">' + METRICS_BUCKETS.map(function (b) {
+        '<div class="metrics-buckets">' + METRICS_SHOW_BUCKETS.map(function (b) {
           var list = g.buckets[b.level], shown = list.slice(0, LIMIT);
           return '<div class="metrics-bucket metrics-' + b.cls + '">' +
             '<div class="metrics-bucket-head"><b>' + esc(b.label) + '</b><span>' + list.length + ' 个</span></div>' +

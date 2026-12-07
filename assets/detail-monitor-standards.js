@@ -20,6 +20,6 @@
 window.DETAIL_MONITOR_STANDARDS = {
   add_rate: { min: null, max: null, baseline: 'category_history', baseline_days: 28 },
   ad_ratio: { min: null, max: 0.10 },
-  ctr: { min: null, max: null },
-  inq_cost: { min: null, max: null }
+  ctr: { min: 0.06, max: null },
+  inq_cost: { min: null, max: 50 }
 };
