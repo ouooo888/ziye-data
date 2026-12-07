@@ -2965,6 +2965,8 @@
   ];
 
   var METRICS_SHOW_BUCKETS = METRICS_BUCKETS.slice(0, 3);  // 只考虑偏低 / 偏高 / 正常
+  /* 加购率、点击率的偏低组按访客数排，其余偏低仍按指标值从低到高。 */
+  var METRICS_LOW_BY_VISITORS = { add_rate: 1, ctr: 1 };
   /* 用户 2026-12-07 要求：总览页不展示这两个单品；其他页面、源数据不变。 */
   var METRICS_EXCLUDED_SPU = { '14194723782': 1, '10026037910478': 1 };  // CJ、午休椅-配件
 
@@ -3027,14 +3029,35 @@
     var mgNet = rows.reduce(function (s, r) { return s + (mgMap[r.spu_id] || 0); }, 0);
     var mgTarget = mgGoal * rows.length;
     var mgDone = rows.filter(function (r) { return (mgMap[r.spu_id] || 0) >= mgGoal; }).length;
+    var mgRanked = rows.slice().sort(function (a, b) {
+      var na = mgMap[a.spu_id] || 0, nb = mgMap[b.spu_id] || 0;
+      if (nb !== na) return nb - na;
+      return (b.gmv || 0) - (a.gmv || 0);
+    });
+    var mgRankHtml = mgRanked.length ? mgRanked.map(function (r, i) {
+      var net = mgMap[r.spu_id] || 0;
+      var pct = mgGoal > 0 ? (net / mgGoal * 100).toFixed(1) + '%' : '—';
+      return '<div class="mg-rank-row">' +
+        '<span class="mg-rank-no">' + (i + 1) + '</span>' +
+        '<a class="spu-link" data-spu="' + esc(r.spu_id) + '" href="javascript:void(0)">' +
+        esc(r.label || r.spu_id) + '</a>' +
+        '<span class="metrics-cat">' + esc(r.cat || '未归类') + '</span>' +
+        '<span class="mg-rank-net">' + M.money(net) + '</span>' +
+        '<b class="mg-rank-pct">' + esc(pct) + '</b></div>';
+    }).join('') : '<div class="rank-empty">—</div>';
     $('metricsGoal').innerHTML = '<section class="card metrics-goal">' +
       '<div class="card-head"><h2>单品月度目标</h2><span class="muted">暂定 ' + M.money(mgGoal) +
       ' / 款 · ' + esc(mgRange.start) + ' ~ ' + esc(mgRange.end) + '</span></div>' +
       '<div class="mg-grid">' + monitorGoalItems(mgNet, mgTarget) +
       '<div class="mg-item"><span>覆盖单品</span><b>' + M.count(rows.length) + '</b></div>' +
       '<div class="mg-item"><span>达标单品</span><b>' + M.count(mgDone) + ' / ' + M.count(rows.length) + '</b></div>' +
-      '</div><div class="card-note">完成率 = 展示单品本月净销售额合计 ÷（单品目标 × 展示单品数）；' +
-      '分组内单品按本月完成率从高到低排序；切换类目或搜索会同步重算。单品目标在 <code>assets/detail-monitor-standards.js</code> 的 ' +
+      '</div>' +
+      '<div class="mg-rank"><div class="mg-rank-head"><b>单品完成率排行</b>' +
+      '<span>按本月完成率从高到低 · 共 ' + M.count(rows.length) + ' 个</span></div>' +
+      '<div class="mg-rank-list">' + mgRankHtml + '</div></div>' +
+      '<div class="card-note">完成率 = 展示单品本月净销售额合计 ÷（单品目标 × 展示单品数）；' +
+      '月度目标区单独按单品完成率排序，下方加购率等分组仍按各指标自身规则排序；切换类目或搜索会同步重算。' +
+      '单品目标在 <code>assets/detail-monitor-standards.js</code> 的 ' +
       '<code>SPU_MONTHLY_TARGET</code> 调整。</div></section>';
 
     var baselineCache = {};
@@ -3055,9 +3078,14 @@
       });
       Object.keys(buckets).forEach(function (k) {
         buckets[k].sort(function (a, b) {
-          var ra = mgGoal > 0 ? (mgMap[a.row.spu_id] || 0) / mgGoal : -Infinity;
-          var rb = mgGoal > 0 ? (mgMap[b.row.spu_id] || 0) / mgGoal : -Infinity;
-          if (rb !== ra) return rb - ra;
+          if (k === 'low') {
+            if (METRICS_LOW_BY_VISITORS[rule.key]) return (b.row.visitors || 0) - (a.row.visitors || 0);
+            return (a.value === null || a.value === undefined ? Infinity : a.value) -
+                   (b.value === null || b.value === undefined ? Infinity : b.value);
+          }
+          if (k === 'high') return (b.value === null || b.value === undefined ? -Infinity : b.value) -
+                                  (a.value === null || a.value === undefined ? -Infinity : a.value);
+          if (k === 'good') return (b.row.visitors || 0) - (a.row.visitors || 0);
           return (b.row.gmv || 0) - (a.row.gmv || 0);
         });
       });
@@ -3079,7 +3107,7 @@
     $('metricsSummary').textContent = rows.length + ' 个 SPU · ' + groups.length + ' 项指标';
     $('metricsNotice').textContent = '跟随当前周期 ' + range.start + ' ~ ' + range.end +
       '；按指标分组，只展示偏低 / 偏高 / 正常三类，标准未设或数据缺失的单品不进列表。' +
-      '各分组内单品统一按本月完成率从高到低排列；无上/下限标准的方向直接隐藏该桶。' +
+      '加购率/点击率偏低与正常按访客数从高到低；其余偏低按指标从小到大、偏高从大到小；无上/下限标准的方向直接隐藏该桶。' +
       '加购率按同店同类目历史基线，点击率 ≥ 6%，推广占比上限 10%，询单成本 ≤ ¥50；点货号进入该单品的监控卡片。';
 
     var LIMIT = 15;
@@ -4177,6 +4205,17 @@
       state.metricsCat = e.target.value; renderMetrics();
     });
     $('metricsGroups').addEventListener('click', function (e) {
+      var link = e.target.closest('.spu-link'); if (!link) return;
+      state.detailSpu = link.getAttribute('data-spu');
+      state.detailQuery = '';
+      $('detailSearch').value = '';
+      state.view = 'detail';
+      document.querySelectorAll('.nav-item').forEach(function (x) {
+        x.classList.toggle('active', x.dataset.view === 'detail');
+      });
+      render();
+    });
+    $('metricsGoal').addEventListener('click', function (e) {
       var link = e.target.closest('.spu-link'); if (!link) return;
       state.detailSpu = link.getAttribute('data-spu');
       state.detailQuery = '';
