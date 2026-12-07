@@ -8,6 +8,7 @@
     monthPick: null, mpYear: null,
     spuSort: { key: 'gmv', dir: 1 }, spuQuery: '', spuScope: 'all', spuLimit: 200,
     detailSpu: null, detailQuery: '',
+    metricsCat: '', metricsQuery: '',
     catSort: { key: 'gmv', dir: 1 }, catQuery: '', catScope: 'all', catPick: null,
     planPick: null, planPkQuery: '', planPkSort: { key: 'spend', dir: -1 }, planMarketQuery: '',
     adspuDate: null, adspuDim: 'plan', adspuQuery: '', adspuLimit: 50, adspuPick: null,
@@ -459,6 +460,7 @@
        「单品分析」留给按单/按货号下钻的深度分析（趋势、结构、对比、归因），尚未建。 */
     spu: { title: '商品明细', ready: true },
     detail: { title: '单品分析', ready: true },
+    metrics: { title: '单品指标分组', ready: true },
     adspu: { title: '每日推广' },
     category: { title: '类目分析', ready: true },
     compare: { title: '数据对比', ready: true },
@@ -1268,6 +1270,7 @@
     var isMonitor = state.view === 'monitor' && !!(DATA.targets && DATA.targets.status === 'enabled');
     var isSpu = state.view === 'spu' && !!DATA.spu_daily;
     var isDetail = state.view === 'detail' && !!DATA.spu_daily;
+    var isMetrics = state.view === 'metrics' && !!DATA.spu_daily;
     var isCategory = state.view === 'category' && !!DATA.spu_daily;
     var isAdspu = state.view === 'adspu' && !!(DATA.spu_scene_daily || DATA.spu_plan_daily);
     var isCompare = state.view === 'compare' && !!DATA.spu_daily;
@@ -1278,13 +1281,14 @@
     $('view-monitor').hidden = !isMonitor;
     $('view-spu').hidden = !isSpu;
     $('view-detail').hidden = !isDetail;
+    $('view-metrics').hidden = !isMetrics;
     $('view-category').hidden = !isCategory;
     $('view-adspu').hidden = !isAdspu;
     $('view-compare').hidden = !isCompare;
     $('view-diagnosis').hidden = !isDiagnosis;
     $('view-other').hidden = isBi || isPlan || isMaster || isMonitor || isSpu || isDetail ||
-      isCategory || isAdspu || isCompare || isDiagnosis;
-    $('periods').hidden = !(isBi || isSpu || isDetail || isCategory || isCompare || isAdspu || isDiagnosis);
+      isMetrics || isCategory || isAdspu || isCompare || isDiagnosis;
+    $('periods').hidden = !(isBi || isSpu || isDetail || isMetrics || isCategory || isCompare || isAdspu || isDiagnosis);
     // 「单日」日期框只在该档出现，值跟 state.singleDate 同步
     if ($('singleDate')) {
       var isSingle = state.mode === 'single_day';
@@ -1300,6 +1304,7 @@
     if (isDiagnosis) { renderDiagnosis(); return; }
     if (isSpu) { renderSpu(); return; }
     if (isDetail) { renderDetail(); return; }
+    if (isMetrics) { renderMetrics(); return; }
     if (isCategory) { renderCategory(); return; }
     $('emptyIcon').textContent = meta.icon || '—';
     $('emptyTitle').textContent = meta.badge || '待接入';
@@ -2843,6 +2848,124 @@
     }
   }
 
+  /* ==================== 单品指标分组总览（2026-12-07）====================
+     按指标分组：每个指标下再分偏低 / 偏高 / 正常 / 待设置 / 暂无数据。
+     与「单品分析」监控卡片共用 DETAIL_MONITOR_RULES、标准和判断函数；
+     点击率取 data/monitor-extras.js（SPU×日 点击/曝光），其余用 spuRowsInRange。 */
+  var METRICS_BUCKETS = [
+    { level: 'low', label: '偏低', cls: 'low' },
+    { level: 'high', label: '偏高', cls: 'high' },
+    { level: 'good', label: '正常', cls: 'good' },
+    { level: 'pending', label: '待设置 / 基线不足', cls: 'pending' },
+    { level: 'na', label: '暂无数据', cls: 'na' }
+  ];
+
+  function metricsCtr(spu, range) {
+    var MX = window.__MONITOR_EXTRAS__;
+    if (!MX || !MX.rows) return null;
+    var days = MX.rows[spu];
+    if (!days) return null;
+    var clicks = 0, imps = 0;
+    Object.keys(days).forEach(function (d) {
+      if (d < range.start || d > range.end) return;
+      var v = days[d];
+      clicks += v[0] || 0; imps += v[1] || 0;
+    });
+    return imps > 0 ? clicks / imps : null;
+  }
+
+  function metricsGroupStandard(rule) {
+    if (rule.baseline === 'category_history') {
+      var cfg = (window.DETAIL_MONITOR_STANDARDS || {}).add_rate || {};
+      return '同类目' + (Number(cfg.baseline_days) || 28) + '天基线（按类目动态）';
+    }
+    return monitorStandardText(rule, null);
+  }
+
+  function renderMetrics() {
+    var range = currentRange();
+    var base = spuRowsInRange(range);
+    var catSel = $('metricsCat');
+    if (catSel && catSel.getAttribute('data-built') !== '1') {
+      var cats = {};
+      base.forEach(function (r) { if (r.cat) cats[r.cat] = 1; });
+      catSel.innerHTML = '<option value="">全部类目</option>' +
+        Object.keys(cats).sort().map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('');
+      catSel.setAttribute('data-built', '1');
+    }
+    if (catSel) catSel.value = state.metricsCat || '';
+    var q = (state.metricsQuery || '').trim().toLowerCase();
+    var rows = base.filter(function (r) {
+      if (state.metricsCat && r.cat !== state.metricsCat) return false;
+      if (q && String(r.label || '').toLowerCase().indexOf(q) < 0 &&
+          String(r.spu_id || '').toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    rows.forEach(function (r) { r.ctr = metricsCtr(r.spu_id, range); });
+
+    var baselineCache = {};
+    function baselineFor(cat) {
+      var key = cat || '未归类';
+      if (!(key in baselineCache)) baselineCache[key] = categoryAddBaseline(key, range);
+      return baselineCache[key];
+    }
+
+    var groups = DETAIL_MONITOR_RULES.map(function (rule) {
+      var buckets = {};
+      METRICS_BUCKETS.forEach(function (b) { buckets[b.level] = []; });
+      rows.forEach(function (r) {
+        var value = rule.value(r);
+        var bl = rule.baseline ? baselineFor(r.cat) : null;
+        var judge = monitorJudge(rule, value, bl);
+        buckets[judge.level].push({ row: r, value: value, judge: judge });
+      });
+      Object.keys(buckets).forEach(function (k) {
+        buckets[k].sort(function (a, b) { return (b.row.gmv || 0) - (a.row.gmv || 0); });
+      });
+      return { rule: rule, buckets: buckets };
+    });
+
+    var lowN = 0, highN = 0, goodN = 0, pendingN = 0, naN = 0, alertSpu = {};
+    groups.forEach(function (g) {
+      lowN += g.buckets.low.length; highN += g.buckets.high.length;
+      goodN += g.buckets.good.length; pendingN += g.buckets.pending.length; naN += g.buckets.na.length;
+      g.buckets.low.concat(g.buckets.high).forEach(function (x) { alertSpu[x.row.spu_id] = 1; });
+    });
+    $('metricsKpis').innerHTML = [
+      miniKpi('覆盖单品', M.count(rows.length), range.start + ' ~ ' + range.end),
+      miniKpi('异常项', M.count(lowN + highN), '偏低 + 偏高'),
+      miniKpi('正常项', M.count(goodN), '已设标准且正常'),
+      miniKpi('待判定', M.count(pendingN + naN), '标准未设 / 数据缺失'),
+      miniKpi('异常单品', M.count(Object.keys(alertSpu).length), '任一指标偏离')
+    ].join('');
+    $('metricsSummary').textContent = rows.length + ' 个 SPU · ' + groups.length + ' 项指标';
+    $('metricsNotice').textContent = '跟随当前周期 ' + range.start + ' ~ ' + range.end +
+      '；按指标分组，再按偏低 / 偏高 / 正常 / 待设置 / 暂无数据归类。' +
+      '加购率按同店同类目历史基线，推广占比上限 10%；点货号进入该单品的监控卡片。';
+
+    var LIMIT = 15;
+    $('metricsGroups').innerHTML = groups.map(function (g) {
+      return '<section class="card metrics-group">' +
+        '<div class="card-head"><h2>' + esc(g.rule.label) + '</h2>' +
+        '<span class="muted">标准：' + esc(metricsGroupStandard(g.rule)) + '</span></div>' +
+        '<div class="metrics-buckets">' + METRICS_BUCKETS.map(function (b) {
+          var list = g.buckets[b.level], shown = list.slice(0, LIMIT);
+          return '<div class="metrics-bucket metrics-' + b.cls + '">' +
+            '<div class="metrics-bucket-head"><b>' + esc(b.label) + '</b><span>' + list.length + ' 个</span></div>' +
+            (shown.length ? '<div class="metrics-spu-list">' + shown.map(function (x) {
+              return '<div class="metrics-spu">' +
+                '<a class="spu-link" data-spu="' + esc(x.row.spu_id) + '" href="javascript:void(0)">' +
+                esc(x.row.label || x.row.spu_id) + '</a>' +
+                '<span class="metrics-cat">' + esc(x.row.cat || '未归类') + '</span>' +
+                '<span class="metrics-value">' + esc(monitorFmt(g.rule.kind, x.value)) + '</span>' +
+                '</div>';
+            }).join('') + '</div>' : '<div class="metrics-empty">—</div>') +
+            (list.length > LIMIT ? '<div class="card-note">按销售额显示前 ' + LIMIT + ' 个，共 ' + list.length + ' 个</div>' : '') +
+            '</div>';
+        }).join('') + '</div></section>';
+    }).join('');
+  }
+
   /* ==================== 单品自动诊断（2026-12-01）====================
      数据源 data/product-diagnosis/<SPU>.json / .js，由 build_product_diagnosis.js 在全量重建时生成。
      只含结构化结论 + 规则文案，页面按需加载单个 SPU（约 4KB），不进主 dataset.js。
@@ -3900,6 +4023,27 @@
     }
     $('detailPrev').addEventListener('click', function () { stepDetail(-1); });
     $('detailNext').addEventListener('click', function () { stepDetail(1); });
+    /* 单品指标分组：搜索 / 类目筛选 / 点货号跳单品分析 */
+    var metricsTimer = null;
+    $('metricsQuery').addEventListener('input', function (e) {
+      var v = e.target.value;
+      clearTimeout(metricsTimer);
+      metricsTimer = setTimeout(function () { state.metricsQuery = v; renderMetrics(); }, 220);
+    });
+    $('metricsCat').addEventListener('change', function (e) {
+      state.metricsCat = e.target.value; renderMetrics();
+    });
+    $('metricsGroups').addEventListener('click', function (e) {
+      var link = e.target.closest('.spu-link'); if (!link) return;
+      state.detailSpu = link.getAttribute('data-spu');
+      state.detailQuery = '';
+      $('detailSearch').value = '';
+      state.view = 'detail';
+      document.querySelectorAll('.nav-item').forEach(function (x) {
+        x.classList.toggle('active', x.dataset.view === 'detail');
+      });
+      render();
+    });
     /* 类目分析：搜索 / 范围 / 列头排序 / 点类目下钻 / 上下切换 / 构成单品跳单品分析 */
     var catTimer = null;
     $('catSearch').addEventListener('input', function (e) {

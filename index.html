@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>紫叶专卖店 · 数据看板工作台</title>
-<link rel="stylesheet" href="assets/styles.css?v=20261205monitor11">
+<link rel="stylesheet" href="assets/styles.css?v=202612071517">
 </head>
 <body>
 <div id="gate" class="gate">
@@ -48,6 +48,7 @@
         <a class="nav-item active" data-view="bi">BI看板</a>
         <a class="nav-item" data-view="spu">商品明细</a>
         <a class="nav-item" data-view="detail">单品分析</a>
+        <a class="nav-item" data-view="metrics">单品指标分组</a>
         <a class="nav-item" data-view="adspu">每日推广</a>
         <a class="nav-item" data-view="plan">计划分析</a>
         <a class="nav-item" data-view="compare">数据对比</a>
@@ -427,6 +428,21 @@
         </section>
       </section>
 
+      <section id="view-metrics" hidden>
+        <div class="notice">
+          <strong>分组口径</strong>：<span id="metricsNotice">—</span>
+        </div>
+        <div class="spu-toolbar">
+          <input class="select" id="metricsQuery" type="search" placeholder="搜索货号 / SPU 编码" autocomplete="off">
+          <select class="select" id="metricsCat" title="按类目筛选"><option value="">全部类目</option></select>
+          <span class="chip ghost" id="metricsSummary">—</span>
+          <span class="spu-toolbar-spacer"></span>
+          <span class="muted">点货号可进入单品分析</span>
+        </div>
+        <div class="kpis" id="metricsKpis"></div>
+        <div id="metricsGroups"></div>
+      </section>
+
       <section id="view-spu" hidden>
         <div class="notice">
           <strong>明细口径</strong>：<span id="spuNoticeText">—</span>
@@ -622,10 +638,11 @@
 
 <div id="toast" class="toast"></div>
 
-<script src="data/dataset.js?v=20261205monitor11"></script>
-<script src="engine/metrics.js?v=20261205monitor11"></script>
-<script src="assets/detail-monitor-standards.js?v=20261205monitor11"></script>
-<script src="assets/app.js?v=20261205monitor11"></script>
-<script src="assets/gate.js?v=20261205monitor11"></script>
+<script src="data/dataset.js?v=202612071517"></script>
+<script src="data/monitor-extras.js?v=202612071517"></script>
+<script src="engine/metrics.js?v=202612071517"></script>
+<script src="assets/detail-monitor-standards.js?v=202612071517"></script>
+<script src="assets/app.js?v=202612071517"></script>
+<script src="assets/gate.js?v=202612071517"></script>
 </body>
 </html>

@@ -452,6 +452,30 @@ h1 { font-size: 20px; margin: 0 0 4px; }
 .monitor-advice li { margin: 1px 0; }
 .monitor-foot-alert { color: #a52a20; font-weight: 600; }
 
+/* 单品指标分组总览（2026-12-07）：按指标 → 状态桶 */
+.metrics-buckets { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+.metrics-bucket { flex: 1 1 180px; min-width: 180px; border: 1px solid var(--line);
+  border-top: 3px solid #cbd5e1; border-radius: 6px; background: #fff; padding: 8px 10px; }
+.metrics-bucket.low { border-top-color: #4f8edb; }
+.metrics-bucket.high { border-top-color: var(--up); }
+.metrics-bucket.good { border-top-color: #137a4a; }
+.metrics-bucket.pending { border-top-color: #94a3b8; }
+.metrics-bucket.na { border-top-color: #cbd5e1; }
+.metrics-bucket-head { display: flex; justify-content: space-between; align-items: center;
+  gap: 8px; padding-bottom: 6px; margin-bottom: 3px; border-bottom: 1px solid var(--line);
+  font-size: 12px; }
+.metrics-bucket-head b { color: var(--text); font-weight: 600; }
+.metrics-bucket-head span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.metrics-spu { display: flex; gap: 6px; align-items: center; padding: 4px 0;
+  border-bottom: 1px dashed var(--line); font-size: 11.5px; }
+.metrics-spu:last-child { border-bottom: 0; }
+.metrics-spu .spu-link { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; }
+.metrics-cat { flex: none; max-width: 68px; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; font-size: 10px; color: var(--muted); }
+.metrics-value { flex: none; font-variant-numeric: tabular-nums; font-weight: 600; }
+.metrics-empty { padding: 12px 0; text-align: center; color: var(--muted); }
+
 /* 单品自动诊断卡（2026-12-01）：结构化结论 + 规则文案，不进主 dataset.js */
 .pdiag-stats { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 10px;
   font-size: 12px; color: var(--muted); }
