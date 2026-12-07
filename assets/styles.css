@@ -452,6 +452,19 @@ h1 { font-size: 20px; margin: 0 0 4px; }
 .monitor-advice li { margin: 1px 0; }
 .monitor-foot-alert { color: #a52a20; font-weight: 600; }
 
+/* 单品月度目标：单品监控卡顶部 / 指标分组页顶部 */
+.monitor-goal { margin: -2px 0 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.mg-label { margin-bottom: 6px; color: var(--muted); font-size: 11px; }
+.mg-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.mg-item { flex: 1 1 140px; min-width: 140px; padding: 8px 10px;
+  border: 1px solid var(--line); border-radius: 6px; background: #f8fafc; }
+.mg-item span { display: block; margin-bottom: 3px; color: var(--muted); font-size: 11px; }
+.mg-item b { font-size: 16px; font-variant-numeric: tabular-nums; }
+.mg-rate .mg-bar { height: 5px; margin-top: 6px; border-radius: 3px;
+  background: #e2e8f0; overflow: hidden; }
+.mg-rate .mg-bar i { display: block; height: 100%; border-radius: 3px; background: var(--accent, #2f6fed); }
+.metrics-goal { margin-bottom: 12px; }
+
 /* 单品指标分组总览（2026-12-07）：按指标 → 状态桶 */
 .metrics-buckets { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
 .metrics-bucket { flex: 1 1 180px; min-width: 180px; border: 1px solid var(--line);

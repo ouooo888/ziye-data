@@ -2816,6 +2816,27 @@
     return '<ul>' + (list || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
   }
 
+  /* 单品月度目标：按当前数据月（数据末日所在月）计算，目标暂定每款 1 万。 */
+  function monthlyGoalRange() {
+    var end = lastDate();
+    return { start: end.slice(0, 7) + '-01', end: end };
+  }
+
+  function monthlyGoalAmount() {
+    var v = Number(window.SPU_MONTHLY_TARGET);
+    return isFinite(v) && v > 0 ? v : 10000;
+  }
+
+  function monitorGoalItems(net, target) {
+    var rate = target > 0 ? net / target : null;
+    var pct = rate === null || !isFinite(rate) ? '—' : (rate * 100).toFixed(1) + '%';
+    var width = rate === null || !isFinite(rate) ? 0 : Math.max(0, Math.min(100, rate * 100));
+    return '<div class="mg-item"><span>月度目标</span><b>' + M.money(target) + '</b></div>' +
+      '<div class="mg-item"><span>本月完成</span><b>' + M.money(net) + '</b></div>' +
+      '<div class="mg-item mg-rate"><span>月度完成率</span><b>' + esc(pct) + '</b>' +
+      '<div class="mg-bar"><i style="width:' + width.toFixed(1) + '%"></i></div></div>';
+  }
+
   var monitorCtrToken = 0;
 
   /** 点击率只在 SKU 明细里有：Σ搜索点击次数 ÷ Σ搜索曝光次数，先汇总再相除。 */
@@ -2865,8 +2886,13 @@
     if (!note || !table || !foot) return;
     if (!keep || !tot) {
       monitorCtrToken++;
+      if ($('detailMonitorGoal')) $('detailMonitorGoal').innerHTML = '—';
       note.textContent = '—'; table.innerHTML = ''; foot.textContent = ''; return;
     }
+    var mgRange = monthlyGoalRange();
+    var mgTot = sumSpuDays(spuDaySeries(keep, mgRange));
+    $('detailMonitorGoal').innerHTML = '<div class="mg-label">' + esc(mgRange.start) + ' ~ ' + esc(mgRange.end) +
+      ' · 单品月度目标</div><div class="mg-grid">' + monitorGoalItems(mgTot.net, monthlyGoalAmount()) + '</div>';
     var baseline = categoryAddBaseline(cat, range);
     var ctrData = ctrInfo || (skuCache[keep] ? skuCtrInRange(skuCache[keep], range) : null);
     var renderToken = ++monitorCtrToken;
@@ -2995,6 +3021,23 @@
       return true;
     });
     rows.forEach(function (r) { r.ctr = metricsCtr(r.spu_id, range); });
+
+    var mgRange = monthlyGoalRange();
+    var mgMap = {};
+    spuRowsInRange(mgRange).forEach(function (r) { mgMap[r.spu_id] = r.net || 0; });
+    var mgGoal = monthlyGoalAmount();
+    var mgNet = rows.reduce(function (s, r) { return s + (mgMap[r.spu_id] || 0); }, 0);
+    var mgTarget = mgGoal * rows.length;
+    var mgDone = rows.filter(function (r) { return (mgMap[r.spu_id] || 0) >= mgGoal; }).length;
+    $('metricsGoal').innerHTML = '<section class="card metrics-goal">' +
+      '<div class="card-head"><h2>单品月度目标</h2><span class="muted">暂定 ' + M.money(mgGoal) +
+      ' / 款 · ' + esc(mgRange.start) + ' ~ ' + esc(mgRange.end) + '</span></div>' +
+      '<div class="mg-grid">' + monitorGoalItems(mgNet, mgTarget) +
+      '<div class="mg-item"><span>覆盖单品</span><b>' + M.count(rows.length) + '</b></div>' +
+      '<div class="mg-item"><span>达标单品</span><b>' + M.count(mgDone) + ' / ' + M.count(rows.length) + '</b></div>' +
+      '</div><div class="card-note">完成率 = 展示单品本月净销售额合计 ÷（单品目标 × 展示单品数）；' +
+      '切换类目或搜索会同步重算。单品目标在 <code>assets/detail-monitor-standards.js</code> 的 ' +
+      '<code>SPU_MONTHLY_TARGET</code> 调整。</div></section>';
 
     var baselineCache = {};
     function baselineFor(cat) {

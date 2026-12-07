@@ -23,3 +23,7 @@ window.DETAIL_MONITOR_STANDARDS = {
   ctr: { min: 0.06, max: null },
   inq_cost: { min: null, max: 50 }
 };
+
+/* 单品月度目标（暂定每款 1 万）：完成率 = 当前数据月净销售额 ÷ 目标。
+   2026-12-07 用户指定先按 10000 试跑，后续只改这一处。 */
+window.SPU_MONTHLY_TARGET = 10000;
