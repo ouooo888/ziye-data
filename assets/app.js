@@ -2827,6 +2827,15 @@
     return isFinite(v) && v > 0 ? v : 10000;
   }
 
+  /* 当月时间进度 = 数据末日在本月的天数 ÷ 当月总天数。 */
+  function monthlyGoalProgress(end) {
+    var p = String(end || '').split('-');
+    var y = Number(p[0]), m = Number(p[1]), d = Number(p[2]);
+    if (!y || !m || !d) return null;
+    var days = new Date(y, m, 0).getDate();
+    return days > 0 ? d / days : null;
+  }
+
   function monitorGoalItems(net, target) {
     var rate = target > 0 ? net / target : null;
     var pct = rate === null || !isFinite(rate) ? '—' : (rate * 100).toFixed(1) + '%';
@@ -3034,6 +3043,8 @@
     var mgMap = {};
     spuRowsInRange(mgRange).forEach(function (r) { mgMap[r.spu_id] = r.net || 0; });
     var mgGoal = monthlyGoalAmount();
+    var mgProgress = monthlyGoalProgress(mgRange.end);
+    var mgProgressTxt = mgProgress === null ? '—' : (mgProgress * 100).toFixed(1) + '%';
     var mgNet = rows.reduce(function (s, r) { return s + (mgMap[r.spu_id] || 0); }, 0);
     var mgTarget = mgGoal * rows.length;
     var mgDone = rows.filter(function (r) { return (mgMap[r.spu_id] || 0) >= mgGoal; }).length;
@@ -3112,7 +3123,7 @@
         '<td><a class="spu-link" data-spu="' + esc(r.spu_id) + '" href="javascript:void(0)">' +
         esc(r.label || r.spu_id) + '</a></td>' +
         '<td class="ta-r">' + M.money(net) + '</td>' +
-        '<td class="ta-r' + (rate !== null && rate >= 1 ? ' mg-rate-hit' : '') + '">' + esc(pct) + '</td>' +
+        '<td class="ta-r' + (rate !== null && isFinite(rate) && (mgProgress === null || rate >= mgProgress) ? ' mg-rate-hit' : '') + '">' + esc(pct) + '</td>' +
         '<td class="ta-c">' + metricsStatusCell(st.add_rate) + '</td>' +
         '<td class="ta-c">' + metricsStatusCell(st.ctr) + '</td>' +
         '<td class="ta-c">' + metricsStatusCell(st.ad_ratio) + '</td>' +
@@ -3130,7 +3141,8 @@
       '<th class="ta-c">加购率</th><th class="ta-c">点击率</th><th class="ta-c">推广占比</th><th class="ta-c">询单成本</th></tr></thead>' +
       '<tbody>' + mgTableHtml + '</tbody></table></div>' +
       '<div class="card-note">销售额为本月净销售额；完成率 = 销售额 ÷ ' + M.money(mgGoal) +
-      '；状态按各指标标准判定（绿=正常，蓝=偏低，红=偏高，灰=待设置/暂无）。表格按完成率从高到低排序，切换类目或搜索同步重算。' +
+      '；完成率 ≥ 当月时间进度 ' + esc(mgProgressTxt) + ' 标绿；状态按各指标标准判定（绿=正常，蓝=偏低，红=偏高，灰=待设置/暂无）。' +
+      '表格按完成率从高到低排序，切换类目或搜索同步重算。' +
       '单品目标在 <code>assets/detail-monitor-standards.js</code> 的 <code>SPU_MONTHLY_TARGET</code> 调整。</div></section>';
 
     $('metricsGroups').innerHTML = groups.map(function (g) {
