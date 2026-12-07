@@ -3000,6 +3000,14 @@
     return monitorStandardText(rule, null);
   }
 
+  var METRICS_STATUS_LABEL = { good: '正常', low: '偏低', high: '偏高', pending: '待设置', na: '暂无' };
+
+  function metricsStatusCell(judge) {
+    if (!judge) return '<span class="mg-status na">—</span>';
+    var level = judge.level || 'na';
+    return '<span class="mg-status ' + level + '">' + esc(METRICS_STATUS_LABEL[level] || judge.text) + '</span>';
+  }
+
   function renderMetrics() {
     var range = currentRange();
     var base = spuRowsInRange(range);
@@ -3034,31 +3042,6 @@
       if (nb !== na) return nb - na;
       return (b.gmv || 0) - (a.gmv || 0);
     });
-    var mgRankHtml = mgRanked.length ? mgRanked.map(function (r, i) {
-      var net = mgMap[r.spu_id] || 0;
-      var pct = mgGoal > 0 ? (net / mgGoal * 100).toFixed(1) + '%' : '—';
-      return '<div class="mg-rank-row">' +
-        '<span class="mg-rank-no">' + (i + 1) + '</span>' +
-        '<a class="spu-link" data-spu="' + esc(r.spu_id) + '" href="javascript:void(0)">' +
-        esc(r.label || r.spu_id) + '</a>' +
-        '<span class="metrics-cat">' + esc(r.cat || '未归类') + '</span>' +
-        '<span class="mg-rank-net">' + M.money(net) + '</span>' +
-        '<b class="mg-rank-pct">' + esc(pct) + '</b></div>';
-    }).join('') : '<div class="rank-empty">—</div>';
-    $('metricsGoal').innerHTML = '<section class="card metrics-goal">' +
-      '<div class="card-head"><h2>单品月度目标</h2><span class="muted">暂定 ' + M.money(mgGoal) +
-      ' / 款 · ' + esc(mgRange.start) + ' ~ ' + esc(mgRange.end) + '</span></div>' +
-      '<div class="mg-grid">' + monitorGoalItems(mgNet, mgTarget) +
-      '<div class="mg-item"><span>覆盖单品</span><b>' + M.count(rows.length) + '</b></div>' +
-      '<div class="mg-item"><span>达标单品</span><b>' + M.count(mgDone) + ' / ' + M.count(rows.length) + '</b></div>' +
-      '</div>' +
-      '<div class="mg-rank"><div class="mg-rank-head"><b>单品完成率排行</b>' +
-      '<span>按本月完成率从高到低 · 共 ' + M.count(rows.length) + ' 个</span></div>' +
-      '<div class="mg-rank-list">' + mgRankHtml + '</div></div>' +
-      '<div class="card-note">完成率 = 展示单品本月净销售额合计 ÷（单品目标 × 展示单品数）；' +
-      '月度目标区单独按单品完成率排序，下方加购率等分组仍按各指标自身规则排序；切换类目或搜索会同步重算。' +
-      '单品目标在 <code>assets/detail-monitor-standards.js</code> 的 ' +
-      '<code>SPU_MONTHLY_TARGET</code> 调整。</div></section>';
 
     var baselineCache = {};
     function baselineFor(cat) {
@@ -3092,6 +3075,16 @@
       return { rule: rule, buckets: buckets, visible: metricsBucketVisibility(rule) };
     });
 
+    var mgStatus = {};
+    groups.forEach(function (g) {
+      Object.keys(g.buckets).forEach(function (level) {
+        g.buckets[level].forEach(function (x) {
+          if (!mgStatus[x.row.spu_id]) mgStatus[x.row.spu_id] = {};
+          mgStatus[x.row.spu_id][g.rule.key] = x.judge;
+        });
+      });
+    });
+
     var lowN = 0, highN = 0, goodN = 0, pendingN = 0, naN = 0, alertSpu = {};
     groups.forEach(function (g) {
       lowN += g.buckets.low.length; highN += g.buckets.high.length;
@@ -3109,6 +3102,36 @@
       '；按指标分组，只展示偏低 / 偏高 / 正常三类，标准未设或数据缺失的单品不进列表。' +
       '加购率/点击率偏低与正常按访客数从高到低；其余偏低按指标从小到大、偏高从大到小；无上/下限标准的方向直接隐藏该桶。' +
       '加购率按同店同类目历史基线，点击率 ≥ 6%，推广占比上限 10%，询单成本 ≤ ¥50；点货号进入该单品的监控卡片。';
+
+    var mgTableHtml = mgRanked.length ? mgRanked.map(function (r) {
+      var net = mgMap[r.spu_id] || 0;
+      var rate = mgGoal > 0 ? net / mgGoal : null;
+      var pct = rate === null || !isFinite(rate) ? '—' : (rate * 100).toFixed(1) + '%';
+      var st = mgStatus[r.spu_id] || {};
+      return '<tr>' +
+        '<td><a class="spu-link" data-spu="' + esc(r.spu_id) + '" href="javascript:void(0)">' +
+        esc(r.label || r.spu_id) + '</a></td>' +
+        '<td class="ta-r">' + M.money(net) + '</td>' +
+        '<td class="ta-r' + (rate !== null && rate >= 1 ? ' mg-rate-hit' : '') + '">' + esc(pct) + '</td>' +
+        '<td class="ta-c">' + metricsStatusCell(st.add_rate) + '</td>' +
+        '<td class="ta-c">' + metricsStatusCell(st.ctr) + '</td>' +
+        '<td class="ta-c">' + metricsStatusCell(st.ad_ratio) + '</td>' +
+        '<td class="ta-c">' + metricsStatusCell(st.inq_cost) + '</td></tr>';
+    }).join('') : '<tr><td colspan="7" class="ta-c">—</td></tr>';
+    $('metricsGoal').innerHTML = '<section class="card metrics-goal">' +
+      '<div class="card-head"><h2>单品月度目标</h2><span class="muted">暂定 ' + M.money(mgGoal) +
+      ' / 款 · ' + esc(mgRange.start) + ' ~ ' + esc(mgRange.end) + '</span></div>' +
+      '<div class="mg-grid">' + monitorGoalItems(mgNet, mgTarget) +
+      '<div class="mg-item"><span>覆盖单品</span><b>' + M.count(rows.length) + '</b></div>' +
+      '<div class="mg-item"><span>达标单品</span><b>' + M.count(mgDone) + ' / ' + M.count(rows.length) + '</b></div>' +
+      '</div>' +
+      '<div class="tbl-wrap mg-table-wrap"><table class="data-table mg-table">' +
+      '<thead><tr><th>单品</th><th class="ta-r">销售额</th><th class="ta-r">完成率</th>' +
+      '<th class="ta-c">加购率</th><th class="ta-c">点击率</th><th class="ta-c">推广占比</th><th class="ta-c">询单成本</th></tr></thead>' +
+      '<tbody>' + mgTableHtml + '</tbody></table></div>' +
+      '<div class="card-note">销售额为本月净销售额；完成率 = 销售额 ÷ ' + M.money(mgGoal) +
+      '；状态按各指标标准判定（绿=正常，蓝=偏低，红=偏高，灰=待设置/暂无）。表格按完成率从高到低排序，切换类目或搜索同步重算。' +
+      '单品目标在 <code>assets/detail-monitor-standards.js</code> 的 <code>SPU_MONTHLY_TARGET</code> 调整。</div></section>';
 
     $('metricsGroups').innerHTML = groups.map(function (g) {
       return '<section class="card metrics-group">' +
