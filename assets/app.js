@@ -3110,7 +3110,6 @@
       '加购率/点击率偏低与正常按访客数从高到低；其余偏低按指标从小到大、偏高从大到小；无上/下限标准的方向直接隐藏该桶。' +
       '加购率按同店同类目历史基线，点击率 ≥ 6%，推广占比上限 10%，询单成本 ≤ ¥50；点货号进入该单品的监控卡片。';
 
-    var LIMIT = 15;
     $('metricsGroups').innerHTML = groups.map(function (g) {
       return '<section class="card metrics-group">' +
         '<div class="card-head"><h2>' + esc(g.rule.label) + '</h2>' +
@@ -3118,10 +3117,10 @@
         '<div class="metrics-buckets">' + METRICS_SHOW_BUCKETS.filter(function (b) {
           return (b.level !== 'low' || g.visible.low) && (b.level !== 'high' || g.visible.high);
         }).map(function (b) {
-          var list = g.buckets[b.level], shown = list.slice(0, LIMIT);
+          var list = g.buckets[b.level];
           return '<div class="metrics-bucket metrics-' + b.cls + '">' +
             '<div class="metrics-bucket-head"><b>' + esc(b.label) + '</b><span>' + list.length + ' 个</span></div>' +
-            (shown.length ? '<div class="metrics-spu-list">' + shown.map(function (x) {
+            (list.length ? '<div class="metrics-spu-list">' + list.map(function (x) {
               var mrate = mgGoal > 0 ? (mgMap[x.row.spu_id] || 0) / mgGoal : null;
               var mrateTxt = mrate === null ? '—' : (mrate * 100).toFixed(1) + '%';
               return '<div class="metrics-spu" title="本月完成率 ' + esc(mrateTxt) + '">' +
@@ -3131,7 +3130,6 @@
                 '<span class="metrics-value">' + esc(monitorFmt(g.rule.kind, x.value)) + '</span>' +
                 '</div>';
             }).join('') + '</div>' : '<div class="metrics-empty">—</div>') +
-            (list.length > LIMIT ? '<div class="card-note">按销售额显示前 ' + LIMIT + ' 个，共 ' + list.length + ' 个</div>' : '') +
             '</div>';
         }).join('') + '</div></section>';
     }).join('');
