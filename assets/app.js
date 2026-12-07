@@ -2861,6 +2861,8 @@
   ];
 
   var METRICS_SHOW_BUCKETS = METRICS_BUCKETS.slice(0, 3);  // 只考虑偏低 / 偏高 / 正常
+  /* 用户 2026-12-07 要求：总览页不展示这两个单品；其他页面、源数据不变。 */
+  var METRICS_EXCLUDED_SPU = { '14194723782': 1, '10026037910478': 1 };  // CJ、午休椅-配件
 
   function metricsBucketVisibility(rule) {
     var cfg = (window.DETAIL_MONITOR_STANDARDS || {})[rule.key] || {};
@@ -2906,6 +2908,7 @@
     if (catSel) catSel.value = state.metricsCat || '';
     var q = (state.metricsQuery || '').trim().toLowerCase();
     var rows = base.filter(function (r) {
+      if (METRICS_EXCLUDED_SPU[r.spu_id]) return false;
       if (state.metricsCat && r.cat !== state.metricsCat) return false;
       if (q && String(r.label || '').toLowerCase().indexOf(q) < 0 &&
           String(r.spu_id || '').toLowerCase().indexOf(q) < 0) return false;
