@@ -2860,7 +2860,15 @@
     { level: 'na', label: '暂无数据', cls: 'na' }
   ];
 
-  var METRICS_SHOW_BUCKETS = METRICS_BUCKETS.slice(0, 3);  // 总览页只展示偏低 / 偏高 / 正常
+  var METRICS_SHOW_BUCKETS = METRICS_BUCKETS.slice(0, 3);  // 只考虑偏低 / 偏高 / 正常
+
+  function metricsBucketVisibility(rule) {
+    var cfg = (window.DETAIL_MONITOR_STANDARDS || {})[rule.key] || {};
+    return {
+      low: rule.baseline === 'category_history' || !(cfg.min === null || cfg.min === undefined),
+      high: !(cfg.max === null || cfg.max === undefined)
+    };
+  }
 
   function metricsCtr(spu, range) {
     var MX = window.__MONITOR_EXTRAS__;
@@ -2922,9 +2930,16 @@
         buckets[judge.level].push({ row: r, value: value, judge: judge });
       });
       Object.keys(buckets).forEach(function (k) {
-        buckets[k].sort(function (a, b) { return (b.row.gmv || 0) - (a.row.gmv || 0); });
+        buckets[k].sort(function (a, b) {
+          if (k === 'low') return (a.value === null || a.value === undefined ? Infinity : a.value) -
+                                 (b.value === null || b.value === undefined ? Infinity : b.value);
+          if (k === 'high') return (b.value === null || b.value === undefined ? -Infinity : b.value) -
+                                  (a.value === null || a.value === undefined ? -Infinity : a.value);
+          if (k === 'good') return (b.row.visitors || 0) - (a.row.visitors || 0);
+          return (b.row.gmv || 0) - (a.row.gmv || 0);
+        });
       });
-      return { rule: rule, buckets: buckets };
+      return { rule: rule, buckets: buckets, visible: metricsBucketVisibility(rule) };
     });
 
     var lowN = 0, highN = 0, goodN = 0, pendingN = 0, naN = 0, alertSpu = {};
@@ -2942,6 +2957,7 @@
     $('metricsSummary').textContent = rows.length + ' 个 SPU · ' + groups.length + ' 项指标';
     $('metricsNotice').textContent = '跟随当前周期 ' + range.start + ' ~ ' + range.end +
       '；按指标分组，只展示偏低 / 偏高 / 正常三类，标准未设或数据缺失的单品不进列表。' +
+      '偏低按指标从小到大、偏高从大到小、正常按访客数从高到低排列；无上/下限标准的方向直接隐藏该桶。' +
       '加购率按同店同类目历史基线，点击率 ≥ 6%，推广占比上限 10%，询单成本 ≤ ¥50；点货号进入该单品的监控卡片。';
 
     var LIMIT = 15;
@@ -2949,7 +2965,9 @@
       return '<section class="card metrics-group">' +
         '<div class="card-head"><h2>' + esc(g.rule.label) + '</h2>' +
         '<span class="muted">标准：' + esc(metricsGroupStandard(g.rule)) + '</span></div>' +
-        '<div class="metrics-buckets">' + METRICS_SHOW_BUCKETS.map(function (b) {
+        '<div class="metrics-buckets">' + METRICS_SHOW_BUCKETS.filter(function (b) {
+          return (b.level !== 'low' || g.visible.low) && (b.level !== 'high' || g.visible.high);
+        }).map(function (b) {
           var list = g.buckets[b.level], shown = list.slice(0, LIMIT);
           return '<div class="metrics-bucket metrics-' + b.cls + '">' +
             '<div class="metrics-bucket-head"><b>' + esc(b.label) + '</b><span>' + list.length + ' 个</span></div>' +
