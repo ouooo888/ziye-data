@@ -17,14 +17,14 @@
     "days": 7,
     "baseline_window": 28,
     "z_threshold": 3,
-    "data_end": "2026-12-06",
+    "data_end": "2026-12-07",
     "cur_range": [
-      "2026-11-30",
-      "2026-12-06"
+      "2026-12-01",
+      "2026-12-07"
     ],
     "prev_range": [
-      "2026-11-23",
-      "2026-11-29"
+      "2026-11-01",
+      "2026-11-07"
     ],
     "note": "诊断固定看数据末日往前 7 天；对比按单品页 KPI 同口径（同月取上月同日期，跨月取紧邻等长区间）。gmv 含线下；net_sales=gmv−refund；访客/客户/加购/花费取 spu_daily；SKU 明细只用于规格归因，对不上时不做归因。"
   },
@@ -33,7 +33,7 @@
     "net_sales": 0,
     "refund": 0,
     "ad_spend": 0,
-    "visitors": 18,
+    "visitors": 14,
     "add_cart": 0,
     "orders": 0,
     "roi": null,
@@ -42,97 +42,88 @@
     "cvr": 0
   },
   "previous": {
-    "gmv": 0,
-    "net_sales": 0,
+    "gmv": 825.9,
+    "net_sales": 825.9,
     "refund": 0,
-    "ad_spend": 0.2,
-    "visitors": 33,
-    "add_cart": 0,
-    "orders": 0,
-    "roi": 0,
-    "cart_rate": 0,
-    "refund_rate": null,
-    "cvr": 0
+    "ad_spend": 0.1,
+    "visitors": 37,
+    "add_cart": 1,
+    "orders": 1,
+    "roi": 8259,
+    "cart_rate": 0.02702702702702703,
+    "refund_rate": 0,
+    "cvr": 0.02702702702702703
   },
   "delta_pct": {
-    "gmv": null,
-    "net_sales": null,
+    "gmv": -1,
+    "net_sales": -1,
     "refund": null,
     "ad_spend": -1,
-    "visitors": -0.45454545454545453,
-    "add_cart": null,
-    "orders": null,
-    "roi": null,
-    "cart_rate": null,
+    "visitors": -0.6216216216216216,
+    "add_cart": -1,
+    "orders": -1,
+    "roi": -1,
+    "cart_rate": -1,
     "refund_rate": null,
-    "cvr": null
+    "cvr": -1
   },
   "anomalies": [],
   "attribution": {
-    "total": 0,
+    "total": -825.9,
     "rows": [
       {
         "key": "伊芙吊篮【不含吊杆送坐垫靠垫】",
         "cur": 0,
-        "prev": 0,
-        "delta": 0,
-        "share": null,
-        "pct": null,
-        "weight": null
+        "prev": 825.9,
+        "delta": -825.9,
+        "share": 1,
+        "pct": -1,
+        "weight": 1
       },
       {
         "key": "吊椅+茶几+摇椅【送坐垫靠枕】",
         "cur": 0,
         "prev": 0,
         "delta": 0,
-        "share": null,
+        "share": 0,
         "pct": null,
-        "weight": null
+        "weight": 0
       },
       {
         "key": "维尔双人吊椅杏色【含坐垫】",
         "cur": 0,
         "prev": 0,
         "delta": 0,
-        "share": null,
+        "share": 0,
         "pct": null,
-        "weight": null
+        "weight": 0
       },
       {
         "key": "伊芙吊椅【承重力强送坐垫靠垫】",
         "cur": 0,
         "prev": 0,
         "delta": 0,
-        "share": null,
+        "share": 0,
         "pct": null,
-        "weight": null
-      },
-      {
-        "key": "伊芙吊椅+茶几【送坐垫靠枕】",
-        "cur": 0,
-        "prev": 0,
-        "delta": 0,
-        "share": null,
-        "pct": null,
-        "weight": null
+        "weight": 0
       },
       {
         "key": "维尔单人吊椅杏色【含坐垫】",
         "cur": 0,
         "prev": 0,
         "delta": 0,
-        "share": null,
+        "share": 0,
         "pct": null,
-        "weight": null
+        "weight": 0
       }
     ],
     "reconciled": true,
     "gap": 0
   },
   "judgement": {
-    "level": "good",
-    "text": "各指标在基线区间内，暂无显著偏离。"
+    "level": "warn",
+    "text": "成交额环比下降 100.0%。"
   },
-  "prompt": "只改写下列已算好的结论，不重新计算：各指标在基线区间内，暂无显著偏离。；成交额 0.00，花费 0.00，访客 18；归因 伊芙吊篮【不含吊杆送坐垫靠垫】 0.00；吊椅+茶几+摇椅【送坐垫靠枕】 0.00；维尔双人吊椅杏色【含坐垫】 0.00；伊芙吊椅【承重力强送坐垫靠垫】 0.00；伊芙吊椅+茶几【送坐垫靠枕】 0.00；维尔单人吊椅杏色【含坐垫】 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
-  "narrative": "① 结论：各指标在基线区间内，暂无显著偏离。近 7 天成交额 ¥0.00，花费 ¥0.00，访客 18（环比 -45.5%，对比 2026-11-23~2026-11-29），ROI —。\n② 可能原因：各日指标未检出 z≥3 的显著偏离；仅用 SPU 日汇总 + SKU 规格归因，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 检查推广计划的人群/关键词/时段是否被收窄，或流量转向了别的链接。"
+  "prompt": "只改写下列已算好的结论，不重新计算：成交额环比下降 100.0%。；成交额 0.00，花费 0.00，访客 14；归因 伊芙吊篮【不含吊杆送坐垫靠垫】 -825.90；吊椅+茶几+摇椅【送坐垫靠枕】 0.00；维尔双人吊椅杏色【含坐垫】 0.00；伊芙吊椅【承重力强送坐垫靠垫】 0.00；维尔单人吊椅杏色【含坐垫】 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
+  "narrative": "① 结论：成交额环比下降 100.0%。近 7 天成交额 ¥0.00，花费 ¥0.00，访客 14（环比 -62.2%，对比 2026-11-01~2026-11-07），ROI —。\n② 可能原因：成交额变化主要来自「伊芙吊篮【不含吊杆送坐垫靠垫】」，差额 ¥-825.90（占总差额 100.0%）；各日指标未检出 z≥3 的显著偏离；仅用 SPU 日汇总 + SKU 规格归因，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 优先复盘「伊芙吊篮【不含吊杆送坐垫靠垫】」近期曝光、点击与成交变化；2. 检查推广计划的人群/关键词/时段是否被收窄，或流量转向了别的链接。"
 }
