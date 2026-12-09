@@ -2994,6 +2994,9 @@
   var METRICS_SHOW_BUCKETS = METRICS_BUCKETS.slice(0, 3);  // 只考虑偏低 / 偏高 / 正常
   /* 加购率、点击率的偏低组按访客数排，其余偏低仍按指标值从低到高。 */
   var METRICS_LOW_BY_VISITORS = { add_rate: 1, ctr: 1 };
+  /* 用户 2026-12-09 要求：这四类指标值为 0 时视为无数据，不进分组、不展示。
+     null/缺失仍按原逻辑进入「待设置 / 暂无数据」，不在此隐藏。 */
+  var METRICS_HIDE_ZERO = { add_rate: 1, ctr: 1, ad_ratio: 1, inq_cost: 1 };
   /* 用户 2026-12-07 要求：总览页不展示这两个单品；其他页面、源数据不变。 */
   var METRICS_EXCLUDED_SPU = { '14194723782': 1, '10026037910478': 1 };  // CJ、午休椅-配件
 
@@ -3086,6 +3089,7 @@
       METRICS_BUCKETS.forEach(function (b) { buckets[b.level] = []; });
       rows.forEach(function (r) {
         var value = rule.value(r);
+        if (METRICS_HIDE_ZERO[rule.key] && value === 0) return;
         var bl = rule.baseline ? baselineFor(r.cat) : null;
         var judge = monitorJudge(rule, value, bl);
         buckets[judge.level].push({ row: r, value: value, judge: judge });
@@ -3132,7 +3136,8 @@
     $('metricsNotice').textContent = '跟随当前周期 ' + range.start + ' ~ ' + range.end +
       '；按指标分组，只展示偏低 / 偏高 / 正常三类，标准未设或数据缺失的单品不进列表。' +
       '加购率/点击率偏低与正常按访客数从高到低；其余偏低按指标从小到大、偏高从大到小；无上/下限标准的方向直接隐藏该桶。' +
-      '加购率按同店同类目历史基线，点击率 ≥ 6%，推广占比上限 10%，询单成本 ≤ ¥50；点货号进入该单品的监控卡片。';
+      '加购率按同店同类目历史基线，点击率 ≥ 6%，推广占比上限 10%，询单成本 ≤ ¥50；' +
+      '这四类指标值为 0 时视为无数据，不进分组和列表；点货号进入该单品的监控卡片。';
 
     var mgTableHtml = mgRanked.length ? mgRanked.map(function (r) {
       var net = mgMap[r.spu_id] || 0;
