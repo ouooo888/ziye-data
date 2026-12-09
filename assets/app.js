@@ -2836,13 +2836,31 @@
     return days > 0 ? d / days : null;
   }
 
-  function monitorGoalItems(net, target) {
+  /* 周期目标天数：按自然月天数折算，跨月区间逐日累加（1 天 = 1/当月天数）。 */
+  function periodGoalDays(range) {
+    var a = String((range && range.start) || '').split('-');
+    var b = String((range && range.end) || '').split('-');
+    var y1 = Number(a[0]), m1 = Number(a[1]), d1 = Number(a[2]);
+    var y2 = Number(b[0]), m2 = Number(b[1]), d2 = Number(b[2]);
+    if (!y1 || !m1 || !d1 || !y2 || !m2 || !d2) return 0;
+    var cur = Date.UTC(y1, m1 - 1, d1), end = Date.UTC(y2, m2 - 1, d2), total = 0, guard = 0;
+    while (cur <= end && guard++ < 4000) {
+      var dt = new Date(cur);
+      var monthDays = new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth() + 1, 0)).getUTCDate();
+      if (monthDays > 0) total += 1 / monthDays;
+      cur += 86400000;
+    }
+    return total;
+  }
+
+  function monitorGoalItems(net, target, labels) {
+    var L = labels || {};
     var rate = target > 0 ? net / target : null;
     var pct = rate === null || !isFinite(rate) ? '—' : (rate * 100).toFixed(1) + '%';
     var width = rate === null || !isFinite(rate) ? 0 : Math.max(0, Math.min(100, rate * 100));
-    return '<div class="mg-item"><span>月度目标</span><b>' + M.money(target) + '</b></div>' +
-      '<div class="mg-item"><span>本月完成</span><b>' + M.money(net) + '</b></div>' +
-      '<div class="mg-item mg-rate"><span>月度完成率</span><b>' + esc(pct) + '</b>' +
+    return '<div class="mg-item"><span>' + esc(L.target || '月度目标') + '</span><b>' + M.money(target) + '</b></div>' +
+      '<div class="mg-item"><span>' + esc(L.net || '本月完成') + '</span><b>' + M.money(net) + '</b></div>' +
+      '<div class="mg-item mg-rate"><span>' + esc(L.rate || '月度完成率') + '</span><b>' + esc(pct) + '</b>' +
       '<div class="mg-bar"><i style="width:' + width.toFixed(1) + '%"></i></div></div>';
   }
 
@@ -3039,15 +3057,17 @@
     });
     rows.forEach(function (r) { r.ctr = metricsCtr(r.spu_id, range); });
 
-    var mgRange = monthlyGoalRange();
+    /* 2026-12-09 用户要求：表格销售额与单品目标都跟随当前周期；
+       月度目标 1 万/款按所选周期天数折算（跨月逐日累加，单日=1/当月天数）。 */
     var mgMap = {};
-    spuRowsInRange(mgRange).forEach(function (r) { mgMap[r.spu_id] = r.net || 0; });
+    rows.forEach(function (r) { mgMap[r.spu_id] = r.net || 0; });
     var mgGoal = monthlyGoalAmount();
-    var mgProgress = monthlyGoalProgress(mgRange.end);
-    var mgProgressTxt = mgProgress === null ? '—' : (mgProgress * 100).toFixed(1) + '%';
+    var mgPerTarget = mgGoal * periodGoalDays(range);
+    var mgProgress = mgPerTarget > 0 ? 1 : null;
+    var mgProgressTxt = mgProgress === null ? '—' : '100.0%';
     var mgNet = rows.reduce(function (s, r) { return s + (mgMap[r.spu_id] || 0); }, 0);
-    var mgTarget = mgGoal * rows.length;
-    var mgDone = rows.filter(function (r) { return (mgMap[r.spu_id] || 0) >= mgGoal; }).length;
+    var mgTarget = mgPerTarget * rows.length;
+    var mgDone = rows.filter(function (r) { return (mgMap[r.spu_id] || 0) >= mgPerTarget; }).length;
     var mgRanked = rows.slice().sort(function (a, b) {
       var na = mgMap[a.spu_id] || 0, nb = mgMap[b.spu_id] || 0;
       if (nb !== na) return nb - na;
@@ -3116,7 +3136,7 @@
 
     var mgTableHtml = mgRanked.length ? mgRanked.map(function (r) {
       var net = mgMap[r.spu_id] || 0;
-      var rate = mgGoal > 0 ? net / mgGoal : null;
+      var rate = mgPerTarget > 0 ? net / mgPerTarget : null;
       var pct = rate === null || !isFinite(rate) ? '—' : (rate * 100).toFixed(1) + '%';
       var st = mgStatus[r.spu_id] || {};
       return '<tr>' +
@@ -3130,20 +3150,23 @@
         '<td class="ta-c">' + metricsStatusCell(st.inq_cost) + '</td></tr>';
     }).join('') : '<tr><td colspan="7" class="ta-c">—</td></tr>';
     $('metricsGoal').innerHTML = '<section class="card metrics-goal">' +
-      '<div class="card-head"><h2>单品月度目标</h2><span class="muted">暂定 ' + M.money(mgGoal) +
-      ' / 款 · ' + esc(mgRange.start) + ' ~ ' + esc(mgRange.end) + '</span></div>' +
-      '<div class="mg-grid">' + monitorGoalItems(mgNet, mgTarget) +
+      '<div class="card-head"><h2>单品周期目标</h2><span class="muted">月度 ' + M.money(mgGoal) +
+      ' / 款按天折算 · ' + esc(range.start) + ' ~ ' + esc(range.end) + '</span></div>' +
+      '<div class="mg-grid">' + monitorGoalItems(mgNet, mgTarget, {
+        target: '周期目标', net: '周期完成', rate: '周期完成率'
+      }) +
       '<div class="mg-item"><span>覆盖单品</span><b>' + M.count(rows.length) + '</b></div>' +
       '<div class="mg-item"><span>达标单品</span><b>' + M.count(mgDone) + ' / ' + M.count(rows.length) + '</b></div>' +
       '</div>' +
       '<div class="tbl-wrap mg-table-wrap"><table class="data-table mg-table">' +
-      '<thead><tr><th>单品</th><th class="ta-r">销售额</th><th class="ta-r">完成率</th>' +
+      '<thead><tr><th>单品</th><th class="ta-r">周期销售额</th><th class="ta-r">完成率</th>' +
       '<th class="ta-c">加购率</th><th class="ta-c">点击率</th><th class="ta-c">推广占比</th><th class="ta-c">询单成本</th></tr></thead>' +
       '<tbody>' + mgTableHtml + '</tbody></table></div>' +
-      '<div class="card-note">销售额为本月净销售额；完成率 = 销售额 ÷ ' + M.money(mgGoal) +
-      '；完成率 ≥ 当月时间进度 ' + esc(mgProgressTxt) + ' 标绿；状态按各指标标准判定（绿=正常，蓝=偏低，红=偏高，灰=待设置/暂无）。' +
-      '表格按完成率从高到低排序，切换类目或搜索同步重算。' +
-      '单品目标在 <code>assets/detail-monitor-standards.js</code> 的 <code>SPU_MONTHLY_TARGET</code> 调整。</div></section>';
+      '<div class="card-note">销售额为当前周期净销售额；周期目标 = 月度目标 ' + M.money(mgGoal) +
+      ' / 款按周期天数折算；完成率 = 周期销售额 ÷ 周期目标，≥ ' + esc(mgProgressTxt) +
+      ' 标绿；状态按各指标标准判定（绿=正常，蓝=偏低，红=偏高，灰=待设置/暂无）。' +
+      '表格按完成率从高到低排序，切换周期、类目或搜索同步重算。' +
+      '单品月度目标在 <code>assets/detail-monitor-standards.js</code> 的 <code>SPU_MONTHLY_TARGET</code> 调整。</div></section>';
 
     $('metricsGroups').innerHTML = groups.map(function (g) {
       return '<section class="card metrics-group">' +
@@ -3156,9 +3179,9 @@
           return '<div class="metrics-bucket metrics-' + b.cls + '">' +
             '<div class="metrics-bucket-head"><b>' + esc(b.label) + '</b><span>' + list.length + ' 个</span></div>' +
             (list.length ? '<div class="metrics-spu-list">' + list.map(function (x) {
-              var mrate = mgGoal > 0 ? (mgMap[x.row.spu_id] || 0) / mgGoal : null;
+              var mrate = mgPerTarget > 0 ? (mgMap[x.row.spu_id] || 0) / mgPerTarget : null;
               var mrateTxt = mrate === null ? '—' : (mrate * 100).toFixed(1) + '%';
-              return '<div class="metrics-spu" title="本月完成率 ' + esc(mrateTxt) + '">' +
+              return '<div class="metrics-spu" title="周期完成率 ' + esc(mrateTxt) + '">' +
                 '<a class="spu-link" data-spu="' + esc(x.row.spu_id) + '" href="javascript:void(0)">' +
                 esc(x.row.label || x.row.spu_id) + '</a>' +
                 '<span class="metrics-cat">' + esc(x.row.cat || '未归类') + '</span>' +
