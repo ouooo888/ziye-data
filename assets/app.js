@@ -3038,12 +3038,19 @@
     return '<span class="mg-status ' + level + '">' + esc(METRICS_STATUS_LABEL[level] || judge.text) + '</span>';
   }
 
-  /* 周期对比监控（2026-12-10 用户指定）：销售额、推广费用各一张卡，对比等长紧邻的上一周期。
+  /* 周期对比监控（2026-12-10 用户指定）：销售额、推广费用各一张卡。
+     对比基期按周期按钮类型判断，不能只看起止是否同月：
+       当月 / 上月 / 月 → 上月同日期（12-01~12-09 对 11-01~11-09）；
+       单日 / 近7 / 近15 / 近30 / 上一周期 / 同比 → 等长紧邻（12-03~12-09 对 11-26~12-02）。
      增长绿、下滑红（本卡专用配色，不用全站「涨红跌绿」）；持平或任一期为 0 不展示。 */
+  var METRICS_DELTA_ROLLING = { single_day: 1, last_7: 1, last_15: 1, last_30: 1, prev_period: 1, yoy: 1 };
   function renderMetricsDelta(rows, range) {
     var host = $('metricsDelta');
     if (!host) return;
-    var prevRange = M.prevRange(range);
+    var rolling = !!METRICS_DELTA_ROLLING[state.mode];
+    var prevRange = rolling ? M.prevRange(range) : cmpPrevRange(range);
+    prevRange.sameMonth = rolling ? false : !!prevRange.sameMonth;
+    var prevLabel = prevRange.sameMonth ? '上月同日期' : '上一等长周期';
     var prevMap = {};
     spuRowsInRange(prevRange).forEach(function (r) { prevMap[r.spu_id] = r; });
     var metrics = [
@@ -3083,10 +3090,12 @@
       return '<section class="card metrics-delta">' +
         '<div class="card-head"><h2>' + esc(m.label) + '周期对比</h2>' +
         '<span class="muted">本期 ' + esc(range.start) + ' ~ ' + esc(range.end) +
-        ' · 上一周期 ' + esc(prevRange.start) + ' ~ ' + esc(prevRange.end) + '</span></div>' +
+        ' · 对比 ' + esc(prevLabel) + ' ' + esc(prevRange.start) + ' ~ ' + esc(prevRange.end) + '</span></div>' +
         '<div class="metrics-buckets">' + bucket('up', '增长', up) + bucket('down', '下滑', down) + '</div>' +
         '<div class="card-note">增长进左栏标绿，下滑进右栏标红；变化为 0、本期或上期为 0 不展示。' +
-        esc(m.note) + '上一周期为等长紧邻区间。</div></section>';
+        esc(m.note) + (prevRange.sameMonth
+          ? '当月/上月/月对比上月同日期（如 12-01~12-09 对 11-01~11-09）。'
+          : '单日、近 7/15/30 天、上一周期、同比对比等长紧邻的上一周期（如近 7 天对上一个 7 天）。') + '</div></section>';
     }).join('');
   }
 
