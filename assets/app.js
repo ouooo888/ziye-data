@@ -3038,6 +3038,59 @@
     return '<span class="mg-status ' + level + '">' + esc(METRICS_STATUS_LABEL[level] || judge.text) + '</span>';
   }
 
+  /* 周期对比监控（2026-12-10 用户指定）：销售额 / 推广费用，对比等长紧邻的上一周期。
+     增长绿、下滑红（本卡专用配色，不用全站「涨红跌绿」）；持平或任一期为 0 不展示。 */
+  function renderMetricsDelta(rows, range) {
+    var host = $('metricsDelta');
+    if (!host) return;
+    var prevRange = M.prevRange(range);
+    var prevMap = {};
+    spuRowsInRange(prevRange).forEach(function (r) { prevMap[r.spu_id] = r; });
+    var metrics = [
+      { key: 'net', label: '销售额' },
+      { key: 'spend', label: '推广费用' }
+    ];
+    var up = [], down = [];
+    rows.forEach(function (r) {
+      var p = prevMap[r.spu_id];
+      metrics.forEach(function (m) {
+        var cur = Number(r[m.key]) || 0;
+        var prev = p ? (Number(p[m.key]) || 0) : 0;
+        if (cur === 0 || prev === 0) return;
+        var delta = cur - prev;
+        if (Math.abs(delta) < 0.005) return;
+        var pct = prev > 0 ? (delta >= 0 ? '+' : '') + (delta / prev * 100).toFixed(1) + '%' : null;
+        var item = {
+          spu: r.spu_id, label: r.label || r.spu_id, metric: m.label,
+          delta: delta, pct: pct,
+          title: '本期 ' + M.money(cur) + ' / 上期 ' + M.money(prev)
+        };
+        (delta > 0 ? up : down).push(item);
+      });
+    });
+    up.sort(function (a, b) { return b.delta - a.delta; });
+    down.sort(function (a, b) { return a.delta - b.delta; });
+    function bucket(cls, label, list) {
+      return '<div class="metrics-bucket growth-' + cls + '">' +
+        '<div class="metrics-bucket-head"><b>' + esc(label) + '</b><span>' + list.length + ' 项</span></div>' +
+        (list.length ? '<div class="metrics-spu-list">' + list.map(function (x) {
+          var sign = x.delta > 0 ? '+' : '-';
+          var value = sign + M.money(Math.abs(x.delta)) + (x.pct ? '（' + x.pct + '）' : '');
+          return '<div class="metrics-spu" title="' + esc(x.title) + '">' +
+            '<a class="spu-link" data-spu="' + esc(x.spu) + '" href="javascript:void(0)">' + esc(x.label) + '</a>' +
+            '<span class="growth-metric">' + esc(x.metric) + '</span>' +
+            '<span class="growth-value ' + cls + '">' + esc(value) + '</span></div>';
+        }).join('') + '</div>' : '<div class="metrics-empty">—</div>') + '</div>';
+    }
+    host.innerHTML = '<section class="card metrics-delta">' +
+      '<div class="card-head"><h2>销售额 / 推广费用周期对比</h2>' +
+      '<span class="muted">本期 ' + esc(range.start) + ' ~ ' + esc(range.end) +
+      ' · 上一周期 ' + esc(prevRange.start) + ' ~ ' + esc(prevRange.end) + '</span></div>' +
+      '<div class="metrics-buckets">' + bucket('up', '增长', up) + bucket('down', '下滑', down) + '</div>' +
+      '<div class="card-note">按单品分别比较销售额和推广费用：增长进左栏标绿，下滑进右栏标红；' +
+      '变化为 0、本期或上期为 0 不展示。金额取当前周期净销售额与推广费用，上一周期为等长紧邻区间。</div></section>';
+  }
+
   function renderMetrics() {
     var range = currentRange();
     var base = spuRowsInRange(range);
@@ -3059,6 +3112,7 @@
       return true;
     });
     rows.forEach(function (r) { r.ctr = metricsCtr(r.spu_id, range); });
+    renderMetricsDelta(rows, range);
 
     /* 2026-12-09 用户要求：表格销售额与单品目标都跟随当前周期；
        月度目标 1 万/款按所选周期天数折算（跨月逐日累加，单日=1/当月天数）。 */
@@ -4277,6 +4331,17 @@
       render();
     });
     $('metricsGoal').addEventListener('click', function (e) {
+      var link = e.target.closest('.spu-link'); if (!link) return;
+      state.detailSpu = link.getAttribute('data-spu');
+      state.detailQuery = '';
+      $('detailSearch').value = '';
+      state.view = 'detail';
+      document.querySelectorAll('.nav-item').forEach(function (x) {
+        x.classList.toggle('active', x.dataset.view === 'detail');
+      });
+      render();
+    });
+    $('metricsDelta').addEventListener('click', function (e) {
       var link = e.target.closest('.spu-link'); if (!link) return;
       state.detailSpu = link.getAttribute('data-spu');
       state.detailQuery = '';

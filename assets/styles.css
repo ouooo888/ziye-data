@@ -508,6 +508,15 @@ h1 { font-size: 20px; margin: 0 0 4px; }
 .metrics-value { flex: none; font-variant-numeric: tabular-nums; font-weight: 600; }
 .metrics-empty { padding: 12px 0; text-align: center; color: var(--muted); }
 
+/* 周期对比监控（2026-12-10）：本卡按用户指定「增长绿 / 下滑红」，不套全站涨红跌绿。 */
+.metrics-bucket.growth-up { border-top-color: #137a4a; }
+.metrics-bucket.growth-down { border-top-color: #d4382f; }
+.metrics-delta .metrics-spu-list { max-height: 280px; }
+.growth-metric { flex: none; width: 58px; color: var(--muted); font-size: 10px; }
+.growth-value { flex: none; font-variant-numeric: tabular-nums; font-weight: 600; }
+.growth-value.up { color: #137a4a; }
+.growth-value.down { color: #d4382f; }
+
 /* 单品自动诊断卡（2026-12-01）：结构化结论 + 规则文案，不进主 dataset.js */
 .pdiag-stats { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 10px;
   font-size: 12px; color: var(--muted); }
