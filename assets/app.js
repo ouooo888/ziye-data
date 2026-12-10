@@ -3042,7 +3042,8 @@
      对比基期按周期按钮类型判断，不能只看起止是否同月：
        当月 / 上月 / 月 → 上月同日期（12-01~12-09 对 11-01~11-09）；
        单日 / 近7 / 近15 / 近30 / 上一周期 / 同比 → 等长紧邻（12-03~12-09 对 11-26~12-02）。
-     增长绿、下滑红（本卡专用配色，不用全站「涨红跌绿」）；持平或任一期为 0 不展示。 */
+     增长绿、下滑红（本卡专用配色，不用全站「涨红跌绿」）；
+     本期为 0、上期为 0 或因退款为负、差值为 0 不展示，避免把负基期误算成虚高增长。 */
   var METRICS_DELTA_ROLLING = { single_day: 1, last_7: 1, last_15: 1, last_30: 1, prev_period: 1, yoy: 1 };
   function renderMetricsDelta(rows, range) {
     var host = $('metricsDelta');
@@ -3069,12 +3070,14 @@
         }).join('') + '</div>' : '<div class="metrics-empty">—</div>') + '</div>';
     }
     host.innerHTML = metrics.map(function (m) {
-      var up = [], down = [];
+      var up = [], down = [], skippedBase = 0;
       rows.forEach(function (r) {
         var p = prevMap[r.spu_id];
         var cur = Number(r[m.key]) || 0;
         var prev = p ? (Number(p[m.key]) || 0) : 0;
-        if (cur === 0 || prev === 0) return;
+        if (cur === 0) return;
+        // 上期净销售额可能因退款大于成交而为负；负基期不能拿来算增长，否则差额会大于本期销售额。
+        if (prev <= 0) { skippedBase++; return; }
         var delta = cur - prev;
         if (Math.abs(delta) < 0.005) return;
         var pct = prev > 0 ? (delta >= 0 ? '+' : '') + (delta / prev * 100).toFixed(1) + '%' : null;
@@ -3092,7 +3095,8 @@
         '<span class="muted">本期 ' + esc(range.start) + ' ~ ' + esc(range.end) +
         ' · 对比 ' + esc(prevLabel) + ' ' + esc(prevRange.start) + ' ~ ' + esc(prevRange.end) + '</span></div>' +
         '<div class="metrics-buckets">' + bucket('up', '增长', up) + bucket('down', '下滑', down) + '</div>' +
-        '<div class="card-note">增长进左栏标绿，下滑进右栏标红；变化为 0、本期或上期为 0 不展示。' +
+        '<div class="card-note">增长进左栏标绿，下滑进右栏标红；变化为 0、本期为 0 不展示；' +
+        '上期基期 ≤ 0 已排除 ' + M.count(skippedBase) + ' 项（退款可能使上期净销售额为负）。' +
         esc(m.note) + (prevRange.sameMonth
           ? '当月/上月/月对比上月同日期（如 12-01~12-09 对 11-01~11-09）。'
           : '单日、近 7/15/30 天、上一周期、同比对比等长紧邻的上一周期（如近 7 天对上一个 7 天）。') + '</div></section>';
