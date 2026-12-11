@@ -514,7 +514,8 @@ h1 { font-size: 20px; margin: 0 0 4px; }
 .metrics-delta .metrics-spu-list { max-height: 280px; }
 .growth-metric { flex: none; width: 58px; color: var(--muted); font-size: 10px; }
 .growth-col-head, .metrics-delta .metrics-spu { display: grid;
-  grid-template-columns: minmax(70px, 1fr) 80px 80px 124px; gap: 6px; align-items: center; }
+  grid-template-columns: minmax(84px, 128px) 76px 76px minmax(150px, 1fr);
+  gap: 4px; align-items: center; min-width: 390px; }
 .growth-col-head { padding: 4px 0; border-bottom: 1px solid var(--line);
   color: var(--muted); font-size: 10px; font-weight: 600; }
 .growth-col-head span:not(:first-child), .growth-col, .metrics-delta .growth-value { text-align: right; }
@@ -522,7 +523,8 @@ h1 { font-size: 20px; margin: 0 0 4px; }
   font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .metrics-delta .metrics-spu .spu-link { flex: none; }
 .metrics-delta .metrics-spu-list { max-height: 280px; overflow-x: auto; }
-.growth-value { flex: none; font-variant-numeric: tabular-nums; font-weight: 600; }
+.growth-value { flex: none; font-variant-numeric: tabular-nums; font-weight: 600;
+  white-space: nowrap; }
 .growth-value.up { color: #137a4a; }
 .growth-value.down { color: #d4382f; }
 
