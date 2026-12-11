@@ -3062,13 +3062,18 @@
     function bucket(cls, label, list) {
       return '<div class="metrics-bucket growth-' + cls + '">' +
         '<div class="metrics-bucket-head"><b>' + esc(label) + '</b><span>' + list.length + ' 项</span></div>' +
-        (list.length ? '<div class="metrics-spu-list">' + list.map(function (x) {
-          var sign = x.delta > 0 ? '+' : '-';
-          var value = sign + M.money(Math.abs(x.delta)) + (x.pct ? '（' + x.pct + '）' : '');
-          return '<div class="metrics-spu" title="' + esc(x.title) + '">' +
-            '<a class="spu-link" data-spu="' + esc(x.spu) + '" href="javascript:void(0)">' + esc(x.label) + '</a>' +
-            '<span class="growth-value ' + cls + '">' + esc(value) + '</span></div>';
-        }).join('') + '</div>' : '<div class="metrics-empty">—</div>') + '</div>';
+        (list.length ?
+          '<div class="growth-col-head"><span>单品</span><span>本期</span><span>上期</span><span>差额</span></div>' +
+          '<div class="metrics-spu-list">' + list.map(function (x) {
+            var sign = x.delta > 0 ? '+' : '-';
+            var value = sign + M.money(Math.abs(x.delta)) + (x.pct ? '（' + x.pct + '）' : '');
+            return '<div class="metrics-spu" title="' + esc(x.title) + '">' +
+              '<a class="spu-link" data-spu="' + esc(x.spu) + '" href="javascript:void(0)">' + esc(x.label) + '</a>' +
+              '<span class="growth-col">' + esc(x.curText) + '</span>' +
+              '<span class="growth-col">' + esc(x.prevText) + '</span>' +
+              '<span class="growth-value ' + cls + '">' + esc(value) + '</span></div>';
+          }).join('') + '</div>'
+          : '<div class="metrics-empty">—</div>') + '</div>';
     }
     host.innerHTML = metrics.map(function (m) {
       var up = [], down = [], skippedBase = 0;
@@ -3085,6 +3090,7 @@
         var item = {
           spu: r.spu_id, label: r.label || r.spu_id,
           delta: delta, pct: pct,
+          curText: M.money(cur), prevText: M.money(prev),
           title: '本期 ' + M.money(cur) + ' / 上期 ' + M.money(prev)
         };
         (delta > 0 ? up : down).push(item);
@@ -3096,7 +3102,8 @@
         '<span class="muted">本期 ' + esc(range.start) + ' ~ ' + esc(range.end) +
         ' · 对比 ' + esc(prevLabel) + ' ' + esc(prevRange.start) + ' ~ ' + esc(prevRange.end) + '</span></div>' +
         '<div class="metrics-buckets">' + bucket('up', '增长', up) + bucket('down', '下滑', down) + '</div>' +
-        '<div class="card-note">增长进左栏标绿，下滑进右栏标红；本期为 0 或变化为 0 不展示；' +
+        '<div class="card-note">增长进左栏标绿，下滑进右栏标红；按「单品 / 本期 / 上期 / 差额」四列显示；' +
+        '本期为 0 或变化为 0 不展示；' +
         '上期 = 0 按金额差计入，不显示百分比；上期 < 0 不参与' +
         (skippedBase ? '（本卡已排除 ' + M.count(skippedBase) + ' 项）' : '') + '。' +
         esc(m.note) + (prevRange.sameMonth
