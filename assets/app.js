@@ -524,7 +524,7 @@
        「单品分析」留给按单/按货号下钻的深度分析（趋势、结构、对比、归因），尚未建。 */
     spu: { title: '商品明细', ready: true },
     detail: { title: '单品分析', ready: true },
-    metrics: { title: '单品指标分组', ready: true },
+    metrics: { title: '指标监控', ready: true },
     adspu: { title: '每日推广' },
     category: { title: '类目分析', ready: true },
     compare: { title: '数据对比', ready: true },
