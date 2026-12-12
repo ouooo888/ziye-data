@@ -507,6 +507,17 @@ h1 { font-size: 20px; margin: 0 0 4px; }
   white-space: nowrap; font-size: 10px; color: var(--muted); }
 .metrics-value { flex: none; font-variant-numeric: tabular-nums; font-weight: 600; }
 .metrics-empty { padding: 12px 0; text-align: center; color: var(--muted); }
+/* 2026-12-12：四张指标分组卡新增「同周期」列，取上方周期对比的同一对比周期。 */
+.metrics-group .metrics-spu-list { overflow-x: auto; }
+.metrics-col-head, .metrics-group .metrics-spu { display: grid;
+  grid-template-columns: minmax(90px, 1fr) 68px 82px 82px;
+  gap: 4px; align-items: center; min-width: 330px; }
+.metrics-col-head { padding: 4px 0; border-bottom: 1px solid var(--line);
+  color: var(--muted); font-size: 10px; font-weight: 600; }
+.metrics-col-head span:nth-child(n+3), .metrics-cur, .metrics-prev { text-align: right; }
+.metrics-group .metrics-spu .spu-link { flex: none; }
+.metrics-cur { font-variant-numeric: tabular-nums; font-weight: 600; }
+.metrics-prev { color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* 周期对比监控（2026-12-10）：本卡按用户指定「增长绿 / 下滑红」，不套全站涨红跌绿。 */
 .metrics-bucket.growth-up { border-top-color: #137a4a; }

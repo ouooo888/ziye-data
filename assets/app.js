@@ -3046,12 +3046,17 @@
      销售额按成交金额 gmv（线上+线下、未扣退款）计算，不再用净销售额，退款不会造出负基期；
      仅上期 < 0 的异常基期不参与；上期 = 0 按金额差计入，不显示百分比；本期为 0 仍不展示。 */
   var METRICS_DELTA_ROLLING = { single_day: 1, last_7: 1, last_15: 1, last_30: 1, prev_period: 1, yoy: 1 };
+  /* 上方「周期对比」与下方四张指标分组卡共用同一对比周期，避免两处口径漂移。 */
+  function metricsCompareRange(range) {
+    var rolling = !!METRICS_DELTA_ROLLING[state.mode];
+    var r = rolling ? M.prevRange(range) : cmpPrevRange(range);
+    r.sameMonth = rolling ? false : !!r.sameMonth;
+    return r;
+  }
   function renderMetricsDelta(rows, range) {
     var host = $('metricsDelta');
     if (!host) return;
-    var rolling = !!METRICS_DELTA_ROLLING[state.mode];
-    var prevRange = rolling ? M.prevRange(range) : cmpPrevRange(range);
-    prevRange.sameMonth = rolling ? false : !!prevRange.sameMonth;
+    var prevRange = metricsCompareRange(range);
     var prevLabel = prevRange.sameMonth ? '上月同日期' : '上一等长周期';
     var prevMap = {};
     spuRowsInRange(prevRange).forEach(function (r) { prevMap[r.spu_id] = r; });
@@ -3135,6 +3140,17 @@
     rows.forEach(function (r) { r.ctr = metricsCtr(r.spu_id, range); });
     renderMetricsDelta(rows, range);
 
+    /* 2026-12-12 用户要求：四张指标分组卡各加一列「同周期」数据，
+       对比周期与上方「销售额/推广费用周期对比」完全相同；口径复用 spuRowsInRange / metricsCtr。 */
+    var cmpRange = metricsCompareRange(range);
+    var cmpMap = {};
+    spuRowsInRange(cmpRange).forEach(function (r) { cmpMap[r.spu_id] = r; });
+    function metricsPrevValue(rule, spu) {
+      if (rule.key === 'ctr') return metricsCtr(spu, cmpRange);
+      var r = cmpMap[spu];
+      return r ? rule.value(r) : null;
+    }
+
     /* 2026-12-09 用户要求：表格销售额与单品目标都跟随当前周期；
        月度目标 1 万/款按所选周期天数折算（跨月逐日累加，单日=1/当月天数）。 */
     var mgMap = {};
@@ -3212,7 +3228,8 @@
       '；按指标分组，只展示偏低 / 偏高 / 正常三类，标准未设或数据缺失的单品不进列表。' +
       '加购率/点击率偏低与正常按访客数从高到低；其余偏低按指标从小到大、偏高从大到小；无上/下限标准的方向直接隐藏该桶。' +
       '加购率按同店同类目历史基线，点击率 ≥ 6%，推广占比上限 10%，询单成本 ≤ ¥50；' +
-      '这四类指标值为 0 时视为无数据，不进分组和列表；点货号进入该单品的监控卡片。';
+      '四张分组卡新增「同周期」列，取上方周期对比的对比周期 ' + cmpRange.start + ' ~ ' + cmpRange.end +
+      '，算法与本期一致；这四类指标值为 0 时视为无数据，不进分组和列表；点货号进入该单品的监控卡片。';
 
     var mgTableHtml = mgRanked.length ? mgRanked.map(function (r) {
       var net = mgMap[r.spu_id] || 0;
@@ -3251,23 +3268,30 @@
     $('metricsGroups').innerHTML = groups.map(function (g) {
       return '<section class="card metrics-group">' +
         '<div class="card-head"><h2>' + esc(g.rule.label) + '</h2>' +
-        '<span class="muted">标准：' + esc(metricsGroupStandard(g.rule)) + '</span></div>' +
+        '<span class="muted">标准：' + esc(metricsGroupStandard(g.rule)) +
+        ' · 同周期 ' + esc(cmpRange.start) + ' ~ ' + esc(cmpRange.end) + '</span></div>' +
         '<div class="metrics-buckets">' + METRICS_SHOW_BUCKETS.filter(function (b) {
           return (b.level !== 'low' || g.visible.low) && (b.level !== 'high' || g.visible.high);
         }).map(function (b) {
           var list = g.buckets[b.level];
           return '<div class="metrics-bucket metrics-' + b.cls + '">' +
             '<div class="metrics-bucket-head"><b>' + esc(b.label) + '</b><span>' + list.length + ' 个</span></div>' +
-            (list.length ? '<div class="metrics-spu-list">' + list.map(function (x) {
-              var mrate = mgPerTarget > 0 ? (mgMap[x.row.spu_id] || 0) / mgPerTarget : null;
-              var mrateTxt = mrate === null ? '—' : (mrate * 100).toFixed(1) + '%';
-              return '<div class="metrics-spu" title="周期完成率 ' + esc(mrateTxt) + '">' +
-                '<a class="spu-link" data-spu="' + esc(x.row.spu_id) + '" href="javascript:void(0)">' +
-                esc(x.row.label || x.row.spu_id) + '</a>' +
-                '<span class="metrics-cat">' + esc(x.row.cat || '未归类') + '</span>' +
-                '<span class="metrics-value">' + esc(monitorFmt(g.rule.kind, x.value)) + '</span>' +
-                '</div>';
-            }).join('') + '</div>' : '<div class="metrics-empty">—</div>') +
+            (list.length ?
+              '<div class="metrics-col-head"><span>单品</span><span>类目</span><span>本期</span><span>同周期</span></div>' +
+              '<div class="metrics-spu-list">' + list.map(function (x) {
+                var mrate = mgPerTarget > 0 ? (mgMap[x.row.spu_id] || 0) / mgPerTarget : null;
+                var mrateTxt = mrate === null ? '—' : (mrate * 100).toFixed(1) + '%';
+                var prevTxt = monitorFmt(g.rule.kind, metricsPrevValue(g.rule, x.row.spu_id));
+                return '<div class="metrics-spu" title="周期完成率 ' + esc(mrateTxt) +
+                  ' · 同周期 ' + esc(prevTxt) + '">' +
+                  '<a class="spu-link" data-spu="' + esc(x.row.spu_id) + '" href="javascript:void(0)">' +
+                  esc(x.row.label || x.row.spu_id) + '</a>' +
+                  '<span class="metrics-cat">' + esc(x.row.cat || '未归类') + '</span>' +
+                  '<span class="metrics-cur">' + esc(monitorFmt(g.rule.kind, x.value)) + '</span>' +
+                  '<span class="metrics-prev">' + esc(prevTxt) + '</span>' +
+                  '</div>';
+              }).join('') + '</div>'
+              : '<div class="metrics-empty">—</div>') +
             '</div>';
         }).join('') + '</div></section>';
     }).join('');
