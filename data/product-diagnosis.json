@@ -16,7 +16,7 @@
     "days": 7,
     "baseline_window": 28,
     "z_threshold": 3,
-    "generated_at": "2026-12-12T01:06:05.798Z",
+    "generated_at": "2026-12-12T01:25:38.213Z",
     "spu_count": 434,
     "anomaly_hits": 253,
     "metric_source": "dataset.spu_daily（与单品页 KPI 同口径）",
