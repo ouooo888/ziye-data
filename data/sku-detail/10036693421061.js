@@ -1,0 +1,1 @@
+window.__SKU_DETAIL__ = window.__SKU_DETAIL__ || {};window.__SKU_DETAIL__["10036693421061"] = {"spu":"10036693421061","fields":["visitors","gmv","net","customers","add_customers","spend","inquiry","clicks","imps"],"specs":{},"rows":{"10241112428442":{"2026-12-16":[1.0,0.0,0.0,0.0,0.0,0.0,0,0,0],"2026-12-15":[2.0,0.0,0.0,0.0,0.0,0.0,0,0,0]}}};
