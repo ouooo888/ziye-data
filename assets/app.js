@@ -3038,11 +3038,11 @@
     return '<span class="mg-status ' + level + '">' + esc(METRICS_STATUS_LABEL[level] || judge.text) + '</span>';
   }
 
-  /* 周期对比监控（2026-12-10 用户指定）：销售额、推广费用各一张卡。
+  /* 周期对比监控（2026-12-10 建，2026-12-25 改回全站配色）：销售额、推广费用各一张卡。
      对比基期按周期按钮类型判断，不能只看起止是否同月：
        当月 / 上月 / 月 → 上月同日期（12-01~12-09 对 11-01~11-09）；
        单日 / 近7 / 近15 / 近30 / 上一周期 / 同比 → 等长紧邻（12-03~12-09 对 11-26~12-02）。
-     增长绿、下滑红（本卡专用配色，不用全站「涨红跌绿」）；
+     增长红、下滑绿（全站「涨红跌绿」）；
      销售额按成交金额 gmv（线上+线下、未扣退款）计算，不再用净销售额，退款不会造出负基期；
      仅上期 < 0 的异常基期不参与；上期 = 0 按金额差计入，不显示百分比；本期为 0 仍不展示。 */
   var METRICS_DELTA_ROLLING = { single_day: 1, last_7: 1, last_15: 1, last_30: 1, prev_period: 1, yoy: 1 };
@@ -3107,7 +3107,7 @@
         '<span class="muted">本期 ' + esc(range.start) + ' ~ ' + esc(range.end) +
         ' · 对比 ' + esc(prevLabel) + ' ' + esc(prevRange.start) + ' ~ ' + esc(prevRange.end) + '</span></div>' +
         '<div class="metrics-buckets">' + bucket('up', '增长', up) + bucket('down', '下滑', down) + '</div>' +
-        '<div class="card-note">增长进左栏标绿，下滑进右栏标红；按「单品 / 本期 / 上期 / 差额」四列显示；' +
+        '<div class="card-note">增长进左栏标红，下滑进右栏标绿；按「单品 / 本期 / 上期 / 差额」四列显示；' +
         '本期为 0 或变化为 0 不展示；' +
         '上期 = 0 按金额差计入，不显示百分比；上期 < 0 不参与' +
         (skippedBase ? '（本卡已排除 ' + M.count(skippedBase) + ' 项）' : '') + '。' +
