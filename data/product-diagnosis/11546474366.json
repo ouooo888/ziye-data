@@ -17,40 +17,40 @@
     "days": 7,
     "baseline_window": 28,
     "z_threshold": 3,
-    "data_end": "2026-12-24",
+    "data_end": "2026-12-27",
     "cur_range": [
-      "2026-12-18",
-      "2026-12-24"
+      "2026-12-21",
+      "2026-12-27"
     ],
     "prev_range": [
-      "2026-11-18",
-      "2026-11-24"
+      "2026-11-21",
+      "2026-11-27"
     ],
     "note": "诊断固定看数据末日往前 7 天；对比按单品页 KPI 同口径（同月取上月同日期，跨月取紧邻等长区间）。gmv 含线下；net_sales=gmv−refund；访客/客户/加购/花费取 spu_daily；SKU 明细只用于规格归因，对不上时不做归因。"
   },
   "current": {
-    "gmv": 0,
-    "net_sales": 0,
+    "gmv": 4468.6,
+    "net_sales": 4468.6,
     "refund": 0,
-    "ad_spend": 2.7600000000000002,
-    "visitors": 21,
+    "ad_spend": 2.5,
+    "visitors": 23,
     "add_cart": 0,
-    "orders": 0,
-    "roi": 0,
+    "orders": 1,
+    "roi": 1787.44,
     "cart_rate": 0,
-    "refund_rate": null,
-    "cvr": 0
+    "refund_rate": 0,
+    "cvr": 0.043478260869565216
   },
   "previous": {
     "gmv": 0,
     "net_sales": 0,
     "refund": 0,
-    "ad_spend": 2.46,
-    "visitors": 32,
+    "ad_spend": 1.4,
+    "visitors": 30,
     "add_cart": 1,
     "orders": 0,
     "roi": 0,
-    "cart_rate": 0.03125,
+    "cart_rate": 0.03333333333333333,
     "refund_rate": null,
     "cvr": 0
   },
@@ -58,8 +58,8 @@
     "gmv": null,
     "net_sales": null,
     "refund": null,
-    "ad_spend": 0.12195121951219523,
-    "visitors": -0.34375,
+    "ad_spend": 0.7857142857142858,
+    "visitors": -0.23333333333333334,
     "add_cart": -1,
     "orders": null,
     "roi": null,
@@ -67,16 +67,78 @@
     "refund_rate": null,
     "cvr": null
   },
-  "anomalies": [],
+  "anomalies": [
+    {
+      "key": "gmv",
+      "name": "成交额",
+      "value": 4468.6,
+      "mean": 0,
+      "sd": 0,
+      "z": null,
+      "pct": null,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-12-27"
+    },
+    {
+      "key": "net_sales",
+      "name": "净销售额",
+      "value": 4468.6,
+      "mean": 0,
+      "sd": 0,
+      "z": null,
+      "pct": null,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-12-27"
+    },
+    {
+      "key": "orders",
+      "name": "成交单量",
+      "value": 1,
+      "mean": 0,
+      "sd": 0,
+      "z": null,
+      "pct": null,
+      "goodUp": true,
+      "n": 28,
+      "good": true,
+      "date": "2026-12-27"
+    },
+    {
+      "key": "roi",
+      "name": "综合ROI",
+      "value": 4559.795918367347,
+      "mean": 0,
+      "sd": 0,
+      "z": null,
+      "pct": null,
+      "goodUp": true,
+      "n": 27,
+      "good": true,
+      "date": "2026-12-27"
+    }
+  ],
   "attribution": {
-    "total": 0,
+    "total": 4468.6,
     "rows": [
+      {
+        "key": "棕色1桌6椅（卡其坐垫防尘罩）",
+        "cur": 4468.6,
+        "prev": 0,
+        "delta": 4468.6,
+        "share": 1,
+        "pct": null,
+        "weight": null
+      },
       {
         "key": "棕色1桌4椅（卡其坐垫防尘罩）",
         "cur": 0,
         "prev": 0,
         "delta": 0,
-        "share": null,
+        "share": 0,
         "pct": null,
         "weight": null
       },
@@ -85,7 +147,7 @@
         "cur": 0,
         "prev": 0,
         "delta": 0,
-        "share": null,
+        "share": 0,
         "pct": null,
         "weight": null
       },
@@ -94,16 +156,7 @@
         "cur": 0,
         "prev": 0,
         "delta": 0,
-        "share": null,
-        "pct": null,
-        "weight": null
-      },
-      {
-        "key": "棕色1桌6椅（卡其坐垫防尘罩）",
-        "cur": 0,
-        "prev": 0,
-        "delta": 0,
-        "share": null,
+        "share": 0,
         "pct": null,
         "weight": null
       },
@@ -112,7 +165,7 @@
         "cur": 0,
         "prev": 0,
         "delta": 0,
-        "share": null,
+        "share": 0,
         "pct": null,
         "weight": null
       },
@@ -121,7 +174,7 @@
         "cur": 0,
         "prev": 0,
         "delta": 0,
-        "share": null,
+        "share": 0,
         "pct": null,
         "weight": null
       }
@@ -131,8 +184,8 @@
   },
   "judgement": {
     "level": "good",
-    "text": "各指标在基线区间内，暂无显著偏离。"
+    "text": "4 项有利偏离。"
   },
-  "prompt": "只改写下列已算好的结论，不重新计算：各指标在基线区间内，暂无显著偏离。；成交额 0.00，花费 2.76，访客 21；归因 棕色1桌4椅（卡其坐垫防尘罩） 0.00；灰色1桌4椅（紫色坐垫防尘罩） 0.00；黑色1桌8椅（米白坐垫防尘罩） 0.00；棕色1桌6椅（卡其坐垫防尘罩） 0.00；黑色1桌6椅（米白坐垫防尘罩） 0.00；棕色1桌8椅（卡其坐垫防尘罩） 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
-  "narrative": "① 结论：各指标在基线区间内，暂无显著偏离。近 7 天成交额 ¥0.00，花费 ¥2.76，访客 21（环比 -34.4%，对比 2026-11-18~2026-11-24），ROI 0.00。\n② 可能原因：各日指标未检出 z≥3 的显著偏离；花费未停但成交为 0，问题更可能在链接/库存/流量端，而非预算被砍；仅用 SPU 日汇总 + SKU 规格归因，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 核对在售链接、库存与价格；花 ¥2.76 换 0 成交，建议先临时收紧该单品预算 3~5 天；2. 检查推广计划的人群/关键词/时段是否被收窄，或流量转向了别的链接。"
+  "prompt": "只改写下列已算好的结论，不重新计算：4 项有利偏离。；成交额 4468.60，花费 2.50，访客 23；归因 棕色1桌6椅（卡其坐垫防尘罩） 4468.60；棕色1桌4椅（卡其坐垫防尘罩） 0.00；灰色1桌4椅（紫色坐垫防尘罩） 0.00；黑色1桌8椅（米白坐垫防尘罩） 0.00；黑色1桌6椅（米白坐垫防尘罩） 0.00；棕色1桌8椅（卡其坐垫防尘罩） 0.00。输出结论/可能原因/下一步动作三段，务实不夸大。",
+  "narrative": "① 结论：4 项有利偏离。近 7 天成交额 ¥4468.60，花费 ¥2.50，访客 23（环比 -23.3%，对比 2026-11-21~2026-11-27），ROI 1787.44。\n② 可能原因：成交额变化主要来自「棕色1桌6椅（卡其坐垫防尘罩）」，差额 ¥4468.60（占总差额 100.0%）；检测到 4 项显著偏离：成交额在 2026-12-27（z=Infinity）、净销售额在 2026-12-27（z=Infinity）、成交单量在 2026-12-27（z=Infinity）；仅用 SPU 日汇总 + SKU 规格归因，未接库存、价格、链接状态，以上是待验证假设。\n③ 下一步动作：1. 检查推广计划的人群/关键词/时段是否被收窄，或流量转向了别的链接。"
 }
