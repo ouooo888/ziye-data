@@ -1290,9 +1290,11 @@
     ], offRows);
 
     var cm = (C && C.meta) || {}, catRows = (C && C.rows) || [];
-    $('monitorCatNote').textContent = (T.month || '') + ' · 7 类目标合计 ' + M.money(cm.target_sum) +
-      '（与总表 ' + (T.monthly_target_label || '') + ' ' +
-      (cm.target_sum_matches_master ? '一致' : '不一致') + '）｜未归类成交额占比 ' +
+    var catTargetNote = cm.category_targets_configured === false
+      ? '7 类目标未配置（仅整店目标 ' + (T.monthly_target_label || '') + '）'
+      : '7 类目标合计 ' + M.money(cm.target_sum) + '（与总表 ' + (T.monthly_target_label || '') + ' ' +
+        (cm.target_sum_matches_master ? '一致' : '不一致') + '）';
+    $('monitorCatNote').textContent = (T.month || '') + ' · ' + catTargetNote + '｜未归类成交额占比 ' +
       (cm.unclassified_gmv_share === null || cm.unclassified_gmv_share === undefined ? '—' : M.pct(cm.unclassified_gmv_share)) +
       '｜类目线下已计入 ' + M.money(cm.offline_total_by_category) +
       '｜对登记表未分摊 ' + M.money(cm.offline_unallocated);
